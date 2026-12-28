@@ -1,0 +1,2263 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f59e0b'/%3E%3Ctext x='24' y='29' text-anchor='middle' font-size='25' font-weight='900' fill='%230f2942' font-family='sans-serif'%3E%CE%A9%3C/text%3E%3Cpath d='M16 36h16M16 41h16' stroke='%230f2942' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<title>工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號</title>
+<meta name="description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 工控萬事通 brand: industrial deep blue + power amber */
+  --brand:#0f2942; --brand-amber:#f59e0b;
+  --bg:#e8edf2; --surface:#ffffff; --surface2:#eef3f7; --ink:#0f2942; --muted:#51677c;
+  --line:#cbd8e2; --accent:#b45309; --accent-soft:#fdf0d7; --teal:#17648f; --teal-soft:#ddeef7;
+  --amber:#b45309; --good:#15803d; --good-soft:#dcf3e3; --bad:#b91c1c; --bad-soft:#fde3e3;
+  --nav-bg:#0f2942; --shadow:0 10px 28px rgba(15,41,66,.10);
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#081826; --surface:#0f2942; --surface2:#16334f; --ink:#eaf1f7; --muted:#a7bccd;
+    --line:#27455f; --accent:#f59e0b; --accent-soft:#3a2c10; --teal:#5ec2e8; --teal-soft:#12364a;
+    --amber:#fbbf24; --good:#4ade80; --good-soft:#14301f; --bad:#f87171; --bad-soft:#3d1a1a;
+    --nav-bg:#0a1f33; --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- top nav ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--nav-bg);border-bottom:3px solid var(--brand-amber)}
+.topbar-in{max-width:1060px;margin:0 auto;padding:12px 16px 0}
+.intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0 12px}
+.logo{width:46px;height:46px;flex:none;display:block}
+.intro h1{font-size:1.5rem;font-weight:900;margin:0;letter-spacing:.06em;color:#fff;line-height:1.15}
+.intro p{margin:2px 0 0;color:#a9bfd2;font-size:.88rem}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-bottom:12px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;min-height:52px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#c7d6e4;
+  font-weight:700;font-size:.8rem;line-height:1.15;transition:border-color .15s,color .15s,background .15s;white-space:nowrap}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab .full{display:none}
+.tab[aria-selected="true"]{background:var(--brand-amber);border-color:var(--brand-amber);color:var(--brand)}
+@media(max-width:719px){
+  .topbar{position:static}
+  .intro{padding-bottom:10px}.logo{width:40px;height:40px}
+  .intro h1{font-size:1.32rem}.intro p{font-size:.82rem}
+  .tab{font-size:.78rem}
+}
+@media(min-width:720px){
+  .tabs{grid-template-columns:repeat(7,1fr)}
+  .tab{font-size:.88rem;min-height:56px}
+  .intro h1{font-size:1.6rem}
+}
+@media(min-width:1100px){
+  .tabs{grid-template-columns:repeat(13,1fr)}
+  .tab{font-size:.82rem;min-height:56px;padding:8px 1px 7px}
+}
+
+/* ---------- panels ---------- */
+.panel{display:none;padding-top:22px}
+.panel.active{display:block}
+.panel-head{margin-bottom:16px}
+.panel-head h2{margin:0 0 4px;font-size:1.45rem;font-weight:900}
+.panel-head p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.card{min-width:0}
+@media(min-width:860px){.grid.cols2{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 14px;font-size:1rem;font-weight:800}
+.card h3 .sub{color:var(--muted);font-weight:500;font-size:.82rem;margin-left:6px}
+
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:700;color:var(--muted);padding:6px 4px;font-size:.92rem}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.field{margin-top:14px;min-width:0}
+.field-row>*,.field-row3>*,.swap-row>*{min-width:0}
+.input-wrap input{width:100%}
+.field label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:520px){.field-row3{grid-template-columns:1fr 1fr}}
+.input-wrap{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.input-wrap:focus-within{border-color:var(--accent)}
+.input-wrap input,.input-wrap select{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;min-height:48px;font-family:var(--mono);font-size:1.05rem;font-weight:600;outline:none}
+.input-wrap select{font-family:inherit;font-weight:700;font-size:.98rem}
+.input-wrap .unit{display:flex;align-items:center;padding:0 12px;background:var(--surface2);color:var(--muted);font-weight:700;font-size:.88rem;border-left:1px solid var(--line);white-space:nowrap}
+select.plain{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-weight:700;font-size:.88rem;font-family:var(--mono)}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.hint{font-size:.82rem;color:var(--muted);line-height:1.55;margin-top:10px}
+
+.result{background:linear-gradient(150deg,var(--surface) 55%,var(--accent-soft));border:1.5px solid var(--accent)}
+.result .r-label{font-size:.85rem;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.result .r-big{font-family:var(--mono);font-weight:700;font-size:clamp(2rem,8vw,2.9rem);line-height:1.15;margin:4px 0 2px;word-break:break-all}
+.result .r-big small{font-size:.45em;color:var(--muted);font-weight:600}
+.result .r-sub{color:var(--muted);font-size:.92rem;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.stat .s-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.stat .s-val{font-family:var(--mono);font-weight:700;font-size:1.12rem;margin-top:2px}
+.stat .s-val small{font-size:.72em;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:.82rem;font-weight:800}
+.badge.good{background:var(--good-soft);color:var(--good)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.warn{background:var(--accent-soft);color:var(--amber)}
+.copy-btn{margin-top:16px;min-height:44px;padding:9px 18px;border-radius:11px;border:1.5px solid var(--accent);
+  background:transparent;color:var(--accent);font-weight:800;font-size:.92rem}
+.copy-btn:active{background:var(--accent-soft)}
+.formula{font-family:var(--mono);font-size:.86rem;background:var(--surface2);border:1px dashed var(--line);
+  border-radius:12px;padding:12px 14px;line-height:1.8;color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
+.formula b{color:var(--ink)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.8rem;font-weight:800;white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap}
+tr.hl td{background:var(--teal-soft)}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:var(--surface2)}
+tr.hl.clickable:hover td{background:var(--teal-soft)}
+.swatch{display:inline-block;width:20px;height:20px;border-radius:5px;border:1px solid rgba(0,0,0,.25);vertical-align:-5px;margin-right:8px}
+
+/* resistor visual */
+.resistor-stage{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:30px 14px 18px;margin-bottom:6px}
+.resistor{display:flex;align-items:center;max-width:560px;margin:0 auto}
+.lead{flex:1;height:5px;background:linear-gradient(180deg,#c9d2da,#8fa0ae);border-radius:3px;min-width:26px}
+.body-r{flex:3.2;min-width:160px;height:86px;border-radius:20px;position:relative;
+  background:linear-gradient(180deg,#e8c890,#d9ae6a 45%,#c79a52);
+  box-shadow:inset 0 -10px 18px rgba(120,80,20,.35),inset 0 8px 14px rgba(255,255,255,.5),0 8px 18px rgba(0,0,0,.15);
+  display:flex;align-items:stretch;padding:0 12%}
+.band{flex:1;display:flex;justify-content:center;background:none;border:0;padding:0;min-height:86px}
+.band i{display:block;width:min(20px,62%);height:100%;border-left:1px solid rgba(0,0,0,.18);border-right:1px solid rgba(0,0,0,.18);transition:transform .12s}
+.band.sel i{box-shadow:0 0 0 3px var(--accent);border-radius:3px}
+.band.gap{flex:.9;pointer-events:none}
+.band-labels{display:flex;max-width:560px;margin:10px auto 0;padding:0 0}
+.band-labels span{flex:1;text-align:center;font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.band-labels .spacer{flex:1}
+.band-labels .inner{flex:3.2;display:flex;padding:0 12%;min-width:160px}
+.band-labels .inner span{flex:1}
+.band-labels .inner .gap{flex:.9}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
+.color-btn{display:flex;align-items:center;gap:8px;min-height:46px;padding:7px 10px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:.9rem;text-align:left}
+.color-btn .sw{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.28);flex:none}
+.color-btn small{display:block;color:var(--muted);font-weight:600;font-size:.74rem;font-family:var(--mono)}
+.color-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* IP */
+.ip-code{font-family:var(--mono);font-weight:700;font-size:clamp(2.6rem,12vw,4rem);text-align:center;letter-spacing:.04em;line-height:1.1}
+.ip-code .d1{color:var(--teal)} .ip-code .d2{color:var(--accent)}
+.digit-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.digit-btn{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);
+  font-family:var(--mono);font-weight:700;font-size:1.05rem}
+.digit-btn.wide{width:auto;padding:0 14px}
+.digit-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.digit-row.water .digit-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.common-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.common-card{text-align:left;border:1.5px solid var(--line);background:var(--surface2);border-radius:14px;padding:13px 14px;min-height:44px}
+.common-card b{font-family:var(--mono);font-size:1.15rem}
+.common-card span{display:block;color:var(--muted);font-size:.84rem;line-height:1.5;margin-top:3px}
+.common-card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.note-box{border:1.5px solid var(--amber);background:var(--accent-soft);border-radius:14px;padding:14px 16px;line-height:1.65;font-size:.93rem}
+.note-box b{color:var(--amber)}
+
+.swap-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.swap-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface2);
+  display:flex;align-items:center;justify-content:center}
+.swap-btn svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ohm / awg / torque / code */
+.input-wrap.filled{border-color:var(--accent);background:var(--accent-soft)}
+.input-wrap.invalid{border-color:var(--bad);background:var(--bad-soft)}
+.input-wrap.filled .unit{background:var(--surface)}
+.ohm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ohm-grid .field{margin-top:0}
+.ohm-grid .field label{font-size:.92rem;color:var(--ink)}
+.ohm-grid .sym{font-family:var(--mono);color:var(--accent);font-size:1.05rem;margin-right:4px}
+.clear-btn{margin-top:16px;min-height:44px;padding:9px 18px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--surface2);font-weight:800;font-size:.92rem}
+.code-input input{text-transform:uppercase;letter-spacing:.35em;font-size:1.7rem!important;text-align:center;padding-left:calc(12px + .35em)}
+td.cell-pick{cursor:pointer}
+td.cell-pick:hover{background:var(--surface2)}
+td.cell-sel{background:var(--accent-soft)!important;color:var(--accent);font-weight:800;box-shadow:inset 0 0 0 2px var(--accent)}
+tr.row-sel td:first-child{color:var(--accent);font-weight:900}
+footer{margin-top:36px;color:var(--muted);font-size:.84rem;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--teal);font-weight:700}
+@media(max-width:520px){.card{padding:15px}.field-row{grid-template-columns:1fr 1fr;gap:10px}
+  th,td{padding:8px 6px}table{font-size:.86rem}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="intro">
+      <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="工控萬事通標誌">
+        <rect width="48" height="48" rx="11" fill="#f59e0b"/>
+        <text x="24" y="29" text-anchor="middle" font-size="25" font-weight="900" fill="#0f2942" font-family="'Noto Sans TC',sans-serif">Ω</text>
+        <path d="M16 36h16M16 41h16" stroke="#0f2942" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>工控萬事通</h1>
+        <p>現場速算，查了就用 · 台灣常用電壓與線徑</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="工具選單">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-resistor">
+        <svg viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 3-10 3 10 2-5h4"/></svg>
+        <span class="short">色碼</span><span class="full">電阻色碼</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-motor">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M4 20h16"/></svg>
+        <span class="short">馬達</span><span class="full">馬達電流</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-wire">
+        <svg viewBox="0 0 24 24"><path d="M3 7c6 0 6 10 12 10h6M3 17c6 0 6-10 12-10h6"/></svg>
+        <span class="short">線徑</span><span class="full">線徑與壓降</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-unit">
+        <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        <span class="short">換算</span><span class="full">單位換算</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-ip">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="short">IP 等級</span><span class="full">IP 防護等級</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-ohm">
+        <svg viewBox="0 0 24 24"><path d="M7.5 20l2.2-4.2a6 6 0 1 1 4.6 0L16.5 20M4.5 20h4M15.5 20h4"/></svg>
+        <span class="short">歐姆定律</span><span class="full">歐姆定律 / 功率</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-awg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15M8 8.8L4.8 12 8 15.2M16 8.8l3.2 3.2L16 15.2"/></svg>
+        <span class="short">AWG 換算</span><span class="full">AWG ↔ mm² 換算</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-torque">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg>
+        <span class="short">螺絲扭力</span><span class="full">螺絲扭力表</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-code">
+        <svg viewBox="0 0 24 24"><path d="M12 3v5M4.5 8h15M4.5 16h15M12 16v5"/></svg>
+        <span class="short">電容代碼</span><span class="full">電容 / 電感代碼</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-transformer">
+        <svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/></svg>
+        <span class="short">變壓器</span><span class="full">變壓器容量</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-pf">
+        <svg viewBox="0 0 24 24"><path d="M4 20h16M5 20L19 6M19 6v14"/></svg>
+        <span class="short">功率因數</span><span class="full">功率因數改善</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-cylinder">
+        <svg viewBox="0 0 24 24"><path d="M3 8h11v8H3zM14 12h7M18 9v6"/></svg>
+        <span class="short">氣缸推力</span><span class="full">氣缸推力計算</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-plc">
+        <svg viewBox="0 0 24 24"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-6 6-6"/></svg>
+        <span class="short">類比訊號</span><span class="full">PLC 類比訊號</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 1. 電阻色碼 ================= -->
+<section class="panel active" id="p-resistor">
+  <div class="panel-head">
+    <h2>電阻色碼計算器</h2>
+    <p>點電阻上的色環切換要改的那一環，再從下方選顏色，選完自動跳下一環。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="band-count" role="group" aria-label="色環數">
+        <button data-n="4" aria-pressed="true">4 環</button>
+        <button data-n="5" aria-pressed="false">5 環</button>
+        <button data-n="6" aria-pressed="false">6 環</button>
+      </div>
+      <div class="resistor-stage" style="margin-top:16px">
+        <div class="resistor" id="resistor-visual"></div>
+        <div class="band-labels" id="band-labels"></div>
+      </div>
+      <h3 style="margin-top:16px">第 <span id="sel-band-no">1</span> 環：<span id="sel-band-role">第一位數字</span></h3>
+      <div class="color-grid" id="color-grid"></div>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">電阻值</div>
+        <div class="r-big" id="r-value">—</div>
+        <div class="r-sub" id="r-detail">—</div>
+        <div class="stats">
+          <div class="stat"><div class="s-label">誤差範圍</div><div class="s-val" id="r-range">—</div></div>
+          <div class="stat"><div class="s-label">色碼讀法</div><div class="s-val" id="r-code" style="font-size:.98rem">—</div></div>
+        </div>
+        <button class="copy-btn" data-copy="r-copy-text">複製結果</button>
+        <span id="r-copy-text" hidden></span>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>色碼對照表</h3>
+        <div class="tbl-wrap"><table id="color-table">
+          <thead><tr><th>顏色</th><th class="num">數字</th><th class="num">倍率</th><th class="num">誤差</th><th class="num">溫度係數 TCR</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint">口訣：黑棕紅橙黃、綠藍紫灰白（0–9）；倍率環含金 ×0.1、銀 ×0.01，誤差金 ±5%、銀 ±10%。6 環溫度係數（TCR）：黑 250、棕 100、紅 50、橙 15、黃 25、綠 20、藍 10、紫 5、灰 1 ppm/K。讀取方向：誤差環（金/銀）通常離其他環較遠、靠右端。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. 馬達電流 ================= -->
+<section class="panel" id="p-motor">
+  <div class="panel-head">
+    <h2>馬達電流計算</h2>
+    <p>單相 / 三相滿載電流速算。功率為馬達軸輸出功率（銘牌 kW / HP），效率與功率因數請依銘牌填寫。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="motor-phase" role="group" aria-label="相數">
+        <button data-v="3" aria-pressed="true">三相</button>
+        <button data-v="1" aria-pressed="false">單相</button>
+      </div>
+      <div class="seg" id="motor-dir" role="group" aria-label="計算方向" style="margin-top:10px">
+        <button data-v="p2i" aria-pressed="true">由功率算電流</button>
+        <button data-v="i2p" aria-pressed="false">由電流算功率</button>
+      </div>
+
+      <div class="field" id="m-power-field">
+        <label for="m-power">輸出功率</label>
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px">
+          <div class="input-wrap"><input id="m-power" type="number" inputmode="decimal" value="7.5" step="any" min="0"></div>
+          <select class="plain" id="m-power-unit" aria-label="功率單位">
+            <option value="kw" selected>kW</option><option value="hp">HP（馬力）</option>
+          </select>
+        </div>
+        <div class="chips" id="m-hp-chips"></div>
+      </div>
+
+      <div class="field" id="m-current-field" hidden>
+        <label for="m-current">滿載電流（銘牌 / 量測）</label>
+        <div class="input-wrap"><input id="m-current" type="number" inputmode="decimal" value="15" step="any" min="0"><span class="unit">A</span></div>
+      </div>
+
+      <div class="field">
+        <label for="m-voltage">電壓（線電壓）</label>
+        <div class="input-wrap"><input id="m-voltage" type="number" inputmode="decimal" value="380" step="any" min="0"><span class="unit">V</span></div>
+        <div class="chips" id="m-volt-chips"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="m-pf">功率因數 PF</label>
+          <div class="input-wrap"><input id="m-pf" type="number" inputmode="decimal" value="0.85" step="0.01" min="0.1" max="1"></div>
+        </div>
+        <div class="field">
+          <label for="m-eff">效率 η</label>
+          <div class="input-wrap"><input id="m-eff" type="number" inputmode="decimal" value="0.90" step="0.01" min="0.1" max="1"></div>
+        </div>
+      </div>
+      <p class="hint">沒銘牌時概估：小型馬達 PF 約 0.75–0.82、η 約 0.80–0.87；7.5 kW 以上 PF 約 0.85、η 約 0.90；大型高效率馬達 η 可達 0.94 以上。實際請以馬達銘牌為準，台灣 IE3 馬達效率多在 90%~95%。</p>
+    </div>
+
+    <div>
+      <div class="card result">
+        <div class="r-label" id="m-r-label">滿載電流 FLC</div>
+        <div class="r-big" id="m-r-big">—</div>
+        <div class="r-sub" id="m-r-sub">—</div>
+        <div class="stats" id="m-stats"></div>
+        <button class="copy-btn" data-copy="m-copy-text">複製結果</button>
+        <span id="m-copy-text" hidden></span>
+        <div class="formula" id="m-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>常用馬達速查<span class="sub">三相 · PF 0.85 · η 0.90（IE3 預設）概估，電流單位 A</span></h3>
+        <div class="tbl-wrap"><table id="m-table">
+          <thead><tr><th>功率</th><th class="num">HP</th><th class="num">220V</th><th class="num">380V</th><th class="num">440V</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint">點任一列可帶入計算。實際電流以馬達銘牌 FLA 為準，變頻器參數設定也請填銘牌值。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. 線徑與電壓降 ================= -->
+<section class="panel" id="p-wire">
+  <div class="panel-head">
+    <h2>線徑與電壓降計算</h2>
+    <p>輸入負載電流與配線長度，算壓降並推薦線徑。安培容量依台灣 PVC 管配線表（60℃ 絕緣、基準周圍溫度 35℃、同管載流導線 3 根以下）。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="w-phase" role="group" aria-label="相數">
+        <button data-v="3" aria-pressed="true">三相</button>
+        <button data-v="1" aria-pressed="false">單相</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="w-voltage">電源電壓</label>
+          <div class="input-wrap"><input id="w-voltage" type="number" inputmode="decimal" value="380" step="any" min="0"><span class="unit">V</span></div></div>
+        <div class="field"><label for="w-current">負載電流</label>
+          <div class="input-wrap"><input id="w-current" type="number" inputmode="decimal" value="15" step="any" min="0"><span class="unit">A</span></div></div>
+      </div>
+      <div class="chips" id="w-volt-chips"></div>
+      <div class="field-row">
+        <div class="field"><label for="w-length">配線長度 L（單程距離）</label>
+          <div class="input-wrap"><input id="w-length" type="number" inputmode="decimal" value="50" step="any" min="0"><span class="unit">m</span></div></div>
+        <div class="field"><label for="w-pf">功率因數 PF</label>
+          <div class="input-wrap"><input id="w-pf" type="number" inputmode="decimal" value="0.9" step="0.01" min="0.1" max="1"></div></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="w-material">導體材質</label>
+          <select class="plain" id="w-material"><option value="cu" selected>銅 Cu</option><option value="al">鋁 Al</option></select></div>
+        <div class="field"><label for="w-temp">導體溫度</label>
+          <select class="plain" id="w-temp">
+            <option value="20">20 ℃</option><option value="40">40 ℃</option>
+            <option value="60" selected>60 ℃（PVC）</option><option value="75">75 ℃</option>
+          </select></div>
+      </div>
+      <div class="field">
+        <label for="w-size">線徑</label>
+        <select class="plain" id="w-size"></select>
+      </div>
+      <div class="field">
+        <label>容許電壓降</label>
+        <div class="seg" id="w-target" role="group" aria-label="容許壓降">
+          <button data-v="2" aria-pressed="false">2%</button>
+          <button data-v="3" aria-pressed="true">3%（分路）</button>
+          <button data-v="5" aria-pressed="false">5%（總壓降）</button>
+        </div>
+      </div>
+      <p class="hint">法規概念：幹線或分路個別壓降不超過 3%、合計不超過 5%。馬達迴路選線時，導線安培容量通常取滿載電流的 125% 以上。</p>
+    </div>
+
+    <div>
+      <div class="card result">
+        <div class="r-label">電壓降</div>
+        <div class="r-big" id="w-r-big">—</div>
+        <div class="r-sub" id="w-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="w-badges"></div>
+        <div class="stats" id="w-stats"></div>
+        <button class="copy-btn" data-copy="w-copy-text">複製結果</button>
+        <span id="w-copy-text" hidden></span>
+        <div class="formula" id="w-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>各線徑比較<span class="sub">點一列改用該線徑</span></h3>
+        <div class="tbl-wrap"><table id="w-table">
+          <thead><tr><th>線徑</th><th class="num">安培容量</th><th class="num">壓降</th><th class="num">壓降%</th><th>判定</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint" id="w-table-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. 單位換算 ================= -->
+<section class="panel" id="p-unit">
+  <div class="panel-head">
+    <h2>單位換算</h2>
+    <p>壓力、扭力、流量、溫度——工控現場最常互換的四類。輸入數值，下方同步列出所有單位。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="u-cat" role="group" aria-label="換算類別">
+        <button data-v="pressure" aria-pressed="true">壓力</button>
+        <button data-v="torque" aria-pressed="false">扭力</button>
+        <button data-v="flow" aria-pressed="false">流量</button>
+        <button data-v="temp" aria-pressed="false">溫度</button>
+      </div>
+      <div class="field">
+        <label for="u-value">數值</label>
+        <div class="input-wrap"><input id="u-value" type="number" inputmode="decimal" value="6" step="any"></div>
+        <div class="chips" id="u-presets"></div>
+      </div>
+      <div class="field swap-row">
+        <div><label for="u-from" style="display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px">從</label>
+          <select class="plain" id="u-from"></select></div>
+        <button class="swap-btn" id="u-swap" aria-label="交換單位">
+          <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+        <div><label for="u-to" style="display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px">換成</label>
+          <select class="plain" id="u-to"></select></div>
+      </div>
+      <p class="hint" id="u-note"></p>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">換算結果</div>
+        <div class="r-big" id="u-r-big">—</div>
+        <div class="r-sub" id="u-r-sub">—</div>
+        <button class="copy-btn" data-copy="u-copy-text">複製結果</button>
+        <span id="u-copy-text" hidden></span>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>全部單位一覽</h3>
+        <div class="tbl-wrap"><table id="u-table">
+          <thead><tr><th>單位</th><th class="num">數值</th></tr></thead><tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. IP 等級 ================= -->
+<section class="panel" id="p-ip">
+  <div class="panel-head">
+    <h2>IP 防護等級查詢</h2>
+    <p>依 IEC 60529：第一位數字防固體 / 粉塵（0–6），第二位數字防水（0–9）。點數字即時解讀。</p>
+  </div>
+  <div class="card result" style="margin-bottom:16px">
+    <div class="ip-code">IP<span class="d1" id="ip-d1-show">6</span><span class="d2" id="ip-d2-show">5</span></div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><div class="s-label" id="ip-d1-label">第一位 6 · 防固體</div>
+        <div style="font-weight:700;margin-top:3px" id="ip-d1-title">—</div>
+        <div class="hint" style="margin-top:2px" id="ip-d1-desc">—</div></div>
+      <div class="stat"><div class="s-label" id="ip-d2-label">第二位 5 · 防水</div>
+        <div style="font-weight:700;margin-top:3px" id="ip-d2-title">—</div>
+        <div class="hint" style="margin-top:2px" id="ip-d2-desc">—</div></div>
+    </div>
+    <div class="r-sub" id="ip-use" style="margin-top:14px;font-weight:700;color:var(--ink)"></div>
+  </div>
+
+  <div class="grid cols2">
+    <div class="card">
+      <h3>第一位數字<span class="sub">防固體異物 / 粉塵</span></h3>
+      <div class="digit-row" id="ip-d1-btns"></div>
+      <h3 style="margin-top:22px">第二位數字<span class="sub">防水</span></h3>
+      <div class="digit-row water" id="ip-d2-btns"></div>
+      <div class="note-box" style="margin-top:20px">
+        <b>常見誤解：</b>防水等級 7 以上不自動包含噴水防護。IP67（防浸水）不保證能擋水柱沖洗；
+        需要同時防噴水又防浸水，要選雙標示如 IP65/IP67 或 IP66/IP68。
+      </div>
+    </div>
+    <div class="card">
+      <h3>工控常見等級<span class="sub">點選帶入</span></h3>
+      <div class="common-grid" id="ip-common"></div>
+    </div>
+  </div>
+
+  <div class="grid cols2" style="margin-top:16px">
+    <div class="card">
+      <h3>第一位數字對照表</h3>
+      <div class="tbl-wrap"><table id="ip-table1">
+        <thead><tr><th>數字</th><th>防護對象</th><th>試驗方式</th></tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>第二位數字對照表</h3>
+      <div class="tbl-wrap"><table id="ip-table2">
+        <thead><tr><th>數字</th><th>防護對象</th><th>試驗方式</th></tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:14px">X 表示該項未測試 / 未標示（如 IPX5 只標防水）。IP 等級只代表外殼防護，不含防腐蝕、防爆、防震；危險場所另需防爆認證（如 Ex）。NEMA 等級與 IP 無完全對應，選型請查原廠對照。</p>
+</section>
+
+<!-- ================= 6. 歐姆定律 / 功率 ================= -->
+<section class="panel" id="p-ohm">
+  <div class="panel-head">
+    <h2>歐姆定律 / 功率計算</h2>
+    <p>V、I、R、P 任填兩格，其餘兩格自動算出。適用於 DC 或純電阻 AC 負載；馬達等電感性負載需代入功率因數 cosθ（P = V × I × cosθ），不可直接套用本頁結果。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="ohm-grid">
+        <div class="field"><label for="o-v"><span class="sym">V</span>電壓</label>
+          <div class="input-wrap"><input id="o-v" type="number" inputmode="decimal" value="24" step="any" min="0"><span class="unit">V</span></div></div>
+        <div class="field"><label for="o-i"><span class="sym">I</span>電流</label>
+          <div class="input-wrap"><input id="o-i" type="number" inputmode="decimal" value="2" step="any" min="0"><span class="unit">A</span></div></div>
+        <div class="field"><label for="o-r"><span class="sym">R</span>電阻</label>
+          <div class="input-wrap"><input id="o-r" type="number" inputmode="decimal" step="any" min="0" placeholder="留空"><span class="unit">Ω</span></div></div>
+        <div class="field"><label for="o-p"><span class="sym">P</span>功率</label>
+          <div class="input-wrap"><input id="o-p" type="number" inputmode="decimal" step="any" min="0" placeholder="留空"><span class="unit">W</span></div></div>
+      </div>
+      <div class="chips" id="o-presets"></div>
+      <button class="clear-btn" id="o-clear">清除全部</button>
+      <p class="hint">橘框是目前輸入的已知量。想換一組已知量，先按「清除全部」再填兩格；填超過兩格時不會計算，避免已知量互相矛盾。</p>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">計算結果</div>
+        <div class="r-big" id="o-r-big" style="font-size:clamp(1.55rem,6.5vw,2.3rem)">—</div>
+        <div class="r-sub" id="o-r-sub">—</div>
+        <div class="stats" id="o-stats"></div>
+        <button class="copy-btn" data-copy="o-copy-text">複製結果</button>
+        <span id="o-copy-text" hidden></span>
+        <div class="formula" id="o-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>公式一覽</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>求</th><th>已知 V、I</th><th>已知 V、R</th><th>已知 I、R</th><th>已知 V、P</th></tr></thead>
+          <tbody>
+            <tr><td><b>V</b></td><td class="num">—</td><td class="num">I×R</td><td class="num">I×R</td><td class="num">—</td></tr>
+            <tr><td><b>I</b></td><td class="num">—</td><td class="num">V÷R</td><td class="num">—</td><td class="num">P÷V</td></tr>
+            <tr><td><b>R</b></td><td class="num">V÷I</td><td class="num">—</td><td class="num">—</td><td class="num">V²÷P</td></tr>
+            <tr><td><b>P</b></td><td class="num">V×I</td><td class="num">V²÷R</td><td class="num">I²×R</td><td class="num">—</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">核心只有兩條：<b>V = I × R</b> 與 <b>P = V × I</b>，其餘都是代數變形。加熱器、燈泡等電阻負載在額定電壓下可直接套用；電阻隨溫度變化（如燈絲冷態電阻低很多），量測值與運轉值可能不同。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. AWG 換算 ================= -->
+<section class="panel" id="p-awg">
+  <div class="panel-head">
+    <h2>AWG ↔ mm² 線徑換算</h2>
+    <p>進口設備、美規電線常用 AWG 標示。選 AWG 或輸入截面積 mm²，互換直徑與截面積，並對照台灣常用線徑。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="field-row">
+        <div class="field" style="margin-top:0"><label for="a-awg">AWG 號數</label>
+          <select class="plain" id="a-awg"></select></div>
+        <div class="field" style="margin-top:0"><label for="a-mm2">截面積</label>
+          <div class="input-wrap"><input id="a-mm2" type="number" inputmode="decimal" step="any" min="0"><span class="unit">mm²</span></div></div>
+      </div>
+      <div class="chips" id="a-presets"></div>
+      <p class="hint">AWG 數字越大、線越細；比 1 AWG 更粗的依序寫 1/0、2/0、3/0、4/0。輸入 mm² 時會自動對到最接近的 AWG。絞線的外徑比表中實心直徑大，但導體截面積相同。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>安培容量僅供估算：</b>容量欄位為依本站台灣 PVC 管配線表（60℃ 絕緣、基準 35℃、同管 3 根以下）截面積換算的<b>線性內插值，僅供估算參考</b>；
+        實際設計請查閱台灣法規標準線徑，並乘上修正係數（絕緣等級、周溫、管內導線條數），或用「線徑與壓降」工具校核。
+      </div>
+    </div>
+    <div class="card result">
+      <div class="r-label">換算結果</div>
+      <div class="r-big" id="a-r-big">—</div>
+      <div class="r-sub" id="a-r-sub">—</div>
+      <div class="stats" id="a-stats"></div>
+      <button class="copy-btn" data-copy="a-copy-text">複製結果</button>
+      <span id="a-copy-text" hidden></span>
+      <div class="formula">直徑 d = 0.127 × 92<sup>(36−n)/39</sup> mm（n 為 AWG 號數，1/0 計 0、4/0 計 −3）；截面積 A = πd²/4</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>AWG 對照表<span class="sub">AWG 30 – 4/0 · 點任一列查詢</span></h3>
+    <div class="tbl-wrap"><table id="a-table">
+      <thead><tr><th>AWG</th><th class="num">直徑 mm</th><th class="num">截面積 mm²</th><th class="num">容量 A（線性內插估算）</th><th>最接近台規線徑</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint">容量欄位為線性內插值，僅供估算參考；實際設計請查閱台灣法規標準線徑，並乘上修正係數（絕緣等級、周溫、管內導線條數）。</p>
+  </div>
+</section>
+
+<!-- ================= 8. 螺絲扭力 ================= -->
+<section class="panel" id="p-torque">
+  <div class="panel-head">
+    <h2>螺絲扭力表</h2>
+    <p>M3–M24 粗牙螺絲，強度等級 4.6 / 8.8 / 10.9 / 12.9。點表格任一格直接查詢，或用下方選單。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="field-row">
+        <div class="field" style="margin-top:0"><label for="t-size">螺絲規格</label>
+          <select class="plain" id="t-size"></select></div>
+        <div class="field" style="margin-top:0"><label>強度等級</label>
+          <div class="seg" id="t-grade" role="group" aria-label="強度等級">
+            <button data-v="4.6" aria-pressed="false">4.6</button>
+            <button data-v="8.8" aria-pressed="true">8.8</button>
+            <button data-v="10.9" aria-pressed="false">10.9</button>
+            <button data-v="12.9" aria-pressed="false">12.9</button>
+          </div></div>
+      </div>
+      <div class="field">
+        <label>鎖緊狀態</label>
+        <div class="seg" id="t-lube" role="group" aria-label="鎖緊狀態">
+          <button data-v="dry" aria-pressed="true">乾式（無潤滑）</button>
+          <button data-v="lube" aria-pressed="false">潤滑（油 / 防卡劑）</button>
+        </div>
+      </div>
+      <p class="hint">計算基準：粗牙、以<b>乾式 K = 0.20、70% 降伏預緊力</b>估算（扭力係數 K = 0.20，乾式鋼對鋼）。
+        8.8 級降伏強度 M16 以下取 640 MPa、<b>M18–M24 取 660 MPa</b>，本表已依此計算。
+        潤滑會降低摩擦，同一預緊力所需扭力約降低 20–25%，本頁以此範圍顯示；若照乾式扭力鎖潤滑螺絲，預緊力會過大、可能拉斷或滑牙。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>實際以設備手冊為準：</b>電氣端子、銅排、馬達腳座、塑膠殼的建議扭力常與本表不同（端子台多在 0.5–2 N·m，遠低於同尺寸螺絲上限）。
+        鎖端子、鎖變頻器/PLC 本體時請查原廠手冊，不要直接套本表最大值。<br>
+        <b>不鏽鋼螺絲不可套用本表：</b>SUS304 / A2-70 等不鏽鋼螺絲強度低於碳鋼 8.8 級、且易咬死（galling），
+        不可套用碳鋼 8.8 級扭力，否則可能滑牙、咬死或拉斷；請依原廠建議扭力並考慮防卡劑。
+      </div>
+    </div>
+    <div class="card result">
+      <div class="r-label" id="t-r-label">建議鎖緊扭力</div>
+      <div class="r-big" id="t-r-big">—</div>
+      <div class="r-sub" id="t-r-sub">—</div>
+      <div class="stats" id="t-stats"></div>
+      <button class="copy-btn" data-copy="t-copy-text">複製結果</button>
+      <span id="t-copy-text" hidden></span>
+      <div class="formula"><b>T = K × F × d</b>，F = 0.7 × 降伏強度 × 應力截面積；以乾式 K = 0.20、70% 降伏預緊力估算，潤滑 K 約 0.15–0.16。8.8 級降伏強度：M16 以下 640 MPa、M18–M24 為 660 MPa</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>乾式鎖緊扭力對照表<span class="sub">單位 N·m · 點任一格查詢</span></h3>
+    <div class="tbl-wrap"><table id="t-table">
+      <thead><tr><th>規格</th><th class="num">螺距 mm</th><th class="num">4.6</th><th class="num">8.8</th><th class="num">10.9</th><th class="num">12.9</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint">強度等級讀法：8.8 表示抗拉強度約 800 MPa、降伏強度約為其 80%（M16 以下 640 MPa、M18 以上 660 MPa）；10.9 為 1000 / 900 MPa，12.9 為 1200 / 1080 MPa，4.6 為 400 / 240 MPa。螺絲頭上通常有等級刻印，沒刻印的多為低強度品。</p>
+  </div>
+</section>
+
+<!-- ================= 9. 電容 / 電感代碼 ================= -->
+<section class="panel" id="p-code">
+  <div class="panel-head">
+    <h2>電容 / 電感代碼查詢</h2>
+    <p>SMD 三位數代碼：前兩位是有效數字、第三位是 10 的次方。電容以 pF 為基準、電感以 µH 為基準，輸入即時解讀。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="c-mode" role="group" aria-label="元件種類">
+        <button data-v="cap" aria-pressed="true">電容（pF 基準）</button>
+        <button data-v="ind" aria-pressed="false">電感（µH 基準）</button>
+      </div>
+      <div class="field">
+        <label for="c-code">代碼</label>
+        <div class="input-wrap code-input"><input id="c-code" type="text" inputmode="text" value="104" maxlength="5"
+          autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="SMD 代碼"></div>
+        <div class="chips" id="c-presets"></div>
+      </div>
+      <p class="hint">例：<b>104</b> = 10 × 10⁴ pF = 0.1 µF；<b>472</b> = 47 × 10² pF = 4.7 nF；電感 <b>101</b> = 10 × 10¹ µH = 100 µH。
+        代碼含 <b>R</b> 時 R 是小數點，如電容 1R5 = 1.5 pF、電感 4R7 = 4.7 µH、<b>R47 = 0.47 µH</b>（R 開頭亦可）。
+        邊界值 <b>100</b> = 10 × 10⁰ = 電容 10 pF / 電感 10 µH（不是 100 pF / 100 µH，100 µH 是 101）。
+        第三位 8 / 9 為特殊倍率（×0.01 / ×0.1），用於小數值。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>代碼只表示數值：</b>耐壓、容差、材質（X7R / C0G 等）、封裝尺寸都不在三位數代碼裡，
+        維修換料時要另外確認耐壓與封裝（如 0603 / 0805），不能只看代碼相同就代用。
+        另外 <b>0402 / 0603 微型 MLCC 通常無印字</b>，板上看不到代碼屬正常，需以電路圖、BOM 或 LCR 表量測確認數值。
+      </div>
+    </div>
+    <div class="card result">
+      <div class="r-label" id="c-r-label">電容值</div>
+      <div class="r-big" id="c-r-big">—</div>
+      <div class="r-sub" id="c-r-sub">—</div>
+      <div class="stats" id="c-stats"></div>
+      <button class="copy-btn" data-copy="c-copy-text">複製結果</button>
+      <span id="c-copy-text" hidden></span>
+    </div>
+  </div>
+  <div class="grid cols2" style="margin-top:16px">
+    <div class="card">
+      <h3>常用電容代碼<span class="sub">點選查詢</span></h3>
+      <div class="tbl-wrap"><table id="c-cap-table">
+        <thead><tr><th>代碼</th><th class="num">pF</th><th class="num">nF</th><th class="num">µF</th></tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>常用電感代碼<span class="sub">點選查詢</span></h3>
+      <div class="tbl-wrap"><table id="c-ind-table">
+        <thead><tr><th>代碼</th><th class="num">µH</th><th class="num">mH</th></tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. 變壓器容量 ================= -->
+<section class="panel" id="p-transformer">
+  <div class="panel-head">
+    <h2>變壓器容量計算</h2>
+    <p>kVA 與額定電流互算（單相 / 三相）。電壓填欲計算的那一側：算二次側電流填二次側電壓，算一次側電流就改填一次側電壓再算一次。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="tr-phase" role="group" aria-label="相數">
+        <button data-v="3" aria-pressed="true">三相</button>
+        <button data-v="1" aria-pressed="false">單相</button>
+      </div>
+      <div class="seg" id="tr-dir" role="group" aria-label="計算方向" style="margin-top:10px">
+        <button data-v="k2i" aria-pressed="true">由容量算電流</button>
+        <button data-v="i2k" aria-pressed="false">由電流算容量</button>
+      </div>
+      <div class="field" id="tr-kva-field">
+        <label for="tr-kva">變壓器容量</label>
+        <div class="input-wrap"><input id="tr-kva" type="number" inputmode="decimal" value="100" step="any" min="0"><span class="unit">kVA</span></div>
+        <div class="chips" id="tr-kva-chips"></div>
+      </div>
+      <div class="field" id="tr-current-field" hidden>
+        <label for="tr-current">電流</label>
+        <div class="input-wrap"><input id="tr-current" type="number" inputmode="decimal" value="150" step="any" min="0"><span class="unit">A</span></div>
+      </div>
+      <div class="field">
+        <label for="tr-voltage">電壓（欲計算側，三相為線電壓）</label>
+        <div class="input-wrap"><input id="tr-voltage" type="number" inputmode="decimal" value="380" step="any" min="0"><span class="unit">V</span></div>
+        <div class="chips" id="tr-volt-chips"></div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="tr-pf">負載功率因數 PF</label>
+          <div class="input-wrap"><input id="tr-pf" type="number" inputmode="decimal" value="0.9" step="0.01" min="0.1" max="1"></div>
+        </div>
+        <div class="field">
+          <label for="tr-z">阻抗電壓 %Z（銘牌）</label>
+          <div class="input-wrap"><input id="tr-z" type="number" inputmode="decimal" value="4.5" step="0.1" min="0"><span class="unit">%</span></div>
+        </div>
+      </div>
+      <p class="hint">kVA 是視在功率，可帶的有效功率 kW = kVA × PF，不要把 kVA 當 kW 選型。短路電流以 <b>Isc = I × 100 / %Z</b> 概估（I 為額定電流），只計變壓器本身阻抗、<b>未計入台電電源側阻抗，為理想最大短路電流</b>，實際值會較低；用來選 NFB 分斷容量時屬<b>保守上限</b>，正式選型仍請依短路計算與原廠資料確認。%Z 請看銘牌，不確定時短路電流僅供數量級參考。</p>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label" id="tr-r-label">額定電流</div>
+        <div class="r-big" id="tr-r-big">—</div>
+        <div class="r-sub" id="tr-r-sub">—</div>
+        <div class="stats" id="tr-stats"></div>
+        <button class="copy-btn" data-copy="tr-copy-text">複製結果</button>
+        <span id="tr-copy-text" hidden></span>
+        <div class="formula" id="tr-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>常用容量速查<span class="sub">三相額定電流（A）· 點任一列帶入</span></h3>
+        <div class="tbl-wrap"><table id="tr-table">
+          <thead><tr><th>容量</th><th class="num">220V</th><th class="num">380V</th><th class="num">440V</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint">選型時通常預留餘裕、不建議長期滿載運轉；馬達啟動、諧波負載（變頻器、整流器）會讓實際可用容量打折，請依負載特性與原廠建議評估。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. 功率因數改善 ================= -->
+<section class="panel" id="p-pf">
+  <div class="panel-head">
+    <h2>功率因數改善計算</h2>
+    <p>輸入負載 kW、目前 PF 與目標 PF，算出所需電容器容量 kVAR 與改善前後電流（感性負載，PF 落後）。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="pf-phase" role="group" aria-label="相數">
+        <button data-v="3" aria-pressed="true">三相</button>
+        <button data-v="1" aria-pressed="false">單相</button>
+      </div>
+      <div class="field">
+        <label for="pf-power">負載有效功率 P</label>
+        <div class="input-wrap"><input id="pf-power" type="number" inputmode="decimal" value="100" step="any" min="0"><span class="unit">kW</span></div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="pf-now">目前功率因數</label>
+          <div class="input-wrap"><input id="pf-now" type="number" inputmode="decimal" value="0.75" step="0.01" min="0.1" max="1"></div>
+        </div>
+        <div class="field">
+          <label for="pf-target">目標功率因數</label>
+          <div class="input-wrap"><input id="pf-target" type="number" inputmode="decimal" value="0.95" step="0.01" min="0.1" max="1"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pf-voltage">電壓（算電流用，三相為線電壓）</label>
+        <div class="input-wrap"><input id="pf-voltage" type="number" inputmode="decimal" value="380" step="any" min="0"><span class="unit">V</span></div>
+        <div class="chips" id="pf-volt-chips"></div>
+      </div>
+      <p class="hint">目標 PF 建議設 0.95–0.98，不要補到 1.0：輕載時容易過補償變成容性（PF 超前）。實務上以自動功率因數調整器分段投入電容器，依負載變化切換級距；變頻器（VFD）、整流設備等諧波源多時，電容器需<b>串聯電抗器（6% 或 7%）</b>抑制諧波放大與突入電流，且電容器<b>耐壓要拉高</b>（如 380V 系統選 440V / 480V 等級），請依原廠設計。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>台電功率因數獎懲（概略）：</b>以 80% 為基準，平均功率因數低於 80% 時電費加收、高於 80% 時電費減收；
+        <b>超過 95% 的部分不再減收</b>；適用對象與加減收百分比依契約容量、電價種類而定，<b>以台電最新公告電價表與營業規章為準</b>，本頁不計算實際獎懲金額。
+        改善的效益不只獎懲：線路電流與損失降低，也能釋放變壓器與線路容量。
+      </div>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">所需電容器容量 Qc</div>
+        <div class="r-big" id="pf-r-big">—</div>
+        <div class="r-sub" id="pf-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="pf-badges"></div>
+        <div class="stats" id="pf-stats"></div>
+        <button class="copy-btn" data-copy="pf-copy-text">複製結果</button>
+        <span id="pf-copy-text" hidden></span>
+        <div class="formula" id="pf-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>改善係數速查<span class="sub" id="pf-table-sub">點任一列帶入目前 PF</span></h3>
+        <div class="tbl-wrap"><table id="pf-table">
+          <thead><tr><th>目前 PF</th><th class="num">每 kW 需 kVAR</th><th class="num">以目前負載計</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12. 氣缸推力 ================= -->
+<section class="panel" id="p-cylinder">
+  <div class="panel-head">
+    <h2>氣缸推力計算</h2>
+    <p>缸徑與氣壓算出推出 / 拉回推力，拉回已扣活塞桿截面積。氣壓可切換 kgf/cm²、bar、MPa，數值自動換算。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="field-row">
+        <div class="field" style="margin-top:0"><label for="cy-bore">缸徑 ΦD</label>
+          <div class="input-wrap"><input id="cy-bore" type="number" inputmode="decimal" value="63" step="any" min="0"><span class="unit">mm</span></div></div>
+        <div class="field" style="margin-top:0"><label for="cy-rod">活塞桿徑 Φd</label>
+          <div class="input-wrap"><input id="cy-rod" type="number" inputmode="decimal" value="20" step="any" min="0"><span class="unit">mm</span></div></div>
+      </div>
+      <div class="chips" id="cy-bore-chips"></div>
+      <div class="field">
+        <label for="cy-pressure">氣壓（表壓）</label>
+        <div style="display:grid;grid-template-columns:1fr 1.7fr;gap:10px">
+          <div class="input-wrap"><input id="cy-pressure" type="number" inputmode="decimal" value="6" step="any" min="0"></div>
+          <div class="seg" id="cy-punit" role="group" aria-label="氣壓單位">
+            <button data-v="kgf" aria-pressed="true">kgf/cm²</button>
+            <button data-v="bar" aria-pressed="false">bar</button>
+            <button data-v="mpa" aria-pressed="false">MPa</button>
+          </div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="cy-stroke">行程（算耗氣量）</label>
+          <div class="input-wrap"><input id="cy-stroke" type="number" inputmode="decimal" value="100" step="any" min="0"><span class="unit">mm</span></div>
+        </div>
+        <div class="field">
+          <label for="cy-eff">效率係數</label>
+          <div class="input-wrap"><input id="cy-eff" type="number" inputmode="decimal" value="85" step="1" min="1" max="100"><span class="unit">%</span></div>
+        </div>
+      </div>
+      <p class="hint">點缸徑快捷鍵會帶入常見桿徑配對，實際桿徑請依氣缸型錄修改。推力為理論值（氣壓 × 活塞面積）；「估計實際」已乘效率係數（摩擦、背壓等損失概估）。
+        結果為<b>理論推力</b>，實務選型請預留<b>負載率 50%–80%</b>（實際負載控制在理論推力的 50%–80%）；垂直舉升、高速、長行程（活塞桿挫屈）等條件請依原廠選型資料確認，不要用理論推力貼著負載選。單位換算：<b>1 kgf/cm² ≈ 0.981 bar ≈ 0.0981 MPa</b>。</p>
+    </div>
+    <div class="card result">
+      <div class="r-label">推出推力（理論）</div>
+      <div class="r-big" id="cy-r-big">—</div>
+      <div class="r-sub" id="cy-r-sub">—</div>
+      <div class="stats" id="cy-stats"></div>
+      <button class="copy-btn" data-copy="cy-copy-text">複製結果</button>
+      <span id="cy-copy-text" hidden></span>
+      <div class="formula" id="cy-formula"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>常用缸徑速查<span class="sub" id="cy-table-sub">點任一列帶入缸徑與桿徑</span></h3>
+    <div class="tbl-wrap"><table id="cy-table">
+      <thead><tr><th>缸徑</th><th class="num">桿徑 mm</th><th class="num">推出 kgf</th><th class="num">拉回 kgf</th><th class="num">推出 N</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint">表中桿徑為常見配對，推力以目前輸入的氣壓計算（理論值）；不同品牌、系列的桿徑可能不同，請以型錄為準。</p>
+  </div>
+</section>
+
+<!-- ================= 13. PLC 類比訊號 ================= -->
+<section class="panel" id="p-plc">
+  <div class="panel-head">
+    <h2>PLC 類比訊號換算</h2>
+    <p>4–20 mA ↔ 工程值互算，也可切換 0–20 mA、0–10 V。訊號值與工程值任改一邊，另一邊與 Raw 原始值同步更新。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="pl-type" role="group" aria-label="訊號種類">
+        <button data-v="4-20" aria-pressed="true">4–20 mA</button>
+        <button data-v="0-20" aria-pressed="false">0–20 mA</button>
+        <button data-v="0-10v" aria-pressed="false">0–10 V</button>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="pl-signal">訊號值</label>
+          <div class="input-wrap"><input id="pl-signal" type="number" inputmode="decimal" value="12" step="any"><span class="unit" id="pl-signal-unit">mA</span></div>
+        </div>
+        <div class="field">
+          <label for="pl-eng">工程值</label>
+          <div class="input-wrap"><input id="pl-eng" type="number" inputmode="decimal" value="5" step="any"><span class="unit" id="pl-eng-unit-show">bar</span></div>
+        </div>
+      </div>
+      <div class="chips" id="pl-signal-chips"></div>
+      <div class="field-row3">
+        <div class="field">
+          <label for="pl-low">工程值下限</label>
+          <div class="input-wrap"><input id="pl-low" type="number" inputmode="decimal" value="0" step="any"></div>
+        </div>
+        <div class="field">
+          <label for="pl-high">工程值上限</label>
+          <div class="input-wrap"><input id="pl-high" type="number" inputmode="decimal" value="10" step="any"></div>
+        </div>
+        <div class="field">
+          <label for="pl-unit">單位</label>
+          <div class="input-wrap"><input id="pl-unit" type="text" value="bar" maxlength="12" autocomplete="off" spellcheck="false"></div>
+        </div>
+      </div>
+      <div class="chips" id="pl-range-chips"></div>
+      <div class="field">
+        <label for="pl-raw-preset">Raw 原始值範圍</label>
+        <select class="plain" id="pl-raw-preset">
+          <option value="0,27648" selected>0 – 27648（Siemens 常見）</option>
+          <option value="0,32000">0 – 32000</option>
+          <option value="0,4000">0 – 4000（三菱 / 台達 / 歐姆龍）</option>
+          <option value="4000,20000">4000 – 20000（Allen-Bradley µA 模式）</option>
+          <option value="0,65535">0 – 65535（16-bit）</option>
+          <option value="custom">自訂（改下方上下限）</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin-top:10px">
+          <label for="pl-raw-low">Raw 下限（訊號下限對應）</label>
+          <div class="input-wrap"><input id="pl-raw-low" type="number" inputmode="numeric" value="0" step="1"></div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label for="pl-raw-high">Raw 上限（訊號上限對應）</label>
+          <div class="input-wrap"><input id="pl-raw-high" type="number" inputmode="numeric" value="27648" step="1"></div>
+        </div>
+      </div>
+      <p class="hint">本頁假設訊號下限對應 Raw 下限、訊號上限對應 Raw 上限；若模組的 4 mA 對應 Raw 4000 之類的偏移，請改 Raw 上下限自訂。
+        各廠模組的 Raw 範圍與超量程行為不同，請依模組手冊確認。4–20 mA 是「活零點」：依 <b>NAMUR NE43</b>，訊號<b>低於 3.6 mA 判為斷線 / 故障</b>，可用來做斷線偵測（實際門檻依設備設定）。</p>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">換算結果</div>
+        <div class="r-big" id="pl-r-big">—</div>
+        <div class="r-sub" id="pl-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="pl-badges"></div>
+        <div class="stats" id="pl-stats"></div>
+        <button class="copy-btn" data-copy="pl-copy-text">複製結果</button>
+        <span id="pl-copy-text" hidden></span>
+        <div class="formula" id="pl-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>量程對照<span class="sub">點任一列帶入訊號值</span></h3>
+        <div class="tbl-wrap"><table id="pl-table">
+          <thead><tr><th>量程</th><th class="num">訊號</th><th class="num">工程值</th><th class="num">Raw</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b style="color:var(--ink)">工控萬事通</b> · 計算結果供現場估算與選型參考，正式設計請依《用戶用電設備裝置規則》、設備銘牌與原廠手冊確認。
+  線徑安培容量依 PVC 管配線表（60℃ 絕緣、基準周圍溫度 35℃、同管 3 根以下），
+  <a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040100050002800-1151104-25000-005.pdf" target="_blank" rel="noopener">法規附表原文</a>；
+  IP 等級依 IEC 60529；螺絲扭力以預緊力 70% 降伏強度、K = 0.20 估算，潤滑約降 20–25%，實際依設備手冊；
+  AWG 容量為線性內插值僅供估算參考，實際設計請查閱台灣法規標準線徑並乘上修正係數（絕緣等級、周溫、管內導線條數）；SMD 代碼僅表示數值，耐壓與封裝另行確認；
+  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認。
+</footer>
+</main>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function num(el,def){var v=parseFloat(el.value);return isFinite(v)?v:(def||0)}
+function fmt(n,digits){
+  if(!isFinite(n))return "—";
+  if(n===0)return "0";
+  var a=Math.abs(n);
+  if(a>=10000)return n.toLocaleString("en-US",{maximumFractionDigits:0});
+  if(a>=100)return trim(n.toFixed(1));
+  if(a>=10)return trim(n.toFixed(2));
+  if(a>=1)return trim(n.toFixed(3));
+  if(a>=0.001)return trim(n.toPrecision(3));
+  return n.toExponential(2);
+  function trim(s){return s.replace(/\.?0+$/,"")}
+}
+function segInit(id,cb){
+  var box=$(id);
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    $$("#"+box.id+" button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    cb(b.dataset.v||b.dataset.n);
+  });
+}
+function segVal(id){var b=$(id+' button[aria-pressed="true"]');return b?(b.dataset.v||b.dataset.n):null}
+function segSet(id,val){$$("#"+id.slice(1)+" button").forEach(function(x){
+  x.setAttribute("aria-pressed",(x.dataset.v||x.dataset.n)===String(val)?"true":"false")})}
+
+/* tabs */
+$$(".tab").forEach(function(t){
+  t.addEventListener("click",function(){
+    $$(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")});
+    $$(".panel").forEach(function(p){p.classList.toggle("active",p.id===t.dataset.panel)});
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+
+/* copy buttons */
+$$(".copy-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    var txt=document.getElementById(b.dataset.copy).textContent;
+    function done(){var o=b.textContent;b.textContent="已複製";setTimeout(function(){b.textContent=o},1400)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done()}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+});
+
+/* ============ 1. 電阻色碼 ============ */
+var COLORS=[
+ {id:"black", name:"黑", css:"#1c1c1e", digit:0, mult:1,      tol:null, temp:250},
+ {id:"brown", name:"棕", css:"#7b3f16", digit:1, mult:10,     tol:1,    temp:100},
+ {id:"red",   name:"紅", css:"#d92b20", digit:2, mult:100,    tol:2,    temp:50},
+ {id:"orange",name:"橙", css:"#f97316", digit:3, mult:1e3,    tol:null, temp:15},
+ {id:"yellow",name:"黃", css:"#facc15", digit:4, mult:1e4,    tol:null, temp:25},
+ {id:"green", name:"綠", css:"#16a34a", digit:5, mult:1e5,    tol:0.5,  temp:20},
+ {id:"blue",  name:"藍", css:"#2563eb", digit:6, mult:1e6,    tol:0.25, temp:10},
+ {id:"violet",name:"紫", css:"#9333ea", digit:7, mult:1e7,    tol:0.1,  temp:5},
+ {id:"grey",  name:"灰", css:"#9aa3ab", digit:8, mult:1e8,    tol:0.05, temp:1},
+ {id:"white", name:"白", css:"#f8fafc", digit:9, mult:1e9,    tol:null, temp:null},
+ {id:"gold",  name:"金", css:"#d4a017", digit:null, mult:0.1,  tol:5,    temp:null},
+ {id:"silver",name:"銀", css:"#c0c7ce", digit:null, mult:0.01, tol:10,   temp:null}
+];
+function colorById(id){return COLORS.filter(function(c){return c.id===id})[0]}
+var bandState={n:4,sel:0,bands:{4:["brown","black","red","gold"],
+  5:["brown","black","black","brown","brown"],
+  6:["brown","black","black","brown","brown","red"]}};
+function bandRoles(n){
+  if(n===4)return[{r:"第一位數字",t:"digit"},{r:"第二位數字",t:"digit"},{r:"倍率",t:"mult"},{r:"誤差",t:"tol"}];
+  if(n===5)return[{r:"第一位數字",t:"digit"},{r:"第二位數字",t:"digit"},{r:"第三位數字",t:"digit"},{r:"倍率",t:"mult"},{r:"誤差",t:"tol"}];
+  return[{r:"第一位數字",t:"digit"},{r:"第二位數字",t:"digit"},{r:"第三位數字",t:"digit"},{r:"倍率",t:"mult"},{r:"誤差",t:"tol"},{r:"溫度係數",t:"temp"}];
+}
+function ohmFmt(v){
+  if(v>=1e9)return fmt(v/1e9)+" GΩ";
+  if(v>=1e6)return fmt(v/1e6)+" MΩ";
+  if(v>=1e3)return fmt(v/1e3)+" kΩ";
+  return fmt(v)+" Ω";
+}
+function renderResistor(){
+  var n=bandState.n,bands=bandState.bands[n],roles=bandRoles(n);
+  if(bandState.sel>=n)bandState.sel=n-1;
+  var vis=$("#resistor-visual"),lab=$("#band-labels");
+  var html='<div class="lead"></div><div class="body-r">';
+  bands.forEach(function(id,i){
+    if(i===n-1&&n>4||i===n-1)html+='<div class="band gap"></div>';
+    html+='<button class="band'+(i===bandState.sel?" sel":"")+'" data-i="'+i+'" aria-label="第'+(i+1)+'環 '+colorById(id).name+'色"><i style="background:'+colorById(id).css+'"></i></button>';
+  });
+  html+='</div><div class="lead"></div>';
+  vis.innerHTML=html;
+  var lh='<div class="spacer"></div><div class="inner">';
+  roles.forEach(function(r,i){
+    if(i===n-1)lh+='<span class="gap"></span>';
+    lh+='<span>'+r.r.replace("數字","").replace("第一位","第1位").replace("第二位","第2位").replace("第三位","第3位")+'</span>';
+  });
+  lh+='</div><div class="spacer"></div>';
+  lab.innerHTML=lh;
+  $$("#resistor-visual .band[data-i]").forEach(function(b){
+    b.addEventListener("click",function(){bandState.sel=+b.dataset.i;renderResistor()});
+  });
+  /* color picker */
+  var role=roles[bandState.sel];
+  $("#sel-band-no").textContent=bandState.sel+1;
+  $("#sel-band-role").textContent=role.r;
+  var grid=$("#color-grid");grid.innerHTML="";
+  COLORS.forEach(function(c){
+    if(role.t==="digit"&&c.digit===null)return;
+    if(role.t==="tol"&&c.tol===null)return;
+    if(role.t==="temp"&&c.temp===null)return;
+    var sub=role.t==="digit"?("數字 "+c.digit)
+      :role.t==="mult"?("× "+(c.mult>=1?fmt(c.mult):c.mult))
+      :role.t==="tol"?("±"+c.tol+"%"):("±"+c.temp+" ppm/K");
+    var btn=document.createElement("button");
+    btn.className="color-btn";
+    btn.setAttribute("aria-pressed",bands[bandState.sel]===c.id?"true":"false");
+    btn.innerHTML='<span class="sw" style="background:'+c.css+'"></span><span>'+c.name+'<small>'+sub+'</small></span>';
+    btn.addEventListener("click",function(){
+      bands[bandState.sel]=c.id;
+      if(bandState.sel<n-1)bandState.sel++;
+      renderResistor();
+    });
+    grid.appendChild(btn);
+  });
+  /* compute */
+  var digitCount=n===4?2:3,digits="",i;
+  for(i=0;i<digitCount;i++)digits+=colorById(bands[i]).digit;
+  var mult=colorById(bands[digitCount]).mult;
+  var tol=colorById(bands[digitCount+1]).tol;
+  var value=parseInt(digits,10)*mult;
+  var tempC=n===6?colorById(bands[5]).temp:null;
+  $("#r-value").innerHTML=ohmFmt(value).replace(/ (Ω|kΩ|MΩ|GΩ)$/,' <small>$1</small>')+
+    ' <small>±'+tol+'%</small>';
+  $("#r-detail").textContent=fmt(value)+" Ω"+(tempC?" · 溫度係數 ±"+tempC+" ppm/K":"")+
+    " · "+digits+" × "+(mult>=1?fmt(mult):mult);
+  $("#r-range").textContent=ohmFmt(value*(1-tol/100))+" ~ "+ohmFmt(value*(1+tol/100));
+  $("#r-code").textContent=bands.map(function(id){return colorById(id).name}).join(" · ");
+  $("#r-copy-text").textContent="電阻色碼 "+bands.map(function(id){return colorById(id).name}).join("-")+
+    " = "+ohmFmt(value)+" ±"+tol+"%（"+ohmFmt(value*(1-tol/100))+" ~ "+ohmFmt(value*(1+tol/100))+"）"+
+    (tempC?"，溫度係數 ±"+tempC+" ppm/K":"");
+}
+segInit("#band-count",function(v){bandState.n=+v;bandState.sel=0;renderResistor()});
+(function(){
+  var tb=$("#color-table tbody");
+  COLORS.forEach(function(c){
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td><span class="swatch" style="background:'+c.css+'"></span>'+c.name+'</td>'+
+      '<td class="num">'+(c.digit===null?"—":c.digit)+'</td>'+
+      '<td class="num">×'+(c.mult>=1000?("10^"+Math.round(Math.log10(c.mult))):(c.mult>=1?fmt(c.mult):c.mult))+'</td>'+
+      '<td class="num">'+(c.tol===null?"—":"±"+c.tol+"%")+'</td>'+
+      '<td class="num">'+(c.temp===null?"—":c.temp+" ppm/K")+'</td>';
+    tb.appendChild(tr);
+  });
+})();
+renderResistor();
+
+/* ============ 2. 馬達電流 ============ */
+var HP_KW=0.7457;
+var motorVolts={3:[220,380,440,480],1:[110,220]};
+function renderMotorChips(){
+  var phase=+segVal("#motor-phase");
+  var box=$("#m-volt-chips");box.innerHTML="";
+  motorVolts[phase].forEach(function(v){
+    var b=document.createElement("button");b.className="chip";b.textContent=v+" V";
+    b.setAttribute("aria-pressed",num($("#m-voltage"))===v?"true":"false");
+    b.addEventListener("click",function(){$("#m-voltage").value=v;calcMotor()});
+    box.appendChild(b);
+  });
+  var hp=$("#m-hp-chips");hp.innerHTML="";
+  [1,2,3,5,7.5,10,15,20,30,50].forEach(function(h){
+    var b=document.createElement("button");b.className="chip";b.textContent=h+" HP";
+    b.addEventListener("click",function(){
+      $("#m-power-unit").value="hp";$("#m-power").value=h;calcMotor();
+    });
+    hp.appendChild(b);
+  });
+}
+function calcMotor(){
+  renderMotorChips();
+  var phase=+segVal("#motor-phase"),dir=segVal("#motor-dir");
+  var V=num($("#m-voltage")),pf=Math.min(1,Math.max(0.05,num($("#m-pf"),0.85))),
+      eff=Math.min(1,Math.max(0.05,num($("#m-eff"),0.9)));
+  var k=phase===3?Math.sqrt(3):1;
+  $("#m-power-field").hidden=dir!=="p2i";
+  $("#m-current-field").hidden=dir!=="i2p";
+  var kw,amps;
+  if(dir==="p2i"){
+    var p=num($("#m-power"));
+    kw=$("#m-power-unit").value==="hp"?p*HP_KW:p;
+    amps=V>0?kw*1000/(k*V*pf*eff):0;
+    $("#m-r-label").textContent="滿載電流 FLC";
+    $("#m-r-big").innerHTML=fmt(amps)+' <small>A</small>';
+    $("#m-r-sub").textContent=(phase===3?"三相":"單相")+" "+fmt(V)+" V · 輸出 "+fmt(kw)+" kW（"+fmt(kw/HP_KW)+" HP）· PF "+pf+" · η "+eff;
+  }else{
+    amps=num($("#m-current"));
+    kw=k*V*amps*pf*eff/1000;
+    $("#m-r-label").textContent="輸出功率";
+    $("#m-r-big").innerHTML=fmt(kw)+' <small>kW</small>';
+    $("#m-r-sub").textContent=(phase===3?"三相":"單相")+" "+fmt(V)+" V · 電流 "+fmt(amps)+" A · 約 "+fmt(kw/HP_KW)+" HP · PF "+pf+" · η "+eff;
+  }
+  var pin=kw/eff, kva=k*V*amps/1000;
+  $("#m-stats").innerHTML=
+    stat("輸入功率",fmt(pin),"kW")+stat("視在功率",fmt(kva),"kVA")+
+    stat("概估啟動電流（6×FLC）",fmt(amps*6),"A")+
+    stat("導線容量建議（≥125% FLC）",fmt(amps*1.25),"A");
+  $("#m-formula").innerHTML=phase===3
+    ?"<b>三相：</b>I = P×1000 / (√3 × V × PF × η)"
+    :"<b>單相：</b>I = P×1000 / (V × PF × η)";
+  $("#m-copy-text").textContent="馬達"+(phase===3?"三相":"單相")+" "+fmt(V)+"V，輸出 "+fmt(kw)+" kW（"+
+    fmt(kw/HP_KW)+" HP），PF "+pf+"、η "+eff+"，滿載電流約 "+fmt(amps)+" A";
+  function stat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+' <small>'+u+'</small></div></div>'}
+}
+segInit("#motor-phase",function(v){
+  var cur=num($("#m-voltage"));
+  if(motorVolts[+v].indexOf(cur)<0)$("#m-voltage").value=+v===3?380:220;
+  calcMotor();
+});
+segInit("#motor-dir",calcMotor);
+["m-power","m-power-unit","m-current","m-voltage","m-pf","m-eff"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcMotor);
+  document.getElementById(id).addEventListener("change",calcMotor);
+});
+(function(){
+  var tb=$("#m-table tbody");
+  [0.37,0.75,1.5,2.2,3.7,5.5,7.5,11,15,22,30,37,55].forEach(function(kw){
+    function amps(V){return kw*1000/(Math.sqrt(3)*V*0.85*0.90)}
+    var tr=document.createElement("tr");tr.className="clickable";
+    tr.innerHTML="<td>"+kw+" kW</td><td class='num'>"+fmt(kw/HP_KW)+"</td>"+
+      "<td class='num'>"+fmt(amps(220))+"</td><td class='num'>"+fmt(amps(380))+"</td><td class='num'>"+fmt(amps(440))+"</td>";
+    tr.addEventListener("click",function(){
+      segSet("#motor-phase","3");segSet("#motor-dir","p2i");
+      $("#m-power-unit").value="kw";$("#m-power").value=kw;$("#m-voltage").value=380;
+      $("#m-pf").value=0.85;$("#m-eff").value=0.90;calcMotor();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+})();
+calcMotor();
+
+/* ============ 3. 線徑與壓降 ============ */
+/* label, 截面積 mm2, PVC管安培容量 A（60℃/35℃/同管≤3根） */
+var WIRES=[
+ ["1.6 mm 單線",2.01,13],["2.0 mm 單線",3.14,18],["3.5 mm²",3.5,19],["5.5 mm²",5.5,25],
+ ["8 mm²",8,33],["14 mm²",14,50],["22 mm²",22,60],["30 mm²",30,75],["38 mm²",38,85],
+ ["50 mm²",50,100],["60 mm²",60,115],["80 mm²",80,140],["100 mm²",100,160],
+ ["125 mm²",125,185],["150 mm²",150,215],["200 mm²",200,251],["250 mm²",250,292]
+];
+var MAT={cu:{rho:0.0175,alpha:0.00393,name:"銅"},al:{rho:0.0282,alpha:0.00403,name:"鋁"}};
+(function(){
+  var sel=$("#w-size");
+  var auto=document.createElement("option");auto.value="auto";auto.textContent="自動推薦（符合壓降與容量）";
+  sel.appendChild(auto);
+  WIRES.forEach(function(w,i){
+    var o=document.createElement("option");o.value=i;
+    o.textContent=w[0]+"（容量 "+w[2]+" A）";sel.appendChild(o);
+  });
+  sel.value="auto";
+  var chips=$("#w-volt-chips");
+  [110,220,380,440].forEach(function(v){
+    var b=document.createElement("button");b.className="chip";b.textContent=v+" V";
+    b.addEventListener("click",function(){$("#w-voltage").value=v;calcWire()});
+    chips.appendChild(b);
+  });
+})();
+function wireCalc(idx,phase,V,I,L,pf,mat,temp){
+  var w=WIRES[idx];
+  var rho=mat.rho*(1+mat.alpha*(temp-20));
+  var R=rho*L/w[1];                       /* 單根導線電阻 Ω */
+  var vd=(phase===3?Math.sqrt(3):2)*I*R*pf;
+  var loss=(phase===3?3:2)*I*I*R;
+  var amp=mat===MAT.al?w[2]*0.78:w[2];    /* 鋁線容量概估 */
+  return{label:w[0],area:w[1],amp:amp,R:R,vd:vd,pct:V>0?vd/V*100:0,loss:loss};
+}
+function calcWire(){
+  var phase=+segVal("#w-phase"),V=num($("#w-voltage")),I=num($("#w-current")),
+      L=num($("#w-length")),pf=Math.min(1,Math.max(0.05,num($("#w-pf"),0.9))),
+      mat=MAT[$("#w-material").value],temp=+$("#w-temp").value,
+      target=+segVal("#w-target");
+  $$("#w-volt-chips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed",parseFloat(c.textContent)===V?"true":"false")});
+  var results=WIRES.map(function(_,i){return wireCalc(i,phase,V,I,L,pf,mat,temp)});
+  var recIdx=-1;
+  results.forEach(function(r,i){if(recIdx<0&&r.pct<=target&&r.amp>=I)recIdx=i});
+  var selVal=$("#w-size").value;
+  var idx=selVal==="auto"?(recIdx>=0?recIdx:WIRES.length-1):+selVal;
+  var r=results[idx];
+  $("#w-r-big").innerHTML=fmt(r.vd)+' <small>V</small> <small>（'+fmt(r.pct)+'%）</small>';
+  $("#w-r-sub").textContent=(phase===3?"三相":"單相")+" "+fmt(V)+" V · "+fmt(I)+" A · 單程 "+fmt(L)+" m · "+
+    mat.name+"線 "+r.label+(selVal==="auto"?"（自動推薦）":"")+" · 負載端電壓約 "+fmt(V-r.vd)+" V";
+  var vdOk=r.pct<=target, ampOk=r.amp>=I;
+  $("#w-badges").innerHTML=
+    '<span class="badge '+(vdOk?"good":"bad")+'">壓降 '+(vdOk?"符合":"超過")+" "+target+"%</span>"+
+    '<span class="badge '+(ampOk?"good":"bad")+'">安培容量 '+(ampOk?"足夠":"不足")+"</span>"+
+    (recIdx>=0&&idx!==recIdx?'<span class="badge warn">建議線徑 '+WIRES[recIdx][0]+"</span>":"")+
+    (recIdx<0?'<span class="badge bad">表列線徑皆無法同時滿足，請縮短距離或提高電壓</span>':"");
+  $("#w-stats").innerHTML=
+    stat("單根導線總電阻 R×L",fmt(r.R),"Ω")+stat("線路損失",fmt(r.loss),"W")+
+    stat("安培容量",fmt(r.amp),"A")+stat("容量使用率",fmt(r.amp>0?I/r.amp*100:0),"%");
+  var rhoT=mat.rho*(1+mat.alpha*(temp-20)), rPerM=rhoT/r.area;
+  $("#w-formula").innerHTML=(phase===3
+    ?"<b>三相壓降：</b>ΔV = √3 × I × L × (R cosθ + X sinθ)，忽略電抗 X 時 ≈ √3 × I × L × R × PF"
+    :"<b>單相壓降：</b>ΔV = 2 × I × L × (R cosθ + X sinθ)，忽略電抗 X 時 ≈ 2 × I × L × R × PF")+
+    "<br>L = 單程距離（m）；R = 每單位長度電阻 = ρ/A = "+fmt(rPerM*1000)+" mΩ/m（"+
+    mat.name+" ρ = "+mat.rho+" Ω·mm²/m @20℃，工程計算值，已依導體溫度修正）"+
+    "<br>大線徑（38 mm² 以上）或低 PF 負載，電抗 X 不可忽略，應以完整式校核。";
+  $("#w-copy-text").textContent="線徑計算："+(phase===3?"三相":"單相")+" "+fmt(V)+"V、"+fmt(I)+"A、單程 "+fmt(L)+
+    "m，"+mat.name+"線 "+r.label+"，電壓降 "+fmt(r.vd)+" V（"+fmt(r.pct)+"%），負載端約 "+fmt(V-r.vd)+" V";
+  var tb=$("#w-table tbody");tb.innerHTML="";
+  results.forEach(function(x,i){
+    var ok=x.pct<=target&&x.amp>=I;
+    var tr=document.createElement("tr");
+    tr.className="clickable"+(i===idx?" hl":"");
+    tr.innerHTML="<td>"+x.label+(i===recIdx?' <span class="badge good">推薦</span>':"")+"</td>"+
+      "<td class='num'>"+fmt(x.amp)+" A</td><td class='num'>"+fmt(x.vd)+" V</td>"+
+      "<td class='num'>"+fmt(x.pct)+"%</td>"+
+      "<td>"+(ok?'<span class="badge good">符合</span>':'<span class="badge bad">不符</span>')+"</td>";
+    tr.addEventListener("click",function(){$("#w-size").value=String(i);calcWire()});
+    tb.appendChild(tr);
+  });
+  $("#w-table-note").textContent="安培容量：PVC 管配線、60℃ 絕緣、基準周圍溫度 35℃、同管載流導線 3 根以下（銅線）"+
+    (mat===MAT.al?"；鋁線容量以銅線表 ×0.78 概估，正式選型請查原廠資料":"")+
+    "。本表壓降忽略電抗 X；大線徑（38 mm² 以上）或低 PF 負載應納入電抗項 ΔV=√3×I×L×(R cosθ+X sinθ) 校核（L 為單程距離，R 為每單位長度電阻）。";
+  function stat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+' <small>'+u+'</small></div></div>'}
+}
+segInit("#w-phase",function(v){
+  var cur=num($("#w-voltage"));
+  if(+v===1&&(cur===380||cur===440))$("#w-voltage").value=220;
+  if(+v===3&&cur===110)$("#w-voltage").value=380;
+  calcWire();
+});
+segInit("#w-target",calcWire);
+["w-voltage","w-current","w-length","w-pf","w-material","w-temp","w-size"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcWire);
+  document.getElementById(id).addEventListener("change",calcWire);
+});
+calcWire();
+
+/* ============ 4. 單位換算 ============ */
+var UNITS={
+ pressure:{label:"壓力",base:"Pa",note:"現場氣壓常用 kgf/cm² 與 bar：1 kgf/cm² = 0.981 bar ≈ 14.22 psi；空壓機銘牌 psi 換算請注意表壓（gauge）與絕對壓力差 1 atm。",
+  units:[["Pa","Pa（帕）",1],["kPa","kPa",1e3],["MPa","MPa",1e6],["bar","bar",1e5],
+   ["kgf/cm²","kgf/cm² 公斤",98066.5],["psi","psi",6894.757],
+   ["atm","atm 大氣壓",101325],["mmHg","mmHg",133.322],["inHg","inHg",3386.39],["mbar","mbar",100]],
+  presets:[[6,"kgf/cm²","氣壓 6 公斤"],[0.7,"MPa","0.7 MPa"],[100,"psi","100 psi"],[1,"atm","1 atm"]],
+  defFrom:"kgf/cm²",defTo:"bar",defVal:6},
+ torque:{label:"扭力",base:"N·m",note:"螺絲鎖付常用 kgf·cm / N·m；美規工具與馬達銘牌常見 lbf·ft。1 kgf·m = 9.807 N·m。",
+  units:[["N·m","N·m 牛頓米",1],["N·cm","N·cm",0.01],["kgf·m","kgf·m 公斤米",9.80665],
+   ["kgf·cm","kgf·cm",0.0980665],["lbf·ft","lbf·ft 呎磅",1.355818],
+   ["lbf·in","lbf·in 吋磅",0.112985],["ozf·in","ozf·in",0.00706155]],
+  presets:[[10,"N·m","10 N·m"],[100,"kgf·cm","100 kgf·cm"],[1,"kgf·m","1 kgf·m"],[50,"lbf·ft","50 lbf·ft"]],
+  defFrom:"N·m",defTo:"kgf·cm",defVal:10},
+ flow:{label:"流量",base:"m³/h",note:"泵浦與風機銘牌常用 m³/h、L/min；空壓與真空設備常見 CFM。氣體流量請注意標準狀態（Nm³/h）與實際狀態差異。GPM 為美制加侖（GPM (US)），與英制加侖不同。",
+  units:[["m³/h","m³/h",1],["L/min","L/min 公升/分",0.06],["L/s","L/s",3.6],
+   ["m³/min","m³/min",60],["CFM","CFM ft³/min",1.699011],["GPM (US)","GPM (US) 美制加侖/分",0.227125]],
+  presets:[[100,"L/min","100 L/min"],[10,"m³/h","10 m³/h"],[100,"CFM","100 CFM"],[1,"m³/min","1 m³/min"]],
+  defFrom:"L/min",defTo:"m³/h",defVal:100},
+ temp:{label:"溫度",base:"℃",note:"℃ → ℉：×9/5+32；絕對溫度 K = ℃ + 273.15。馬達溫升等級（如 Class F 155℃）為絕緣耐熱溫度。",
+  units:[["℃","℃ 攝氏",null],["℉","℉ 華氏",null],["K","K 克耳文",null]],
+  presets:[[25,"℃","室溫 25℃"],[80,"℃","80℃"],[155,"℃","F 級絕緣 155℃"],[212,"℉","212℉"]],
+  defFrom:"℃",defTo:"℉",defVal:80}
+};
+var uCat="pressure";
+function toBase(cat,val,unit){
+  if(cat==="temp"){return unit==="℃"?val:unit==="℉"?(val-32)*5/9:val-273.15}
+  var u=UNITS[cat].units.filter(function(x){return x[0]===unit})[0];
+  return val*u[2];
+}
+function fromBase(cat,base,unit){
+  if(cat==="temp"){return unit==="℃"?base:unit==="℉"?base*9/5+32:base+273.15}
+  var u=UNITS[cat].units.filter(function(x){return x[0]===unit})[0];
+  return base/u[2];
+}
+function fillUnitSelects(){
+  var c=UNITS[uCat];
+  [["u-from",c.defFrom],["u-to",c.defTo]].forEach(function(pair){
+    var sel=document.getElementById(pair[0]);sel.innerHTML="";
+    c.units.forEach(function(u){
+      var o=document.createElement("option");o.value=u[0];o.textContent=u[1];sel.appendChild(o);
+    });
+    sel.value=pair[1];
+  });
+  $("#u-value").value=c.defVal;
+  $("#u-note").textContent=c.note;
+  var box=$("#u-presets");box.innerHTML="";
+  c.presets.forEach(function(p){
+    var b=document.createElement("button");b.className="chip";b.textContent=p[2];
+    b.addEventListener("click",function(){
+      $("#u-value").value=p[0];$("#u-from").value=p[1];calcUnit();
+    });
+    box.appendChild(b);
+  });
+}
+function calcUnit(){
+  var val=num($("#u-value")),from=$("#u-from").value,to=$("#u-to").value;
+  var base=toBase(uCat,val,from),out=fromBase(uCat,base,to);
+  $("#u-r-big").innerHTML=fmt(out)+' <small>'+to+'</small>';
+  $("#u-r-sub").textContent=fmt(val)+" "+from+" = "+fmt(out)+" "+to;
+  $("#u-copy-text").textContent=UNITS[uCat].label+"換算："+fmt(val)+" "+from+" = "+fmt(out)+" "+to;
+  var tb=$("#u-table tbody");tb.innerHTML="";
+  UNITS[uCat].units.forEach(function(u){
+    var tr=document.createElement("tr");
+    if(u[0]===to)tr.className="hl";
+    tr.innerHTML="<td>"+u[1]+"</td><td class='num'>"+fmt(fromBase(uCat,base,u[0]))+"</td>";
+    tb.appendChild(tr);
+  });
+}
+segInit("#u-cat",function(v){uCat=v;fillUnitSelects();calcUnit()});
+["u-value","u-from","u-to"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcUnit);
+  document.getElementById(id).addEventListener("change",calcUnit);
+});
+$("#u-swap").addEventListener("click",function(){
+  var f=$("#u-from").value;$("#u-from").value=$("#u-to").value;$("#u-to").value=f;
+  $("#u-value").value=fmt(fromBase(uCat,toBase(uCat,num($("#u-value")),f),$("#u-from").value));
+  calcUnit();
+});
+fillUnitSelects();calcUnit();
+
+/* ============ 5. IP 等級 ============ */
+var IP1=[
+ ["0","無防護","無","開放式設備，僅限乾燥受控環境"],
+ ["1","防手背觸及","≥50 mm 固體","防手背碰觸危險部位"],
+ ["2","防手指觸及","≥12.5 mm 固體","一般室內配電盤常見下限"],
+ ["3","防工具觸及","≥2.5 mm 固體","防螺絲起子、粗電線伸入"],
+ ["4","防細線觸及","≥1.0 mm 固體","防細電線、昆蟲等伸入"],
+ ["5","防塵（有限）","粉塵少量進入不影響運作","粉塵環境可接受少量入塵"],
+ ["6","塵密","粉塵完全不得進入","粉塵、水氣環境的標準選擇"]
+];
+var IP2=[
+ ["0","無防水","無","僅限乾燥環境"],
+ ["1","防垂直滴水","垂直落下水滴","天花板凝結水滴落"],
+ ["2","防傾斜滴水","傾斜 15° 內滴水","牆面安裝設備"],
+ ["3","防淋水","與垂直 60° 內淋水","輕微淋雨、噴霧"],
+ ["4","防潑水","任意方向潑水","一般戶外、清洗潑濺"],
+ ["5","防噴水","6.3 mm 噴嘴、12.5 L/min 水柱","雨淋、一般水管沖洗"],
+ ["6","防強力噴水","12.5 mm 噴嘴、100 L/min 水柱","大水量沖洗、甲板環境"],
+ ["7","防短時浸水","水深 1 m、30 分鐘","掉入水中、短時淹水"],
+ ["8","防持續浸水","深度/時間由原廠標示","長期水下使用（依標示條件）"],
+ ["9","防高溫高壓噴水","約 80℃、14–16 L/min 近距離噴射","食品廠高溫高壓清洗"],
+ ["9K","防高溫高壓噴水（車輛標準）","約 80℃、8–10 MPa 近距離噴射","食品、車輛、戶外感測器清洗"]
+];
+var IP_COMMON=[
+ ["IP20","室內配電盤、變頻器（盤內安裝）"],
+ ["IP40","室內控制箱、防昆蟲伸入"],
+ ["IP54","一般工業馬達、控制箱（防塵防潑水）"],
+ ["IP55","戶外控制箱、防噴水"],
+ ["IP65","HMI 面板、戶外箱體、感測器（塵密防噴水）"],
+ ["IP66","強力沖洗環境、船舶甲板設備"],
+ ["IP67","感測器、連接器（短時浸水）"],
+ ["IP68","水下設備（依原廠標示深度）"],
+ ["IP69K","食品廠高溫高壓清洗設備"]
+];
+var ipSel={d1:"6",d2:"5"};
+function renderIP(){
+  var a=IP1.filter(function(x){return x[0]===ipSel.d1})[0];
+  var b=IP2.filter(function(x){return x[0]===ipSel.d2})[0];
+  $("#ip-d1-show").textContent=ipSel.d1;
+  $("#ip-d2-show").textContent=ipSel.d2;
+  $("#ip-d1-label").textContent="第一位 "+a[0]+" · 防固體";
+  $("#ip-d1-title").textContent=a[1];
+  $("#ip-d1-desc").textContent="試驗："+a[2];
+  $("#ip-d2-label").textContent="第二位 "+b[0]+" · 防水";
+  $("#ip-d2-title").textContent=b[1];
+  $("#ip-d2-desc").textContent="試驗："+b[2];
+  var code="IP"+ipSel.d1+ipSel.d2;
+  var common=IP_COMMON.filter(function(x){return x[0]===code})[0];
+  $("#ip-use").textContent=common?("典型應用："+common[1])
+    :("適用情境："+a[3]+"；"+b[3]);
+  $$("#ip-d1-btns .digit-btn").forEach(function(x){
+    x.setAttribute("aria-pressed",x.textContent===ipSel.d1?"true":"false")});
+  $$("#ip-d2-btns .digit-btn").forEach(function(x){
+    x.setAttribute("aria-pressed",x.textContent===ipSel.d2?"true":"false")});
+  $$("#ip-common .common-card").forEach(function(x){
+    x.setAttribute("aria-pressed",x.dataset.code===code?"true":"false")});
+  [["#ip-table1",ipSel.d1],["#ip-table2",ipSel.d2]].forEach(function(pair){
+    $$(pair[0]+" tbody tr").forEach(function(tr){
+      tr.classList.toggle("hl",tr.dataset.d===pair[1])});
+  });
+}
+(function(){
+  var b1=$("#ip-d1-btns"),b2=$("#ip-d2-btns");
+  IP1.forEach(function(x){
+    var btn=document.createElement("button");btn.className="digit-btn";btn.textContent=x[0];
+    btn.setAttribute("aria-label","第一位 "+x[0]+" "+x[1]);
+    btn.addEventListener("click",function(){ipSel.d1=x[0];renderIP()});
+    b1.appendChild(btn);
+  });
+  IP2.forEach(function(x){
+    var btn=document.createElement("button");
+    btn.className="digit-btn"+(x[0].length>1?" wide":"");btn.textContent=x[0];
+    btn.setAttribute("aria-label","第二位 "+x[0]+" "+x[1]);
+    btn.addEventListener("click",function(){ipSel.d2=x[0];renderIP()});
+    b2.appendChild(btn);
+  });
+  var cg=$("#ip-common");
+  IP_COMMON.forEach(function(x){
+    var btn=document.createElement("button");btn.className="common-card";btn.dataset.code=x[0];
+    btn.innerHTML="<b>"+x[0]+"</b><span>"+x[1]+"</span>";
+    btn.addEventListener("click",function(){
+      ipSel.d1=x[0].charAt(2);ipSel.d2=x[0].slice(3);renderIP();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    cg.appendChild(btn);
+  });
+  [["#ip-table1",IP1],["#ip-table2",IP2]].forEach(function(pair){
+    var tb=$(pair[0]+" tbody");
+    pair[1].forEach(function(x){
+      var tr=document.createElement("tr");tr.dataset.d=x[0];tr.className="clickable";
+      tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>"+x[0]+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td>";
+      tr.addEventListener("click",function(){
+        if(pair[0]==="#ip-table1")ipSel.d1=x[0];else ipSel.d2=x[0];
+        renderIP();
+      });
+      tb.appendChild(tr);
+    });
+  });
+})();
+renderIP();
+
+/* ============ 6. 歐姆定律 / 功率 ============ */
+function scaleFmt(v,units){ /* units: [[factor,label],...] 由小到大，v 以中間單位計 */
+  var a=Math.abs(v),i=1;
+  if(a>0&&a<1)i=0; else if(a>=1000&&units[2])i=2;
+  return fmt(v/units[i][0])+" "+units[i][1];
+}
+function vFmt(v){return scaleFmt(v,[[0.001,"mV"],[1,"V"],[1000,"kV"]])}
+function iFmt(v){return scaleFmt(v,[[0.001,"mA"],[1,"A"],[1000,"kA"]])}
+function pFmt(v){return scaleFmt(v,[[0.001,"mW"],[1,"W"],[1000,"kW"]])}
+var OHM_FIELDS=[["v","V","電壓",vFmt],["i","I","電流",iFmt],["r","R","電阻",ohmFmt],["p","P","功率",pFmt]];
+function calcOhm(){
+  var vals={},filled=[],invalid=[];
+  OHM_FIELDS.forEach(function(f){
+    var el=$("#o-"+f[0]),raw=el.value.trim(),v=parseFloat(raw);
+    var bad=raw!==""&&(!isFinite(v)||v<=0);
+    el.parentElement.classList.toggle("filled",raw!==""&&!bad);
+    el.parentElement.classList.toggle("invalid",bad);
+    if(bad)invalid.push({f:f,v:v});
+    else if(raw!==""){vals[f[0]]=v;filled.push(f[0])}
+  });
+  var big=$("#o-r-big"),sub=$("#o-r-sub"),stats=$("#o-stats"),formula=$("#o-formula");
+  if(invalid.length){
+    big.textContent="輸入值需大於 0";
+    sub.textContent=invalid.map(function(x){
+      return x.f[1]+" "+x.f[2]+(isFinite(x.v)&&x.v<0
+        ?" 為負數：本工具以大小計算，請填絕對值（方向另行判斷）"
+        :" 為 0：互推公式需以已知量作分母（如 I = P÷V、R = V÷I），分母為零無法計算");
+    }).join("；")+"。請改填大於 0 的數值，或清空該格。";
+    stats.innerHTML="";formula.innerHTML="<b>V = I × R</b>　<b>P = V × I</b>（DC / 純電阻 AC；電感性負載 P = V × I × cosθ）";
+    $("#o-copy-text").textContent="";return;
+  }
+  if(filled.length!==2){
+    big.textContent=filled.length<2?"再填一格":"請保留兩格";
+    sub.textContent=filled.length<2
+      ?"目前填了 "+filled.length+" 格，任填兩格即可算出其他兩格。"
+      :"目前填了 "+filled.length+" 格，請清空多餘欄位、只留兩個已知量（或按清除全部重填）。";
+    stats.innerHTML="";formula.innerHTML="<b>V = I × R</b>　<b>P = V × I</b>";
+    $("#o-copy-text").textContent="";return;
+  }
+  var V=vals.v,I=vals.i,R=vals.r,P=vals.p,how="";
+  if(V!==undefined&&I!==undefined){R=V/I;P=V*I;how="R = V÷I = "+fmt(V)+"÷"+fmt(I)+"；P = V×I = "+fmt(V)+"×"+fmt(I)}
+  else if(V!==undefined&&R!==undefined){I=V/R;P=V*V/R;how="I = V÷R = "+fmt(V)+"÷"+fmt(R)+"；P = V²÷R = "+fmt(V)+"²÷"+fmt(R)}
+  else if(V!==undefined&&P!==undefined){I=P/V;R=V*V/P;how="I = P÷V = "+fmt(P)+"÷"+fmt(V)+"；R = V²÷P = "+fmt(V)+"²÷"+fmt(P)}
+  else if(I!==undefined&&R!==undefined){V=I*R;P=I*I*R;how="V = I×R = "+fmt(I)+"×"+fmt(R)+"；P = I²×R = "+fmt(I)+"²×"+fmt(R)}
+  else if(I!==undefined&&P!==undefined){V=P/I;R=P/(I*I);how="V = P÷I = "+fmt(P)+"÷"+fmt(I)+"；R = P÷I² = "+fmt(P)+"÷"+fmt(I)+"²"}
+  else{V=Math.sqrt(P*R);I=Math.sqrt(P/R);how="V = √(P×R) = √("+fmt(P)+"×"+fmt(R)+")；I = √(P÷R) = √("+fmt(P)+"÷"+fmt(R)+")"}
+  var all={v:V,i:I,r:R,p:P};
+  var computed=OHM_FIELDS.filter(function(f){return filled.indexOf(f[0])<0});
+  big.innerHTML=computed.map(function(f){
+    return f[1]+" = "+f[3](all[f[0]]).replace(/ ([^ ]+)$/,' <small>$1</small>');
+  }).join('<br>');
+  sub.textContent="已知 "+filled.map(function(k){
+    var f=OHM_FIELDS.filter(function(x){return x[0]===k})[0];return f[1]+" = "+f[3](all[k]);
+  }).join("、");
+  stats.innerHTML=OHM_FIELDS.map(function(f){
+    var known=filled.indexOf(f[0])>=0;
+    return '<div class="stat"><div class="s-label">'+f[1]+" "+f[2]+(known?"（已知）":"（算出）")+
+      '</div><div class="s-val">'+f[3](all[f[0]])+"</div></div>";
+  }).join("");
+  formula.innerHTML="<b>本次代入：</b>"+how+"<br><b>V = I × R</b>　<b>P = V × I</b>（適用於 DC 或純電阻 AC 負載；馬達等電感性負載需代入功率因數 cosθ，P = V × I × cosθ）";
+  $("#o-copy-text").textContent="歐姆定律：V = "+vFmt(V)+"，I = "+iFmt(I)+"，R = "+ohmFmt(R)+"，P = "+pFmt(P);
+}
+(function(){
+  var presets=[["24V / 2A",{v:24,i:2}],["220V / 10Ω 加熱器",{v:220,r:10}],
+    ["12V / 60W 燈泡",{v:12,p:60}],["5V / 20mA LED 串聯",{v:5,i:0.02}]];
+  var box=$("#o-presets");
+  presets.forEach(function(p){
+    var b=document.createElement("button");b.className="chip";b.textContent=p[0];
+    b.addEventListener("click",function(){
+      OHM_FIELDS.forEach(function(f){$("#o-"+f[0]).value=p[1][f[0]]!==undefined?p[1][f[0]]:""});
+      calcOhm();
+    });
+    box.appendChild(b);
+  });
+  $("#o-clear").addEventListener("click",function(){
+    OHM_FIELDS.forEach(function(f){$("#o-"+f[0]).value=""});calcOhm();$("#o-v").focus();
+  });
+  OHM_FIELDS.forEach(function(f){
+    document.getElementById("o-"+f[0]).addEventListener("input",calcOhm);
+  });
+})();
+calcOhm();
+
+/* ============ 7. AWG 換算 ============ */
+var AWG_LIST=[];
+(function(){
+  var n;
+  for(n=30;n>=1;n--)AWG_LIST.push({label:String(n),n:n});
+  ["1/0","2/0","3/0","4/0"].forEach(function(l,i){AWG_LIST.push({label:l,n:-i})});
+  AWG_LIST.forEach(function(g){
+    g.dia=0.127*Math.pow(92,(36-g.n)/39);
+    g.area=Math.PI*g.dia*g.dia/4;
+  });
+})();
+function awgAmpRef(area){
+  var pts=[[0,0]].concat(WIRES.map(function(w){return[w[1],w[2]]}));
+  for(var i=1;i<pts.length;i++){
+    if(area<=pts[i][0]){
+      var a=pts[i-1],b=pts[i];
+      return a[1]+(b[1]-a[1])*(area-a[0])/(b[0]-a[0]);
+    }
+  }
+  return pts[pts.length-1][1];
+}
+function awgNearestStd(area){
+  var best=WIRES[0],bd=Infinity;
+  WIRES.forEach(function(w){
+    var d=Math.abs(Math.log(area/w[1]));
+    if(d<bd){bd=d;best=w}
+  });
+  return best;
+}
+var awgSel=null;
+function renderAwg(fromMm2){
+  var g=awgSel;if(!g)return;
+  if(!fromMm2)$("#a-mm2").value=fmt(g.area);
+  $("#a-awg").value=g.label;
+  var amp=awgAmpRef(g.area),std=awgNearestStd(g.area);
+  $("#a-r-big").innerHTML=g.label+' <small>AWG</small> = '+fmt(g.area)+' <small>mm²</small>';
+  $("#a-r-sub").textContent="直徑 "+fmt(g.dia)+" mm · 最接近台灣常用線徑 "+std[0]+"（"+fmt(std[1])+" mm²）";
+  $("#a-stats").innerHTML=
+    astat("導體直徑（實心）",fmt(g.dia),"mm")+astat("截面積",fmt(g.area),"mm²")+
+    astat("容量（線性內插，僅供估算）",fmt(amp),"A")+
+    astat("銅線電阻 @20℃",fmt(17.5/g.area),"Ω/km")+
+    astat("最接近台規線徑",std[0],"");
+  $("#a-copy-text").textContent="AWG 換算："+g.label+" AWG = 直徑 "+fmt(g.dia)+" mm、截面積 "+fmt(g.area)+
+    " mm²，容量約 "+fmt(amp)+" A（線性內插估算，僅供參考），最接近台規 "+std[0];
+  $$("#a-table tbody tr").forEach(function(tr){
+    tr.classList.toggle("hl",tr.dataset.label===g.label)});
+  function astat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+(u?' <small>'+u+"</small>":"")+"</div></div>"}
+}
+(function(){
+  var sel=$("#a-awg");
+  AWG_LIST.forEach(function(g){
+    var o=document.createElement("option");o.value=g.label;
+    o.textContent=g.label+" AWG";sel.appendChild(o);
+  });
+  sel.addEventListener("change",function(){
+    awgSel=AWG_LIST.filter(function(g){return g.label===sel.value})[0];renderAwg(false);
+  });
+  $("#a-mm2").addEventListener("input",function(){
+    var v=parseFloat($("#a-mm2").value);
+    if(!isFinite(v)||v<=0)return;
+    var best=AWG_LIST[0],bd=Infinity;
+    AWG_LIST.forEach(function(g){
+      var d=Math.abs(Math.log(v/g.area));
+      if(d<bd){bd=d;best=g}
+    });
+    awgSel=best;renderAwg(true);
+  });
+  var box=$("#a-presets");
+  ["24","18","14","12","10","8","4","1/0"].forEach(function(l){
+    var b=document.createElement("button");b.className="chip";b.textContent=l+" AWG";
+    b.addEventListener("click",function(){
+      awgSel=AWG_LIST.filter(function(g){return g.label===l})[0];renderAwg(false);
+    });
+    box.appendChild(b);
+  });
+  var tb=$("#a-table tbody");
+  AWG_LIST.forEach(function(g){
+    var tr=document.createElement("tr");tr.className="clickable";tr.dataset.label=g.label;
+    tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>"+g.label+"</td>"+
+      "<td class='num'>"+fmt(g.dia)+"</td><td class='num'>"+fmt(g.area)+"</td>"+
+      "<td class='num'>"+fmt(awgAmpRef(g.area))+"</td><td>"+awgNearestStd(g.area)[0]+"</td>";
+    tr.addEventListener("click",function(){awgSel=g;renderAwg(false);
+      window.scrollTo({top:0,behavior:"smooth"})});
+    tb.appendChild(tr);
+  });
+  awgSel=AWG_LIST.filter(function(g){return g.label==="14"})[0];
+  renderAwg(false);
+})();
+
+/* ============ 8. 螺絲扭力 ============ */
+/* [規格, 螺距 mm, 應力截面積 mm²] 粗牙 */
+var BOLTS=[[3,0.5,5.03],[4,0.7,8.78],[5,0.8,14.2],[6,1.0,20.1],[8,1.25,36.6],
+  [10,1.5,58.0],[12,1.75,84.3],[14,2.0,115],[16,2.0,157],[18,2.5,192],
+  [20,2.5,245],[22,2.5,303],[24,3.0,353]];
+/* [等級, 降伏強度 MPa] */
+var GRADES=[["4.6",240],["8.8",640],["10.9",900],["12.9",1080]];
+function yieldMPa(bolt,grade){
+  /* 8.8 級：M16 以下降伏 640 MPa，M18 以上 660 MPa（ISO 898-1） */
+  return grade[0]==="8.8"&&bolt[0]>16?660:grade[1];
+}
+function boltTorque(bolt,grade){
+  return 0.20*(0.7*yieldMPa(bolt,grade)*bolt[2])*bolt[0]/1000; /* N·m，乾式 K=0.20、70% 降伏預緊力 */
+}
+function renderTorque(){
+  var size=+$("#t-size").value,gradeName=segVal("#t-grade"),lube=segVal("#t-lube")==="lube";
+  var bolt=BOLTS.filter(function(b){return b[0]===size})[0];
+  var grade=GRADES.filter(function(g){return g[0]===gradeName})[0];
+  var dry=boltTorque(bolt,grade),preload=0.7*yieldMPa(bolt,grade)*bolt[2]/1000; /* kN */
+  $("#t-r-label").textContent="M"+size+" · "+gradeName+" 級 · "+(lube?"潤滑":"乾式")+"建議鎖緊扭力";
+  if(lube){
+    $("#t-r-big").innerHTML=fmt(dry*0.75)+"–"+fmt(dry*0.80)+' <small>N·m</small>';
+    $("#t-r-sub").textContent="乾式 "+fmt(dry)+" N·m 降低 20–25%（潤滑摩擦較小，勿照乾式扭力鎖）";
+  }else{
+    $("#t-r-big").innerHTML=fmt(dry)+' <small>N·m</small>';
+    $("#t-r-sub").textContent="粗牙螺距 "+bolt[1]+" mm · 乾式無潤滑 · 潤滑時降為 "+fmt(dry*0.75)+"–"+fmt(dry*0.80)+" N·m";
+  }
+  var mid=lube?dry*0.775:dry;
+  $("#t-stats").innerHTML=
+    tstat("公斤米",fmt(mid/9.80665),"kgf·m")+tstat("呎磅",fmt(mid/1.355818),"lbf·ft")+
+    tstat("目標預緊力",fmt(preload),"kN")+tstat("降伏強度",yieldMPa(bolt,grade),"MPa")+tstat("螺距（粗牙）",bolt[1],"mm");
+  $("#t-copy-text").textContent="螺絲扭力：M"+size+"（螺距 "+bolt[1]+" mm）"+gradeName+" 級，"+
+    (lube?"潤滑":"乾式")+"建議扭力 "+(lube?fmt(dry*0.75)+"–"+fmt(dry*0.80):fmt(dry))+
+    " N·m（約 "+fmt(mid/9.80665)+" kgf·m），實際依設備手冊";
+  $$("#t-table tbody tr").forEach(function(tr){
+    tr.classList.toggle("row-sel",+tr.dataset.size===size);
+    Array.prototype.forEach.call(tr.querySelectorAll("td.cell-pick"),function(td){
+      td.classList.toggle("cell-sel",+tr.dataset.size===size&&td.dataset.grade===gradeName);
+    });
+  });
+  function tstat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+' <small>'+u+"</small></div></div>"}
+}
+(function(){
+  var sel=$("#t-size");
+  BOLTS.forEach(function(b){
+    var o=document.createElement("option");o.value=b[0];
+    o.textContent="M"+b[0]+"（螺距 "+b[1]+" mm）";sel.appendChild(o);
+  });
+  sel.value="8";
+  sel.addEventListener("change",renderTorque);
+  var tb=$("#t-table tbody");
+  BOLTS.forEach(function(b){
+    var tr=document.createElement("tr");tr.dataset.size=b[0];
+    var html="<td style='font-family:var(--mono);font-weight:700'>M"+b[0]+"</td><td class='num'>"+b[1]+"</td>";
+    GRADES.forEach(function(g){
+      html+="<td class='num cell-pick' data-grade='"+g[0]+"'>"+fmt(boltTorque(b,g))+"</td>";
+    });
+    tr.innerHTML=html;
+    Array.prototype.forEach.call(tr.querySelectorAll("td.cell-pick"),function(td){
+      td.addEventListener("click",function(){
+        sel.value=String(b[0]);segSet("#t-grade",td.dataset.grade);renderTorque();
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+    });
+    tb.appendChild(tr);
+  });
+})();
+segInit("#t-grade",renderTorque);
+segInit("#t-lube",renderTorque);
+renderTorque();
+
+/* ============ 9. 電容 / 電感代碼 ============ */
+function parseSmdCode(raw){
+  var s=String(raw).trim().toUpperCase().replace(/\s+/g,"");
+  if(!s)return null;
+  if(s.indexOf("R")>=0){
+    if(!/^[0-9]*R[0-9]*$/.test(s)||s==="R")return null;
+    var v=parseFloat(s.replace("R","."));
+    return isFinite(v)?{value:v,how:"R 為小數點，直接讀作 "+fmt(v)}:null;
+  }
+  if(!/^[0-9]+$/.test(s))return null;
+  if(s.length===2)return{value:parseInt(s,10),how:"兩位數直接讀作 "+parseInt(s,10)};
+  if(s.length===3||s.length===4){
+    var sig=parseInt(s.slice(0,-1),10),exp=+s.slice(-1);
+    if(exp===8)return{value:sig*0.01,how:sig+" × 0.01（第三位 8 為特殊倍率）"};
+    if(exp===9)return{value:sig*0.1,how:sig+" × 0.1（第三位 9 為特殊倍率）"};
+    return{value:sig*Math.pow(10,exp),how:sig+" × 10"+sup(exp)};
+  }
+  return null;
+  function sup(n){return String(n).replace(/[0-9]/g,function(d){return "⁰¹²³⁴⁵⁶⁷"[+d]})}
+}
+function capFmt(pf){
+  if(pf>=1e6)return fmt(pf/1e6)+" µF";
+  if(pf>=1e3)return fmt(pf/1e3)+" nF";
+  return fmt(pf)+" pF";
+}
+function indFmt(uh){
+  if(uh>=1000)return fmt(uh/1000)+" mH";
+  if(uh<1)return fmt(uh*1000)+" nH";
+  return fmt(uh)+" µH";
+}
+var CODE_PRESETS={cap:["101","102","103","104","105","106","472","224"],
+                  ind:["100","101","102","470","471","4R7","R47","1R0"]};
+function renderCodePresets(){
+  var mode=segVal("#c-mode"),box=$("#c-presets");box.innerHTML="";
+  CODE_PRESETS[mode].forEach(function(code){
+    var b=document.createElement("button");b.className="chip";b.textContent=code;
+    b.addEventListener("click",function(){$("#c-code").value=code;calcCode()});
+    box.appendChild(b);
+  });
+}
+function calcCode(){
+  var mode=segVal("#c-mode"),raw=$("#c-code").value,parsed=parseSmdCode(raw);
+  var isCap=mode==="cap";
+  $("#c-r-label").textContent=isCap?"電容值":"電感值";
+  if(!parsed){
+    $("#c-r-big").textContent="代碼格式不正確";
+    $("#c-r-sub").textContent="請輸入三位數代碼（如 "+(isCap?"104":"101")+"）或含 R 的代碼（如 4R7）。";
+    $("#c-stats").innerHTML="";$("#c-copy-text").textContent="";return;
+  }
+  var v=parsed.value,base=isCap?"pF":"µH";
+  var main=isCap?capFmt(v):indFmt(v);
+  $("#c-r-big").innerHTML=main.replace(/ ([^ ]+)$/,' <small>$1</small>');
+  $("#c-r-sub").textContent="代碼 "+raw.trim().toUpperCase()+" = "+parsed.how+" "+base+" = "+fmt(v)+" "+base;
+  $("#c-stats").innerHTML=isCap
+    ?cstat("pF",fmt(v))+cstat("nF",fmt(v/1e3))+cstat("µF",fmt(v/1e6))
+    :cstat("nH",fmt(v*1000))+cstat("µH",fmt(v))+cstat("mH",fmt(v/1000));
+  $("#c-copy-text").textContent=(isCap?"電容":"電感")+"代碼 "+raw.trim().toUpperCase()+" = "+main+
+    "（"+(isCap?fmt(v)+" pF = "+fmt(v/1e3)+" nF = "+fmt(v/1e6)+" µF"
+               :fmt(v)+" µH = "+fmt(v/1000)+" mH")+"）";
+  function cstat(l,val){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+val+"</div></div>"}
+}
+segInit("#c-mode",function(v){
+  $("#c-code").value=v==="cap"?"104":"101";
+  renderCodePresets();calcCode();
+});
+$("#c-code").addEventListener("input",calcCode);
+(function(){
+  var capCodes=["100","101","102","103","104","105","106","220","221","222","223","224","225","471","472","473","474","475"];
+  var tb=$("#c-cap-table tbody");
+  capCodes.forEach(function(code){
+    var pf=parseSmdCode(code).value;
+    var tr=document.createElement("tr");tr.className="clickable";
+    tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>"+code+"</td>"+
+      "<td class='num'>"+fmt(pf)+"</td><td class='num'>"+fmt(pf/1e3)+"</td><td class='num'>"+fmt(pf/1e6)+"</td>";
+    tr.addEventListener("click",function(){
+      segSet("#c-mode","cap");$("#c-code").value=code;renderCodePresets();calcCode();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+  var indCodes=["R47","1R0","4R7","100","101","102","103","220","221","330","331","470","471","472"];
+  var tb2=$("#c-ind-table tbody");
+  indCodes.forEach(function(code){
+    var uh=parseSmdCode(code).value;
+    var tr=document.createElement("tr");tr.className="clickable";
+    tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>"+code+"</td>"+
+      "<td class='num'>"+fmt(uh)+"</td><td class='num'>"+fmt(uh/1000)+"</td>";
+    tr.addEventListener("click",function(){
+      segSet("#c-mode","ind");$("#c-code").value=code;renderCodePresets();calcCode();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb2.appendChild(tr);
+  });
+})();
+renderCodePresets();calcCode();
+
+/* ============ 10. 變壓器容量 ============ */
+var trVolts={3:[110,220,380,440],1:[110,220,380,440]};
+function renderTrChips(){
+  var phase=+segVal("#tr-phase");
+  var box=$("#tr-volt-chips");box.innerHTML="";
+  trVolts[phase].forEach(function(v){
+    var b=document.createElement("button");b.className="chip";b.textContent=v+" V";
+    b.setAttribute("aria-pressed",num($("#tr-voltage"))===v?"true":"false");
+    b.addEventListener("click",function(){$("#tr-voltage").value=v;calcTr()});
+    box.appendChild(b);
+  });
+  var kb=$("#tr-kva-chips");kb.innerHTML="";
+  [5,10,25,50,100,150,250].forEach(function(k){
+    var b=document.createElement("button");b.className="chip";b.textContent=k+" kVA";
+    b.setAttribute("aria-pressed",num($("#tr-kva"))===k?"true":"false");
+    b.addEventListener("click",function(){$("#tr-kva").value=k;calcTr()});
+    kb.appendChild(b);
+  });
+}
+function calcTr(){
+  renderTrChips();
+  var phase=+segVal("#tr-phase"),dir=segVal("#tr-dir");
+  var V=num($("#tr-voltage")),pf=Math.min(1,Math.max(0.05,num($("#tr-pf"),0.9))),
+      z=num($("#tr-z"));
+  var k=phase===3?Math.sqrt(3):1;
+  $("#tr-kva-field").hidden=dir!=="k2i";
+  $("#tr-current-field").hidden=dir!=="i2k";
+  var kva,amps;
+  if(dir==="k2i"){
+    kva=num($("#tr-kva"));
+    amps=V>0?kva*1000/(k*V):0;
+    $("#tr-r-label").textContent="額定電流";
+    $("#tr-r-big").innerHTML=fmt(amps)+' <small>A</small>';
+  }else{
+    amps=num($("#tr-current"));
+    kva=k*V*amps/1000;
+    $("#tr-r-label").textContent="所需容量";
+    $("#tr-r-big").innerHTML=fmt(kva)+' <small>kVA</small>';
+  }
+  $("#tr-r-sub").textContent=(phase===3?"三相":"單相")+" "+fmt(V)+" V · "+fmt(kva)+" kVA · 額定電流 "+fmt(amps)+" A";
+  var isc=z>0?amps/(z/100):0;
+  $("#tr-stats").innerHTML=
+    stat("容量",fmt(kva),"kVA")+stat("可帶負載約（PF "+pf+"）",fmt(kva*pf),"kW")+
+    stat("80% 負載電流",fmt(amps*0.8),"A")+
+    stat("短路電流概估"+(z>0?"（%Z "+fmt(z)+"）":""),z>0?fmt(isc/1000):"—",z>0?"kA":"");
+  $("#tr-formula").innerHTML=(phase===3
+    ?"<b>三相：</b>I = kVA×1000 / (√3 × V)　kVA = √3 × V × I / 1000"
+    :"<b>單相：</b>I = kVA×1000 / V　kVA = V × I / 1000")+
+    "<br>V 為欲計算側電壓（三相為線電壓）；kW = kVA × PF；短路電流 <b>Isc = I × 100 / %Z</b>（I 為額定電流）；未計入台電電源側阻抗，為理想最大短路電流，選 NFB 分斷容量時屬保守上限，實際短路電流會較低。";
+  $("#tr-copy-text").textContent="變壓器"+(phase===3?"三相":"單相")+" "+fmt(V)+"V，容量 "+fmt(kva)+
+    " kVA，額定電流 "+fmt(amps)+" A，可帶負載約 "+fmt(kva*pf)+" kW（PF "+pf+"）"+
+    (z>0?"，短路電流概估 Isc=I×100/%Z = "+fmt(isc/1000)+" kA（%Z "+fmt(z)+"，未計入台電電源側阻抗，為理想最大短路電流）":"");
+  function stat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+(u?' <small>'+u+"</small>":"")+"</div></div>"}
+}
+segInit("#tr-phase",function(v){
+  var cur=num($("#tr-voltage"));
+  if(+v===1&&(cur===380||cur===440))$("#tr-voltage").value=220;
+  if(+v===3&&cur===110)$("#tr-voltage").value=380;
+  calcTr();
+});
+segInit("#tr-dir",calcTr);
+["tr-kva","tr-current","tr-voltage","tr-pf","tr-z"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcTr);
+  document.getElementById(id).addEventListener("change",calcTr);
+});
+(function(){
+  var tb=$("#tr-table tbody");
+  [5,10,15,25,50,75,100,150,250,500].forEach(function(kva){
+    function amps(V){return kva*1000/(Math.sqrt(3)*V)}
+    var tr=document.createElement("tr");tr.className="clickable";
+    tr.innerHTML="<td>"+kva+" kVA</td><td class='num'>"+fmt(amps(220))+"</td>"+
+      "<td class='num'>"+fmt(amps(380))+"</td><td class='num'>"+fmt(amps(440))+"</td>";
+    tr.addEventListener("click",function(){
+      segSet("#tr-phase","3");segSet("#tr-dir","k2i");
+      $("#tr-kva").value=kva;
+      if([220,380,440].indexOf(num($("#tr-voltage")))<0)$("#tr-voltage").value=380;
+      calcTr();window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+})();
+calcTr();
+
+/* ============ 11. 功率因數改善 ============ */
+var pfVolts={3:[220,380,440],1:[110,220]};
+function pfTan(pf){return Math.sqrt(Math.max(0,1-pf*pf))/pf}
+function renderPfChips(){
+  var phase=+segVal("#pf-phase");
+  var box=$("#pf-volt-chips");box.innerHTML="";
+  pfVolts[phase].forEach(function(v){
+    var b=document.createElement("button");b.className="chip";b.textContent=v+" V";
+    b.setAttribute("aria-pressed",num($("#pf-voltage"))===v?"true":"false");
+    b.addEventListener("click",function(){$("#pf-voltage").value=v;calcPf()});
+    box.appendChild(b);
+  });
+}
+function calcPf(){
+  renderPfChips();
+  var phase=+segVal("#pf-phase"),P=num($("#pf-power")),V=num($("#pf-voltage"));
+  var pf1=Math.min(1,Math.max(0.05,num($("#pf-now"),0.75)));
+  var pf2=Math.min(1,Math.max(0.05,num($("#pf-target"),0.95)));
+  var k=phase===3?Math.sqrt(3):1;
+  var q1=P*pfTan(pf1),q2=P*pfTan(pf2),qc=q1-q2;
+  var i1=V>0?P*1000/(k*V*pf1):0,i2=V>0?P*1000/(k*V*pf2):0;
+  var badges="";
+  if(P<=0||qc<=0){
+    $("#pf-r-big").textContent=P<=0?"請輸入負載 kW":"不需改善";
+    $("#pf-r-sub").textContent=P<=0?"負載有效功率需大於 0。"
+      :"目標 PF（"+pf2+"）未高於目前 PF（"+pf1+"），不需投入電容器；若目前已超前（容性），應減少電容器投入。";
+    badges='<span class="badge warn">目標 PF 需高於目前 PF</span>';
+    $("#pf-copy-text").textContent="";
+  }else{
+    var suggested=Math.ceil(qc/5)*5;
+    var ic=V>0?qc*1000/(k*V):0;
+    $("#pf-r-big").innerHTML=fmt(qc)+' <small>kVAR</small>';
+    $("#pf-r-sub").textContent="負載 "+fmt(P)+" kW · PF "+pf1+" → "+pf2+" · "+(phase===3?"三相":"單相")+" "+fmt(V)+
+      " V 電流 "+fmt(i1)+" A → "+fmt(i2)+" A（減少 "+fmt(i1>0?(i1-i2)/i1*100:0)+"%）";
+    if(pf2>=0.99)badges='<span class="badge warn">目標接近 1.0，輕載易過補償，建議 0.95–0.98</span>';
+    else if(pf1<0.8)badges='<span class="badge bad">目前 PF 低於台電 80% 基準（概略，依最新規定）</span>';
+    else badges='<span class="badge good">改善後 PF '+pf2+'</span>';
+    $("#pf-copy-text").textContent="功率因數改善：負載 "+fmt(P)+" kW，PF "+pf1+" → "+pf2+
+      "，需電容器約 "+fmt(qc)+" kVAR（建議級距合計 "+fmt(suggested)+" kVAR 起），"+
+      (phase===3?"三相":"單相")+" "+fmt(V)+"V 電流 "+fmt(i1)+" A → "+fmt(i2)+" A";
+    $("#pf-stats").innerHTML=
+      stat("改善前無效功率 Q1",fmt(q1),"kVAR")+stat("改善後無效功率 Q2",fmt(q2),"kVAR")+
+      stat("建議級距合計（5 kVAR 級距）",fmt(suggested),"kVAR")+
+      stat("電容器電流",fmt(ic),"A")+
+      stat("改善前電流",fmt(i1),"A")+stat("改善後電流",fmt(i2),"A");
+  }
+  if(P<=0||qc<=0)$("#pf-stats").innerHTML=
+    stat("目前無效功率 Q1",fmt(q1),"kVAR")+stat("目前電流",fmt(i1),"A");
+  $("#pf-badges").innerHTML=badges;
+  $("#pf-formula").innerHTML="<b>Qc = P × (tanθ1 − tanθ2)</b>，θ = acos(PF)"+
+    (P>0?"<br>本次代入：Qc = "+fmt(P)+" × ("+fmt(pfTan(pf1))+" − "+fmt(pfTan(pf2))+") = "+fmt(Math.max(0,qc))+" kVAR":"")+
+    "<br>電容器實際出力隨電壓平方變化，銘牌 kVAR 以其額定電壓為準；VFD / 整流設備多時電容器需串聯電抗器（6% 或 7%）、耐壓拉高（380V 系統選 440V / 480V 等級），並依原廠設計。";
+  /* 速查表 */
+  $("#pf-table-sub").textContent="改善至 PF "+pf2+" · 負載 "+fmt(P)+" kW · 點任一列帶入目前 PF";
+  var tb=$("#pf-table tbody");tb.innerHTML="";
+  [0.6,0.65,0.7,0.75,0.8,0.85,0.9].forEach(function(p){
+    var per=pfTan(p)-pfTan(pf2);
+    var tr=document.createElement("tr");tr.className="clickable";
+    if(Math.abs(p-pf1)<0.001)tr.className+=" hl";
+    tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>"+p.toFixed(2)+"</td>"+
+      "<td class='num'>"+(per>0?fmt(per):"—")+"</td>"+
+      "<td class='num'>"+(per>0?fmt(per*P)+" kVAR":"不需改善")+"</td>";
+    tr.addEventListener("click",function(){
+      $("#pf-now").value=p;calcPf();window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+  function stat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+' <small>'+u+"</small></div></div>"}
+}
+segInit("#pf-phase",function(v){
+  var cur=num($("#pf-voltage"));
+  if(pfVolts[+v].indexOf(cur)<0)$("#pf-voltage").value=+v===3?380:220;
+  calcPf();
+});
+["pf-power","pf-now","pf-target","pf-voltage"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcPf);
+  document.getElementById(id).addEventListener("change",calcPf);
+});
+calcPf();
+
+/* ============ 12. 氣缸推力 ============ */
+/* [缸徑 mm, 常見桿徑 mm] */
+var CYL_BORES=[[20,8],[25,10],[32,12],[40,16],[50,20],[63,20],[80,25],[100,30],[125,32],[160,40]];
+var CYL_PUNIT={kgf:{label:"kgf/cm²",toKgf:1},bar:{label:"bar",toKgf:1.019716},mpa:{label:"MPa",toKgf:10.19716}};
+var cyUnit="kgf";
+function cylAreas(D,d){ /* mm -> cm² */
+  return{push:Math.PI*Math.pow(D/10,2)/4,pull:Math.PI*(Math.pow(D/10,2)-Math.pow(d/10,2))/4};
+}
+function calcCy(){
+  var D=num($("#cy-bore")),d=num($("#cy-rod")),pVal=num($("#cy-pressure")),
+      stroke=num($("#cy-stroke")),eff=Math.min(100,Math.max(1,num($("#cy-eff"),85)));
+  var pKgf=pVal*CYL_PUNIT[cyUnit].toKgf;
+  $$("#cy-bore-chips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed",parseFloat(c.dataset.bore)===D?"true":"false")});
+  /* 速查表（以目前氣壓） */
+  $("#cy-table-sub").textContent="以目前氣壓 "+fmt(pVal)+" "+CYL_PUNIT[cyUnit].label+
+    "（"+fmt(pKgf)+" kgf/cm²）計算 · 理論值 · 點任一列帶入";
+  var tb=$("#cy-table tbody");tb.innerHTML="";
+  CYL_BORES.forEach(function(b){
+    var a=cylAreas(b[0],b[1]),push=pKgf*a.push,pull=pKgf*a.pull;
+    var tr=document.createElement("tr");tr.className="clickable"+(b[0]===D?" hl":"");
+    tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>Φ"+b[0]+"</td>"+
+      "<td class='num'>"+b[1]+"</td><td class='num'>"+fmt(push)+"</td>"+
+      "<td class='num'>"+fmt(pull)+"</td><td class='num'>"+fmt(push*9.80665)+"</td>";
+    tr.addEventListener("click",function(){
+      $("#cy-bore").value=b[0];$("#cy-rod").value=b[1];calcCy();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+  if(D<=0||d<0||d>=D||pVal<=0){
+    $("#cy-r-big").textContent=d>=D&&D>0?"桿徑需小於缸徑":"請確認輸入";
+    $("#cy-r-sub").textContent="缸徑與氣壓需大於 0，且活塞桿徑需小於缸徑（拉回面積 = 缸徑面積 − 桿徑面積）。";
+    $("#cy-stats").innerHTML="";$("#cy-formula").innerHTML="<b>F = P × A</b>（推出 A = πD²/4，拉回 A = π(D²−d²)/4）";
+    $("#cy-copy-text").textContent="";return;
+  }
+  var a=cylAreas(D,d);
+  var pushKgf=pKgf*a.push,pullKgf=pKgf*a.pull;
+  var airL=stroke>0?(a.push+a.pull)*(stroke/10)*(pKgf+1.0332)/1.0332/1000:0;
+  $("#cy-r-big").innerHTML=fmt(pushKgf)+' <small>kgf</small> <small>（'+fmt(pushKgf*9.80665)+' N）</small>';
+  $("#cy-r-sub").textContent="Φ"+fmt(D)+" 缸徑 · 桿徑 Φ"+fmt(d)+" · 氣壓 "+fmt(pVal)+" "+CYL_PUNIT[cyUnit].label+
+    "（"+fmt(pKgf)+" kgf/cm² = "+fmt(pKgf*0.980665)+" bar = "+fmt(pKgf*0.0980665)+" MPa）· 拉回理論 "+fmt(pullKgf)+" kgf";
+  $("#cy-stats").innerHTML=
+    stat("拉回推力（理論）",fmt(pullKgf),"kgf")+stat("拉回推力",fmt(pullKgf*9.80665),"N")+
+    stat("估計實際推出（效率 "+fmt(eff)+"%）",fmt(pushKgf*eff/100),"kgf")+
+    stat("估計實際拉回（效率 "+fmt(eff)+"%）",fmt(pullKgf*eff/100),"kgf")+
+    stat("活塞面積 推 / 拉",fmt(a.push)+" / "+fmt(a.pull),"cm²")+
+    stat("耗氣量約（行程 "+fmt(stroke)+" mm）",stroke>0?fmt(airL):"—",stroke>0?"L/往返":"");
+  $("#cy-formula").innerHTML="<b>推出 F = P × πD²/4</b> = "+fmt(pKgf)+" × "+fmt(a.push)+" = "+fmt(pushKgf)+" kgf"+
+    "<br><b>拉回 F = P × π(D²−d²)/4</b> = "+fmt(pKgf)+" × "+fmt(a.pull)+" = "+fmt(pullKgf)+" kgf"+
+    "<br>P 以 kgf/cm²、面積以 cm² 計，結果即 kgf（×9.807 換 N）。耗氣量為自由空氣概估（(推出+拉回容積)×(表壓+1.033)/1.033），未計管路與閥的死容積。結果為理論推力，實務選型預留負載率 50%–80%；1 kgf/cm² ≈ 0.981 bar ≈ 0.0981 MPa。";
+  $("#cy-copy-text").textContent="氣缸推力：缸徑 Φ"+fmt(D)+" mm、桿徑 Φ"+fmt(d)+" mm、氣壓 "+fmt(pVal)+" "+
+    CYL_PUNIT[cyUnit].label+"，推出理論 "+fmt(pushKgf)+" kgf（"+fmt(pushKgf*9.80665)+" N）、拉回理論 "+
+    fmt(pullKgf)+" kgf（"+fmt(pullKgf*9.80665)+" N），效率 "+fmt(eff)+"% 估計實際推出 "+fmt(pushKgf*eff/100)+" kgf";
+  function stat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+(u?' <small>'+u+"</small>":"")+"</div></div>"}
+}
+(function(){
+  var box=$("#cy-bore-chips");
+  [32,40,50,63,80,100,125].forEach(function(bore){
+    var rod=CYL_BORES.filter(function(b){return b[0]===bore})[0][1];
+    var b=document.createElement("button");b.className="chip";b.dataset.bore=bore;
+    b.textContent="Φ"+bore;
+    b.addEventListener("click",function(){
+      $("#cy-bore").value=bore;$("#cy-rod").value=rod;calcCy();
+    });
+    box.appendChild(b);
+  });
+})();
+segInit("#cy-punit",function(v){
+  var pVal=num($("#cy-pressure"));
+  var pKgf=pVal*CYL_PUNIT[cyUnit].toKgf;
+  cyUnit=v;
+  $("#cy-pressure").value=Math.round(pKgf/CYL_PUNIT[v].toKgf*1000)/1000;
+  calcCy();
+});
+["cy-bore","cy-rod","cy-pressure","cy-stroke","cy-eff"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcCy);
+  document.getElementById(id).addEventListener("change",calcCy);
+});
+calcCy();
+
+/* ============ 13. PLC 類比訊號 ============ */
+var PL_TYPES={"4-20":{lo:4,hi:20,unit:"mA",label:"4–20 mA",chips:[4,8,12,16,20]},
+  "0-20":{lo:0,hi:20,unit:"mA",label:"0–20 mA",chips:[0,5,10,15,20]},
+  "0-10v":{lo:0,hi:10,unit:"V",label:"0–10 V",chips:[0,2.5,5,7.5,10]}};
+var plTypeCur="4-20",plSource="signal";
+function escHtml(s){return String(s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function trimNum(v){return isFinite(v)?parseFloat(v.toPrecision(6)):""}
+function renderPlChips(){
+  var t=PL_TYPES[plTypeCur],box=$("#pl-signal-chips");box.innerHTML="";
+  t.chips.forEach(function(v){
+    var b=document.createElement("button");b.className="chip";b.dataset.v=v;
+    b.textContent=v+" "+t.unit;
+    b.addEventListener("click",function(){
+      plSource="signal";$("#pl-signal").value=v;calcPl();
+    });
+    box.appendChild(b);
+  });
+}
+function calcPl(){
+  var t=PL_TYPES[plTypeCur];
+  var lo=num($("#pl-low")),hi=num($("#pl-high")),span=hi-lo;
+  var rawLo=num($("#pl-raw-low")),rawHi=num($("#pl-raw-high")),rawSpan=rawHi-rawLo;
+  var unit=$("#pl-unit").value.trim();
+  $("#pl-signal-unit").textContent=t.unit;
+  $("#pl-eng-unit-show").textContent=unit||"—";
+  if(span===0||rawSpan===0){
+    $("#pl-r-big").textContent="量程設定不正確";
+    $("#pl-r-sub").textContent="工程值上下限、Raw 上下限不可相同，請確認量程設定。";
+    $("#pl-badges").innerHTML="";$("#pl-stats").innerHTML="";
+    $("#pl-formula").innerHTML="<b>工程值 = 下限 + (訊號 − 訊號下限)/(訊號上限 − 訊號下限) × (上限 − 下限)</b>";
+    $("#pl-copy-text").textContent="";return;
+  }
+  var signal,eng,frac;
+  if(plSource==="eng"){
+    eng=num($("#pl-eng"));frac=(eng-lo)/span;
+    signal=t.lo+frac*(t.hi-t.lo);
+    $("#pl-signal").value=trimNum(signal);
+  }else{
+    signal=num($("#pl-signal"));frac=(signal-t.lo)/(t.hi-t.lo);
+    eng=lo+frac*span;
+    $("#pl-eng").value=trimNum(eng);
+  }
+  var raw=rawLo+frac*rawSpan,rawInt=Math.round(raw);
+  var unitHtml=unit?' <small>'+escHtml(unit)+"</small>":"";
+  $("#pl-r-big").innerHTML=fmt(eng)+unitHtml;
+  $("#pl-r-sub").textContent=t.label+" 訊號 "+fmt(signal)+" "+t.unit+" = 工程值 "+fmt(eng)+(unit?" "+unit:"")+
+    "（量程 "+fmt(frac*100)+"%）· Raw "+rawInt.toLocaleString("en-US");
+  var badge;
+  if(frac<0){
+    badge='<span class="badge bad">低於量程</span>';
+    if(plTypeCur==="4-20"&&signal<3.6)badge+='<span class="badge bad">低於 3.6 mA（NAMUR NE43 斷線門檻），斷線 / 故障可能</span>';
+    else if(plTypeCur==="4-20")badge+='<span class="badge warn">低於 4 mA 活零點</span>';
+  }else if(frac>1){
+    badge='<span class="badge bad">超出量程</span>';
+    if(plTypeCur==="4-20"&&signal>21)badge+='<span class="badge bad">高於約 21 mA，故障可能</span>';
+  }else badge='<span class="badge good">量程內</span>';
+  $("#pl-badges").innerHTML=badge;
+  $("#pl-stats").innerHTML=
+    stat("量程百分比",fmt(frac*100),"%")+
+    stat("Raw 原始值（"+fmt(rawLo)+"–"+fmt(rawHi)+"）",rawInt.toLocaleString("en-US"),"")+
+    stat("訊號值",fmt(signal),t.unit)+
+    stat("工程值",fmt(eng),escHtml(unit));
+  $("#pl-formula").innerHTML="<b>工程值 = "+fmt(lo)+" + (訊號 − "+t.lo+")/("+t.hi+" − "+t.lo+") × ("+fmt(hi)+" − "+fmt(lo)+")</b>"+
+    "<br><b>Raw = "+fmt(rawLo)+" + 量程比例 × ("+fmt(rawHi)+" − "+fmt(rawLo)+")</b>"+
+    "；反算訊號 = "+t.lo+" + (工程值 − "+fmt(lo)+")/("+fmt(hi)+" − "+fmt(lo)+") × "+(t.hi-t.lo);
+  $("#pl-copy-text").textContent="PLC 類比訊號："+t.label+"，訊號 "+fmt(signal)+" "+t.unit+" = 工程值 "+fmt(eng)+
+    (unit?" "+unit:"")+"（量程 "+fmt(lo)+"–"+fmt(hi)+(unit?" "+unit:"")+"，"+fmt(frac*100)+"%），Raw "+rawInt+
+    "（"+fmt(rawLo)+"–"+fmt(rawHi)+"）";
+  $$("#pl-signal-chips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed",parseFloat(c.dataset.v)===signal?"true":"false")});
+  var tb=$("#pl-table tbody");tb.innerHTML="";
+  [0,25,50,75,100].forEach(function(pct){
+    var f=pct/100,s=t.lo+f*(t.hi-t.lo),e=lo+f*span,r=Math.round(rawLo+f*rawSpan);
+    var tr=document.createElement("tr");tr.className="clickable";
+    if(Math.abs(frac-f)<0.001)tr.className+=" hl";
+    tr.innerHTML="<td style='font-family:var(--mono);font-weight:700'>"+pct+"%</td>"+
+      "<td class='num'>"+fmt(s)+" "+t.unit+"</td>"+
+      "<td class='num'>"+fmt(e)+(unit?" "+escHtml(unit):"")+"</td>"+
+      "<td class='num'>"+r.toLocaleString("en-US")+"</td>";
+    tr.addEventListener("click",function(){
+      plSource="signal";$("#pl-signal").value=trimNum(s);calcPl();
+    });
+    tb.appendChild(tr);
+  });
+  function stat(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+(u?' <small>'+u+"</small>":"")+"</div></div>"}
+}
+segInit("#pl-type",function(v){
+  var old=PL_TYPES[plTypeCur],frac=(num($("#pl-signal"))-old.lo)/(old.hi-old.lo);
+  plTypeCur=v;
+  var t=PL_TYPES[v];
+  plSource="signal";
+  $("#pl-signal").value=trimNum(t.lo+frac*(t.hi-t.lo));
+  renderPlChips();calcPl();
+});
+(function(){
+  var box=$("#pl-range-chips");
+  [[0,10,"bar","0–10 bar"],[0,100,"℃","0–100 ℃"],[0,100,"%","0–100 %"],[-50,150,"℃","−50–150 ℃"]].forEach(function(p){
+    var b=document.createElement("button");b.className="chip";b.textContent=p[3];
+    b.addEventListener("click",function(){
+      $("#pl-low").value=p[0];$("#pl-high").value=p[1];$("#pl-unit").value=p[2];
+      plSource="signal";calcPl();
+    });
+    box.appendChild(b);
+  });
+  $("#pl-raw-preset").addEventListener("change",function(){
+    if(this.value==="custom")return;
+    var parts=this.value.split(",");
+    $("#pl-raw-low").value=parts[0];$("#pl-raw-high").value=parts[1];calcPl();
+  });
+  ["pl-raw-low","pl-raw-high"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",function(){
+      $("#pl-raw-preset").value="custom";calcPl();
+    });
+  });
+  $("#pl-signal").addEventListener("input",function(){plSource="signal";calcPl()});
+  $("#pl-eng").addEventListener("input",function(){plSource="eng";calcPl()});
+  ["pl-low","pl-high","pl-unit"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",calcPl);
+  });
+})();
+renderPlChips();calcPl();
+</script>
+</body>
+</html>
