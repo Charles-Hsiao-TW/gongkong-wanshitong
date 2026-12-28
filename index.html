@@ -262,6 +262,12 @@ tr.row-sel td:first-child{color:var(--accent);font-weight:900}
   .install-text strong{font-size:.95rem}.install-text span{font-size:.85rem}}
 footer{margin-top:36px;color:var(--muted);font-size:.84rem;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
 footer a{color:var(--teal);font-weight:700}
+.install-footer-row{margin-bottom:12px}
+.install-footer-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 16px;border-radius:999px;
+  border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.88rem;line-height:1}
+.install-footer-btn:active{background:var(--surface2)}
+.install-footer-btn[hidden]{display:none}
+.install-footer-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:520px){.card{padding:15px}.field-row{grid-template-columns:1fr 1fr;gap:10px}
   th,td{padding:8px 6px}table{font-size:.86rem}.stats{grid-template-columns:1fr 1fr}}
 </style>
@@ -348,7 +354,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     <strong id="install-title">把工控萬事通放到手機桌面</strong>
     <span id="install-desc"></span>
   </div>
-  <button class="install-close" id="install-close" type="button" aria-label="關閉提示，不再顯示">×</button>
+  <button class="install-close" id="install-close" type="button" aria-label="關閉提示">×</button>
   <button class="install-action" id="install-action" type="button" hidden>安裝到主畫面</button>
 </section>
 
@@ -1110,6 +1116,13 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 </section>
 
 <footer>
+  <div class="install-footer-row">
+    <button class="install-footer-btn" id="install-footer-btn" type="button" hidden
+      aria-controls="install-bar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5M10.5 18.5h3"/></svg>
+      加入主畫面
+    </button>
+  </div>
   <b style="color:var(--ink)">工控萬事通</b> · 計算結果供現場估算與選型參考，正式設計請依《用戶用電設備裝置規則》、設備銘牌與原廠手冊確認。
   線徑安培容量依 PVC 管配線表（60℃ 絕緣、基準周圍溫度 35℃、同管 3 根以下），
   <a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040100050002800-1151104-25000-005.pdf" target="_blank" rel="noopener">法規附表原文</a>；
@@ -2416,7 +2429,8 @@ renderPlChips();calcPl();
 /* ---------- 加入主畫面提示 ---------- */
 (function(){
   var bar=$("#install-bar"),title=$("#install-title"),desc=$("#install-desc"),
-      action=$("#install-action"),closeBtn=$("#install-close");
+      action=$("#install-action"),closeBtn=$("#install-close"),
+      footerBtn=$("#install-footer-btn");
   if(!bar)return;
   var KEY="gkt-install-dismissed";
   function storeDismissed(){try{localStorage.setItem(KEY,"1")}catch(e){}}
@@ -2426,7 +2440,9 @@ renderPlChips();calcPl();
        window.matchMedia("(display-mode: minimal-ui)").matches||
        window.matchMedia("(display-mode: fullscreen)").matches))||
     window.navigator.standalone===true;
-  if(standalone||wasDismissed())return; /* 已在主畫面開啟、或關閉過：不顯示 */
+  /* 已從主畫面以 standalone 開啟：提示卡與頁尾按鈕都不顯示 */
+  if(standalone){bar.hidden=true;if(footerBtn)footerBtn.hidden=true;return}
+  var dismissed=wasDismissed(),installed=false;
 
   var ua=window.navigator.userAgent||"";
   var isIOS=/iPhone|iPad|iPod/.test(ua)||
@@ -2452,7 +2468,13 @@ renderPlChips();calcPl();
       return "點瀏覽器選單，選 <b>「加入主畫面」</b>或<b>「安裝應用程式」</b>，下次點桌面圖示就開，現場查算不用再找網址。";
     return "用 Chrome 或 Edge 開啟時，可從網址列的安裝圖示、或瀏覽器選單把工控萬事通安裝成 App，查算更快。";
   }
-  function show(){
+  /* 提示卡顯示時藏起頁尾按鈕；卡片關閉後頁尾按鈕常駐，隨時可再開啟 */
+  function syncFooter(){
+    if(!footerBtn)return;
+    footerBtn.hidden=installed||!bar.hidden;
+    footerBtn.setAttribute("aria-expanded",bar.hidden?"false":"true");
+  }
+  function show(scroll){
     title.textContent=(isIOS||isAndroid||narrow)?
       "把工控萬事通放到手機桌面":"把工控萬事通安裝成 App";
     if(deferred&&!isIOS){
@@ -2463,27 +2485,51 @@ renderPlChips();calcPl();
       action.hidden=true;
     }
     bar.hidden=false;
+    syncFooter();
+    if(scroll){
+      var reduced=window.matchMedia&&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+    }
   }
-  show();
+  function hide(){
+    bar.hidden=true;
+    syncFooter();
+  }
+  function triggerInstall(){
+    if(!deferred){show(false);return}
+    var promptEvent=deferred;deferred=null;window.__gktInstallPrompt=null;
+    /* BeforeInstallPromptEvent 的安裝提示（非 window 對話框） */
+    var showInstallPrompt=promptEvent.prompt.bind(promptEvent);
+    try{
+      var result=showInstallPrompt();
+      if(result&&result.catch)result.catch(function(){show(false)});
+    }catch(e){show(false);return}
+    if(promptEvent.userChoice)promptEvent.userChoice.then(function(choice){
+      if(choice&&choice.outcome==="accepted"){
+        installed=true;storeDismissed();hide();
+      }else show(false); /* 取消安裝：改顯示手動加入步驟 */
+    });
+  }
+
+  if(dismissed)hide();else show(false);
 
   window.addEventListener("beforeinstallprompt",function(e){
-    e.preventDefault();deferred=e;window.__gktInstallPrompt=e;show();
+    e.preventDefault();deferred=e;window.__gktInstallPrompt=e;
+    /* 已關閉過提示卡就不要自己跳出來，留給頁尾按鈕觸發；
+       卡片正顯示時則更新成可一鍵安裝 */
+    if(!bar.hidden)show(false);
   });
   window.addEventListener("appinstalled",function(){
-    storeDismissed();bar.hidden=true;
+    installed=true;storeDismissed();hide();
   });
-  action.addEventListener("click",function(){
-    if(!deferred){show();return}
-    var promptEvent=deferred;deferred=null;window.__gktInstallPrompt=null;
-    var showInstallPrompt=promptEvent.prompt.bind(promptEvent);
-    showInstallPrompt();
-    if(promptEvent.userChoice)promptEvent.userChoice.then(function(choice){
-      if(choice&&choice.outcome==="accepted"){storeDismissed();bar.hidden=true}
-      else show(); /* 取消安裝：改顯示手動加入步驟 */
-    });
-  });
+  action.addEventListener("click",triggerInstall);
   closeBtn.addEventListener("click",function(){
-    storeDismissed();bar.hidden=true;
+    dismissed=true;storeDismissed();hide();
+  });
+  if(footerBtn)footerBtn.addEventListener("click",function(){
+    show(true); /* iOS 顯示加入步驟 */
+    if(deferred&&!isIOS)triggerInstall(); /* Android 直接觸發安裝提示 */
   });
 })();
 </script>
