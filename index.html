@@ -1382,7 +1382,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
           <div class="input-wrap"><input id="st-tr-z" type="number" inputmode="decimal" value="5" step="any" min="0"><span class="unit">%</span></div>
         </div>
       </div>
-      <p class="hint">壓降概估只計變壓器阻抗，未計台電電源側阻抗與線路壓降，實際壓降會再大一些；變壓器已有其他負載時影響更明顯。啟動倍率為一般鼠籠式馬達概估，銘牌有 LRA（堵轉電流）時以銘牌為準。</p>
+      <p class="hint">壓降概估只計變壓器阻抗，未計台電電源側阻抗與線路壓降，實際壓降會再大一些；變壓器已有其他負載時影響更明顯。啟動倍率為一般鼠籠式馬達概估；<b>IE3 / IE4 高效馬達直接啟動電流可達額定電流 7–9 倍</b>，評估壓降與保護設定時請預留裕度。銘牌有 LRA（堵轉電流）時以銘牌為準。</p>
     </div>
     <div>
       <div class="card result">
@@ -1406,7 +1406,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   </div>
 
   <div class="guide">
-    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">啟動電流 ≈ 額定電流 FLA × 啟動倍率<br>直接 6–8 倍、星三角約直接的 1/3、軟啟動 2–4 倍、變頻器約 1–1.5 倍<br>壓降概估 % ≈ S啟動 ÷ (S啟動 + S短路) × 100</div><p>S啟動 = √3 × V × 啟動電流 ÷ 1000（kVA）；電源短路容量 S短路 ≈ 變壓器 kVA ÷ (%Z ÷ 100)。星三角啟動時線電流與轉矩都約為直接啟動的 1/3。</p></div>
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">啟動電流 ≈ 額定電流 FLA × 啟動倍率<br>直接 6–8 倍、星三角約直接的 1/3、軟啟動 2–4 倍、變頻器約 1–1.5 倍<br>壓降概估 % ≈ S啟動 ÷ (S啟動 + S短路) × 100</div><p>S啟動 = √3 × V × 啟動電流 ÷ 1000（kVA）；電源短路容量 S短路 ≈ 變壓器 kVA ÷ (%Z ÷ 100)。星三角啟動時線電流與轉矩都約為直接啟動的 1/3。IE3 / IE4 高效馬達直接啟動可達 7–9 倍，高於一般概估的 6–8 倍。</p></div>
     <div class="guide-card"><h3>使用範例</h3><p><strong>7.5 kW、三相 380V</strong> 馬達（FLA 約 14.9 A），供電變壓器 100 kVA、%Z 5：</p><p class="example-result">直接啟動約 <b>104 A</b>（89–119 A）、壓降概估約 3.3%；星三角約 <b>35 A</b>、軟啟動約 45 A、變頻器約 15–22 A。</p></div>
     <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>星三角需馬達 Δ 接電壓符合電源電壓且有 6 個端子；啟動轉矩只剩約 1/3，重載啟動（如滿載輸送帶、壓縮機）可能轉不起來或切換 Δ 時電流衝擊大。</li><li>軟啟動轉矩隨電流平方下降，電流限太低會啟動失敗；長時間啟動要注意軟啟動器與馬達發熱，運轉後以旁路接觸器短接。</li><li>壓降過大會造成照明閃爍、接觸器跳脫、其他設備異常；大馬達或弱電源請評估軟啟動 / 變頻器，並依廠內與台電規定確認。</li><li>頻繁啟動有馬達熱限制，次數與間隔依原廠手冊。</li></ul></div>
     <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
@@ -1464,7 +1464,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   </div>
 
   <div class="guide">
-    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">同步轉速 ns = 120 × f ÷ P（rpm）<br>滑差轉速 = ns − n<br>滑差率 s = (ns − n) ÷ ns × 100%</div><p>f 為頻率（Hz）、P 為極數、n 為實際轉速。轉子頻率 = s × f；滑差率約與負載轉矩成正比，可由量測轉速概估負載率。</p></div>
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">同步轉速 Ns = 120 × f ÷ P（rpm）<br>滑差轉速 = Ns − N<br>滑差率 s = (Ns − N) / Ns × 100%</div><p>f 為頻率（Hz）、P 為極數、Ns 為同步轉速、N 為實際轉速。轉子頻率 = s × f；滑差率約與負載轉矩成正比，可由量測轉速概估負載率。</p></div>
     <div class="guide-card"><h3>使用範例</h3><p><strong>4 極、60 Hz</strong> 馬達，銘牌轉速 <strong>1740 rpm</strong>：</p><p class="example-result">同步轉速 1800 rpm，滑差 60 rpm，滑差率約 <b>3.3%</b>，轉子頻率約 2 Hz，屬一般滿載滑差範圍。</p></div>
     <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>空載轉速接近同步轉速（滑差近 0）；滿載滑差一般約 1–5%，小馬達偏大、大型高效率馬達偏小。</li><li>量測滑差明顯大於銘牌滑差，可能過載、電壓偏低或轉子異常（如斷條）；先量電流與電壓再判斷。</li><li>變頻器運轉時同步轉速隨輸出頻率變化，低頻時滑差 rpm 大致不變、滑差率變大，判讀要用當下頻率計算。</li></ul></div>
     <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
@@ -1500,7 +1500,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
       <p class="hint">電壓請量線電壓（R-S、S-T、T-R）或相電壓，三個值量法一致即可；電流請在同一負載狀態下量三相。切換電壓 / 電流會保留各自上次輸入。</p>
       <div class="note-box" style="margin-top:14px">
-        <b>判讀（概略）：</b>電壓不平衡 <b>2% 以內</b>屬可接受、<b>超過 2% 要注意</b>、<b>超過 3% 建議處理</b>；馬達對電壓不平衡很敏感，超過約 1% 起溫升就明顯增加，長期運轉應降額或改善。電流不平衡通常被放大數倍，超過約 10% 建議查原因。
+        <b>判讀（電壓不平衡，依 NEMA MG-1）：</b><b>≤1% 正常</b>；<b>1–2% 注意，應評估馬達降額</b>（NEMA MG-1 建議超過 1% 降額運轉）；<b>&gt;2–3% 建議立即排查</b>原因；<b>超過 5% 不建議運轉</b>。馬達對電壓不平衡很敏感，溫升隨不平衡率平方增加。電流不平衡通常被放大數倍，超過約 10% 建議查原因。
       </div>
     </div>
     <div>
@@ -1525,9 +1525,9 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   </div>
 
   <div class="guide">
-    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">不平衡率 % = 最大偏差 ÷ 三相平均值 × 100%<br>最大偏差 = 三相中與平均值差最大者（NEMA 最大偏差法）</div><p>電壓、電流都用同一公式。馬達溫升增加概估約為 2 ×（電壓不平衡率 %）²，例如 3% 時溫升約增加 18%，這是電壓小小不平衡、馬達卻很燙的原因。</p></div>
-    <div class="guide-card"><h3>使用範例</h3><p>量到三相線電壓 <strong>380 / 375 / 365 V</strong>：平均 373.3 V，最大偏差 8.3 V。</p><p class="example-result">不平衡率 = 8.3 ÷ 373.3 ≈ <b>2.2%</b>，超過 2% 要注意，馬達溫升概估增加約 10%，應查單相負載分配與接點。</p></div>
-    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>常見原因：單相負載分配不均、接點鬆動或氧化、熔絲 / 接觸器單相阻抗異常、變壓器分接或台電側不平衡。先分段量測定位是電源側還是負載側。</li><li>電流不平衡若遠大於電壓不平衡（約 6–10 倍屬常見放大），再大要查馬達繞組、接線與量測 CT。</li><li>量測請用真有效值（True RMS）電表，變頻器輸出側不要用一般電表量電壓判讀。</li></ul></div>
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">不平衡率 % = 最大偏差 ÷ 三相平均值 × 100%<br>最大偏差 = 三相中與平均值差最大者（NEMA MG-1 最大偏差法）</div><p>電壓、電流都用同一公式。馬達溫升增加概估約為 2 ×（電壓不平衡率 %）²，例如 3% 時溫升約增加 18%，這是電壓小小不平衡、馬達卻很燙的原因。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>量到三相線電壓 <strong>380 / 375 / 365 V</strong>：平均 373.3 V，最大偏差 8.3 V。</p><p class="example-result">不平衡率 = 8.3 ÷ 373.3 ≈ <b>2.2%</b>，落在 &gt;2–3% 區間，建議立即排查；馬達溫升概估增加約 10%，並應評估降額，查單相負載分配與接點。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>判讀依 NEMA MG-1：電壓不平衡 ≤1% 正常、1–2% 注意並評估降額、&gt;2–3% 建議立即排查、超過 5% 不建議運轉。</li><li>常見原因：單相負載分配不均、接點鬆動或氧化、熔絲 / 接觸器單相阻抗異常、變壓器分接或台電側不平衡。先分段量測定位是電源側還是負載側。</li><li>電流不平衡若遠大於電壓不平衡（約 6–10 倍屬常見放大），再大要查馬達繞組、接線與量測 CT。</li><li>量測請用真有效值（True RMS）電表，變頻器輸出側不要用一般電表量電壓判讀。</li></ul></div>
     <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
   </div>
 </section>
@@ -1565,7 +1565,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
       <p class="hint">建議規格以一次額定約為負載電流 1.25 倍以上的最小標準規格概估，讓常用負載落在量測範圍中段；實際選型還要看負擔（VA）、精度級次（量測 0.5 / 1.0、保護 5P 等）與短路耐受，請依原廠型錄。</p>
       <div class="note-box" style="margin-top:14px">
-        <b>安全注意：</b>CT 二次側<b>不可開路</b>，一次側有電流時開路會感應高電壓，危險且可能損壞 CT。拆表計前先用短路片短接二次側；二次側一端接地（單點），並注意極性（P1 / S1）。
+        <b>安全警語：CT 二次側嚴禁開路。</b>一次側有電流時二次側開路會感應高電壓，危險且可能損壞 CT。拆表計前先用短路片短接二次側；二次側一端接地（單點），並注意極性（P1 / S1）。
       </div>
     </div>
     <div>
@@ -1593,7 +1593,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <div class="guide">
     <div class="guide-card"><h3>公式說明</h3><div class="formula-line">變比 = 一次額定 ÷ 二次額定<br>實際電流 = 二次量測值 × 變比<br>例：200/5 A → 變比 40，量到 3.2 A → 實際 128 A</div><p>二次額定台灣常用 5 A；配線距離長時用 1 A 可降低線路負擔與壓降。選規格讓常用負載約落在一次額定的 50–80%，量測精度較好。</p></div>
     <div class="guide-card"><h3>使用範例</h3><p>配電盤 CT 規格 <strong>200/5 A</strong>，鉤表量二次側 <strong>3.2 A</strong>：</p><p class="example-result">變比 40，實際電流 = 3.2 × 40 = <b>128 A</b>，約為 CT 額定的 64%，規格選得剛好。</p></div>
-    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>二次側絕不可在一次通電時開路；拆卸表計、電驛前先短接二次端子，完工後記得移除短路片。</li><li>負擔（表計 + 配線 VA）超過 CT 額定負擔時精度變差、保護用 CT 可能飽和；配線越長越要算，必要時改 1 A 二次。</li><li>保護與量測用途的精度級次不同（保護 5P10、5P20；量測 0.5、1.0），不可混用；極性接反會讓功率 / 電能量測方向錯誤。</li></ul></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li><b>二次側嚴禁開路</b>：一次通電時絕不可開路；拆卸表計、電驛前先短接二次端子，完工後記得移除短路片。</li><li>負擔（表計 + 配線 VA）超過 CT 額定負擔時精度變差、保護用 CT 可能飽和；配線越長越要算，必要時改 1 A 二次。</li><li>保護與量測用途的精度級次不同（保護 5P10、5P20；量測 0.5、1.0），不可混用；極性接反會讓功率 / 電能量測方向錯誤。</li></ul></div>
     <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
   </div>
 </section>
@@ -1624,7 +1624,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
       <p class="hint" id="br-type-hint">一般負載：設計電流 = 負載 × 1.25，再選不小於設計電流的標準額定。</p>
       <div class="note-box" style="margin-top:14px">
-        <b>選型前提：</b>NFB 額定還要與<b>導線安培容量</b>配合（保護導線），並確認<b>分斷容量（kA）大於安裝點短路電流</b>、極數與電壓等級正確。馬達過載保護由積熱電驛 / 變頻器負責，NFB 主要做短路保護。本頁為概估，正式設計請依《用戶用電設備裝置規則》與原廠跳脫曲線。
+        <b>選型前提：</b>NFB 額定還要與<b>導線安培容量</b>配合（保護導線），並確認<b>分斷容量（kA）大於安裝點短路電流</b>、極數與電壓等級正確。馬達迴路 NFB 額定上限原則上不超過馬達滿載電流（FLA）的 250%，NFB 負責短路保護，過載保護另配積熱電驛 / EOCR（或變頻器電子過載）。本頁為概估，正式設計請依《用戶用電設備裝置規則》與原廠跳脫曲線。
       </div>
     </div>
     <div>
@@ -1650,9 +1650,9 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   </div>
 
   <div class="guide">
-    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">一般負載：設計電流 = 負載 × 1.25 → 選標準額定<br>馬達迴路：先以 FLA × 1.25 選額定，再大一級避開啟動跳脫<br>電容器：設計電流 = 電容器額定電流 × 1.5</div><p>標準額定取台灣常用 15 / 20 / 30 / 40 / 50 / 60 / 75 / 100 A。馬達直接啟動電流 6–8 倍，NFB 太小會啟動跳脫；但選太大又保護不到導線，需與線徑一起看。</p></div>
-    <div class="guide-card"><h3>使用範例</h3><p><strong>7.5 kW、380V</strong> 馬達 FLA 約 <strong>15 A</strong>，直接啟動：</p><p class="example-result">15 × 1.25 = 18.75 A 先選 20 A，馬達迴路再大一級 → 建議 <b>30 A NFB</b>，積熱電驛設定 15 A 做過載保護；同樣 15 A 一般負載則選 20 A。</p></div>
-    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>分斷容量（kA）必須大於安裝點預估短路電流，靠近變壓器側短路電流大，不要只看額定 A 數；可用變壓器容量計算頁估算。</li><li>馬達迴路 NFB 不取代過載保護：積熱電驛 / 電子式過載依銘牌 FLA 設定，變頻器驅動時依變頻器手冊選輸入側保護。</li><li>電容器迴路有投入突入電流與諧波，串聯電抗器時電流還會增加；潮濕、粉塵場所另評估漏電斷路器（ELCB）。</li><li>導線安培容量不足時，加大 NFB 也沒用，要先加大線徑（見線徑與電壓降計算）。</li></ul></div>
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">一般負載：設計電流 = 負載 × 1.25 → 選標準額定<br>馬達迴路：先以 FLA × 1.25 選額定，再大一級避開啟動跳脫<br>電容器：設計電流 = 電容器額定電流 × 1.5</div><p>標準額定取台灣常用 15 / 20 / 30 / 40 / 50 / 60 / 75 / 100 A。馬達迴路 NFB 額定上限原則不超過馬達滿載電流 250%：NFB 負責短路保護，過載另配積熱電驛 / EOCR。馬達直接啟動電流 6–8 倍，NFB 太小會啟動跳脫；但選太大又保護不到導線，需與線徑一起看。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p><strong>7.5 kW、380V</strong> 馬達 FLA 約 <strong>15 A</strong>，直接啟動：</p><p class="example-result">15 × 1.25 = 18.75 A 先選 20 A，馬達迴路再大一級 → 建議 <b>30 A NFB</b>（為 FLA 的 200%，未超過 250% 上限原則）負責短路保護，積熱電驛 / EOCR 設定 15 A 做過載保護；同樣 15 A 一般負載則選 20 A。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>分斷容量（kA）必須大於安裝點預估短路電流，靠近變壓器側短路電流大，不要只看額定 A 數；可用變壓器容量計算頁估算。</li><li>馬達迴路 NFB 負責短路保護、不取代過載保護，額定上限原則不超過馬達滿載電流 250%；過載另配積熱電驛 / EOCR，依銘牌 FLA 設定，變頻器驅動時依變頻器手冊選輸入側保護。</li><li>電容器迴路有投入突入電流與諧波，串聯電抗器時電流還會增加；潮濕、粉塵場所另評估漏電斷路器（ELCB）。</li><li>導線安培容量不足時，加大 NFB 也沒用，要先加大線徑（見線徑與電壓降計算）。</li></ul></div>
     <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
   </div>
 </section>
@@ -1670,7 +1670,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040100050002800-1151104-25000-005.pdf" target="_blank" rel="noopener">法規附表原文</a>；
   IP 等級依 IEC 60529；螺絲扭力以預緊力 70% 降伏強度、K = 0.20 估算，潤滑約降 20–25%，實際依設備手冊；
   AWG 容量為線性內插值僅供估算參考，實際設計請查閱台灣法規標準線徑並乘上修正係數（絕緣等級、周溫、管內導線條數）；SMD 代碼僅表示數值，耐壓與封裝另行確認；
-  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側不可開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
+  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側嚴禁開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
 </footer>
 </main>
 
@@ -3082,7 +3082,7 @@ function calcStarting(){
       fmt(fla*1.5)+" A"+(dolDip!==null?"，直接啟動壓降概估 "+fmt(dolDip)+"%（變壓器 "+fmt(trKva)+
       " kVA、%Z "+fmt(trZ)+"）":"");
   }
-  $("#st-formula").innerHTML="<b>啟動電流 ≈ FLA × 倍率</b>（直接 6–8、星三角約 1/3、軟啟動 2–4、變頻器 1–1.5）"+
+  $("#st-formula").innerHTML="<b>啟動電流 ≈ FLA × 倍率</b>（直接一般 6–8、IE3/IE4 高效馬達可達 7–9、星三角約 1/3、軟啟動 2–4、變頻器 1–1.5）"+
     (mode==="kw"&&fla>0?"<br>FLA = "+fmt(kw*1000)+" / (√3 × "+fmt(V)+" × "+pf+" × "+eff+") ≈ "+fmt(fla)+" A":"")+
     "<br>壓降概估 % = S啟動 / (S啟動 + S短路) × 100，S短路 ≈ 變壓器 kVA / (%Z/100)；未計台電側阻抗與線路壓降，實際壓降較大。";
   var tb=$("#st-table tbody");tb.innerHTML="";
@@ -3142,8 +3142,8 @@ function calcSpeed(){
     $("#sp-copy-text").textContent="馬達轉速滑差："+poles+" 極、"+fmt(f)+" Hz，同步轉速 "+fmt(ns)+
       " rpm，實際轉速 "+fmt(n)+" rpm，滑差 "+fmt(slipRpm)+" rpm（"+fmt(slipPct)+"%）";
   }
-  $("#sp-formula").innerHTML="<b>ns = 120 × f / P</b> = 120 × "+fmt(f)+" / "+poles+" = "+fmt(ns)+
-    " rpm<br><b>滑差率 s = (ns − n) / ns × 100%</b>；轉子頻率 = s × f。滑差約與負載轉矩成正比。";
+  $("#sp-formula").innerHTML="<b>Ns = 120 × f / P</b> = 120 × "+fmt(f)+" / "+poles+" = "+fmt(ns)+
+    " rpm<br><b>滑差率 s = (Ns − N) / Ns × 100%</b>；轉子頻率 = s × f。滑差約與負載轉矩成正比。";
   var tb=$("#sp-table tbody");tb.innerHTML="";
   [2,4,6,8].forEach(function(p){
     var tr=document.createElement("tr");tr.className="clickable";
@@ -3195,9 +3195,10 @@ function calcImbalance(){
       fmt(maxDev)+" "+unit+" · 三相 "+vals.map(function(v){return fmt(v)}).join(" / ")+" "+unit;
     var badge;
     if(isV){
-      if(pct<=2)badge='<span class="badge good">2% 以內，可接受'+(pct>1?"（馬達溫升已增加，留意）":"")+"</span>";
-      else if(pct<=3)badge='<span class="badge warn">超過 2%，要注意，建議查單相負載分配與接點</span>';
-      else badge='<span class="badge bad">超過 3%，建議處理後再讓馬達長期運轉</span>';
+      if(pct<=1)badge='<span class="badge good">≤1%，正常</span>';
+      else if(pct<=2)badge='<span class="badge warn">1–2%，注意：評估馬達降額（NEMA MG-1 建議 &gt;1% 降額）</span>';
+      else if(pct<=5)badge='<span class="badge bad">&gt;2%，建議立即排查單相負載分配、接點與電源側</span>';
+      else badge='<span class="badge bad">超過 5%，不建議運轉（NEMA MG-1），先排除不平衡原因</span>';
     }else{
       if(pct<=5)badge='<span class="badge good">電流不平衡小</span>';
       else if(pct<=10)badge='<span class="badge warn">電流不平衡偏大，對照電壓不平衡一起看</span>';
@@ -3216,7 +3217,7 @@ function calcImbalance(){
   }
   $("#im-formula").innerHTML="<b>不平衡率 = 最大偏差 / 平均值 × 100%</b>"+
     (avg>0?" = "+fmt(maxDev)+" / "+fmt(avg)+" × 100% = "+fmt(pct)+"%":"")+
-    "<br>最大偏差法（NEMA）；馬達溫升增加概估約 2 ×（電壓不平衡率 %）²。";
+    "<br>最大偏差法（NEMA MG-1）；馬達溫升增加概估約 2 ×（電壓不平衡率 %）²。";
   var tb=$("#im-table tbody");tb.innerHTML="";
   vals.forEach(function(v,i){
     var tr=document.createElement("tr");
@@ -3281,7 +3282,7 @@ function calcCt(){
   }
   $("#ct-formula").innerHTML="<b>變比 = 一次額定 / 二次額定</b> = "+fmt(pri)+" / "+sec+" = "+fmt(ratio)+
     "<br><b>實際電流 = 二次量測 × 變比</b> = "+fmt(measured)+" × "+fmt(ratio)+" = "+fmt(actual)+
-    " A<br>建議規格：一次額定 ≥ 負載 × 1.25 的最小標準規格；二次側不可開路。";
+    " A<br>建議規格：一次額定 ≥ 負載 × 1.25 的最小標準規格；二次側嚴禁開路。";
   var tb=$("#ct-table tbody");tb.innerHTML="";
   CT_STANDARDS.slice(0,12).forEach(function(s){
     var tr=document.createElement("tr");tr.className="clickable";
@@ -3323,7 +3324,7 @@ function calcBreaker(){
   $("#br-load-label").textContent=type==="motor"?"馬達額定電流 FLA":
     type==="cap"?"電容器額定電流":"負載電流";
   $("#br-type-hint").textContent=
-    type==="motor"?"馬達迴路：先以 FLA × 1.25 選額定，再大一級避開啟動電流跳脫；過載保護由積熱電驛依 FLA 設定。":
+    type==="motor"?"馬達迴路：先以 FLA × 1.25 選額定，再大一級避開啟動電流跳脫；NFB 額定上限原則不超過 FLA 的 250%，NFB 負責短路保護，過載另配積熱電驛 / EOCR 依 FLA 設定。":
     type==="cap"?"電容器迴路：設計電流 = 電容器額定電流 × 1.5，考慮投入突入電流與諧波；串聯電抗器時電流還會增加。":
     "一般負載：設計電流 = 負載 × 1.25，再選不小於設計電流的標準額定。";
   var design=type==="cap"?load*1.5:load*1.25;
@@ -3346,7 +3347,8 @@ function calcBreaker(){
       " A"+(type==="motor"?" · 先選 "+brPick(load*1.25)+" A 再大一級":"")+
       " · 額定 / 負載 = "+fmt(rec/load)+" 倍";
     var badges='<span class="badge good">建議 '+rec+' A NFB</span>';
-    if(type==="motor")badges+='<span class="badge warn">積熱電驛另依 FLA '+fmt(load)+' A 設定</span>';
+    if(type==="motor")badges+='<span class="badge warn">過載另配積熱電驛 / EOCR，依 FLA '+fmt(load)+' A 設定</span>';
+    if(type==="motor"&&rec>load*2.5)badges+='<span class="badge bad">建議額定超過 FLA 250% 上限原則，請重新評估選型</span>';
     if(isc>0)badges+='<span class="badge warn">分斷容量需大於 '+fmt(isc)+' kA</span>';
     $("#br-badges").innerHTML=badges;
     var idx=BR_SIZES.indexOf(rec);
@@ -3357,14 +3359,16 @@ function calcBreaker(){
       statBox("下一級規格",idx<BR_SIZES.length-1?BR_SIZES[idx+1]:"—",idx<BR_SIZES.length-1?"A":"")+
       statBox("分斷容量需大於",isc>0?fmt(isc):"—",isc>0?"kA":"");
     $("#br-copy-text").textContent="斷路器選型："+typeName+" "+fmt(load)+" A，建議 NFB "+rec+
-      " A（設計電流 "+fmt(design)+" A"+(type==="motor"?"，馬達迴路大一級，積熱電驛依 FLA 設定":"")+"）"+
+      " A（設計電流 "+fmt(design)+" A"+(type==="motor"?"，馬達迴路大一級，NFB 上限原則不超過 FLA 250%，過載另配積熱電驛 / EOCR 依 FLA 設定":"")+"）"+
       (isc>0?"，分斷容量需大於 "+fmt(isc)+" kA":"")+"；導線容量與法規請再確認";
   }
   $("#br-formula").innerHTML=(type==="cap"
     ?"<b>設計電流 = 電容器額定電流 × 1.5</b> = "+fmt(load)+" × 1.5 = "+fmt(design)+" A"
     :"<b>設計電流 = 負載 × 1.25</b> = "+fmt(load)+" × 1.25 = "+fmt(design)+" A"+
      (type==="motor"?"，選 "+(brPick(load*1.25)||"—")+" A 後馬達迴路再大一級":""))+
-    "<br>標準額定 15 / 20 / 30 / 40 / 50 / 60 / 75 / 100 A；須配合導線安培容量與分斷容量，正式設計依裝置規則。";
+    "<br>標準額定 15 / 20 / 30 / 40 / 50 / 60 / 75 / 100 A；須配合導線安培容量與分斷容量"+
+    (type==="motor"?"；NFB 額定上限原則不超過 FLA 250%，負責短路保護，過載另配積熱電驛 / EOCR":"")+
+    "，正式設計依裝置規則。";
   var tb=$("#br-table tbody");tb.innerHTML="";
   BR_SIZES.forEach(function(size){
     function maxLoad(type){
