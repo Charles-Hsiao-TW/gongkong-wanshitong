@@ -4,10 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>
+/* 明暗模式：預設跟隨系統，使用者切換後記住選擇（提早套用避免閃爍） */
+try{var __gktTheme=localStorage.getItem("gkt-theme");
+if(__gktTheme==="light"||__gktTheme==="dark")document.documentElement.dataset.theme=__gktTheme;}catch(e){}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f59e0b'/%3E%3Ctext x='24' y='29' text-anchor='middle' font-size='25' font-weight='900' fill='%230f2942' font-family='sans-serif'%3E%CE%A9%3C/text%3E%3Cpath d='M16 36h16M16 41h16' stroke='%230f2942' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <title>工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號</title>
-<meta name="description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。" />
-<meta name="keywords" content="工控萬事通,馬達電流計算,電阻色碼,線徑計算,電壓降計算,單位換算,IP防護等級,歐姆定律,AWG換算,螺絲扭力表,電容代碼,變壓器容量,功率因數改善,氣缸推力,PLC類比訊號,工業控制,電機工程,台灣工程師" />
+<meta name="description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型，共 18 個工具。" />
+<meta name="keywords" content="工控萬事通,馬達電流計算,電阻色碼,線徑計算,電壓降計算,單位換算,IP防護等級,歐姆定律,AWG換算,螺絲扭力表,電容代碼,變壓器容量,功率因數改善,氣缸推力,PLC類比訊號,馬達啟動電流,星三角啟動,馬達轉速滑差,三相不平衡,CT變比,斷路器選型,NFB選型,工業控制,電機工程,台灣工程師" />
 <meta name="author" content="工控萬事通" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://charles-hsiao-tw.github.io/gongkong-wanshitong/" />
@@ -17,16 +22,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="工控萬事通" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%23f59e0b%27%2F%3E%3Ctext%20x%3D%27256%27%20y%3D%27310%27%20text-anchor%3D%27middle%27%20font-size%3D%27270%27%20font-weight%3D%27900%27%20fill%3D%27%230f2942%27%20font-family%3D%27sans-serif%27%3E%CE%A9%3C%2Ftext%3E%3Cpath%20d%3D%27M170%20384h172M170%20438h172%27%20stroke%3D%27%230f2942%27%20stroke-width%3D%2734%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
-<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22short_name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22description%22%3A%20%22%E5%8F%B0%E7%81%A3%E5%B7%A5%E6%8E%A7%E7%8F%BE%E5%A0%B4%E9%80%9F%E7%AE%97%E5%B7%A5%E5%85%B7%EF%BC%9A%E9%9B%BB%E9%98%BB%E8%89%B2%E7%A2%BC%E3%80%81%E9%A6%AC%E9%81%94%E9%9B%BB%E6%B5%81%E3%80%81%E7%B7%9A%E5%BE%91%E5%A3%93%E9%99%8D%E3%80%81%E8%AE%8A%E5%A3%93%E5%99%A8%E3%80%81%E5%8A%9F%E7%8E%87%E5%9B%A0%E6%95%B8%E3%80%81%E6%B0%A3%E7%BC%B8%E6%8E%A8%E5%8A%9B%E3%80%81PLC%20%E9%A1%9E%E6%AF%94%E8%A8%8A%E8%99%9F%E7%AD%89%2013%20%E5%80%8B%E5%B7%A5%E5%85%B7%E3%80%82%22%2C%20%22lang%22%3A%20%22zh-Hant-TW%22%2C%20%22start_url%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22scope%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%230f2942%22%2C%20%22theme_color%22%3A%20%22%230f2942%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%253D%2527512%2527%2520height%253D%2527512%2527%2520rx%253D%2527112%2527%2520fill%253D%2527%2523f59e0b%2527%252F%253E%253Ctext%2520x%253D%2527256%2527%2520y%253D%2527310%2527%2520text-anchor%253D%2527middle%2527%2520font-size%253D%2527270%2527%2520font-weight%253D%2527900%2527%2520fill%253D%2527%25230f2942%2527%2520font-family%253D%2527sans-serif%2527%253E%25CE%25A9%253C%252Ftext%253E%253Cpath%2520d%253D%2527M170%2520384h172M170%2520438h172%2527%2520stroke%253D%2527%25230f2942%2527%2520stroke-width%253D%252734%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22short_name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22description%22%3A%20%22%E5%8F%B0%E7%81%A3%E5%B7%A5%E6%8E%A7%E7%8F%BE%E5%A0%B4%E9%80%9F%E7%AE%97%E5%B7%A5%E5%85%B7%EF%BC%9A%E9%9B%BB%E9%98%BB%E8%89%B2%E7%A2%BC%E3%80%81%E9%A6%AC%E9%81%94%E9%9B%BB%E6%B5%81%E3%80%81%E7%B7%9A%E5%BE%91%E5%A3%93%E9%99%8D%E3%80%81%E8%AE%8A%E5%A3%93%E5%99%A8%E3%80%81%E5%8A%9F%E7%8E%87%E5%9B%A0%E6%95%B8%E3%80%81%E6%B0%A3%E7%BC%B8%E6%8E%A8%E5%8A%9B%E3%80%81PLC%20%E9%A1%9E%E6%AF%94%E8%A8%8A%E8%99%9F%E7%AD%89%2018%20%E5%80%8B%E5%B7%A5%E5%85%B7%E3%80%82%22%2C%20%22lang%22%3A%20%22zh-Hant-TW%22%2C%20%22start_url%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22scope%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%230f2942%22%2C%20%22theme_color%22%3A%20%22%230f2942%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%253D%2527512%2527%2520height%253D%2527512%2527%2520rx%253D%2527112%2527%2520fill%253D%2527%2523f59e0b%2527%252F%253E%253Ctext%2520x%253D%2527256%2527%2520y%253D%2527310%2527%2520text-anchor%253D%2527middle%2527%2520font-size%253D%2527270%2527%2520font-weight%253D%2527900%2527%2520fill%253D%2527%25230f2942%2527%2520font-family%253D%2527sans-serif%2527%253E%25CE%25A9%253C%252Ftext%253E%253Cpath%2520d%253D%2527M170%2520384h172M170%2520438h172%2527%2520stroke%253D%2527%25230f2942%2527%2520stroke-width%253D%252734%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="工控萬事通" />
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:title" content="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號" />
-<meta property="og:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。" />
+<meta property="og:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型，共 18 個工具。" />
 <meta property="og:url" content="https://charles-hsiao-tw.github.io/gongkong-wanshitong/" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號" />
-<meta name="twitter:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。" />
+<meta name="twitter:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型，共 18 個工具。" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,9 +42,9 @@
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
-  "description": "工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。",
+  "description": "工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型，共 18 個工具。",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
-  "featureList": ["電阻色碼計算器","馬達電流計算","線徑與電壓降計算","單位換算","IP 防護等級查詢","歐姆定律與功率計算","AWG 線徑換算","螺絲扭力表","SMD 電容電感代碼查詢","變壓器容量計算","功率因數改善計算","氣缸推力計算","PLC 類比訊號換算"]
+  "featureList": ["電阻色碼計算器","馬達電流計算","線徑與電壓降計算","單位換算","IP 防護等級查詢","歐姆定律與功率計算","AWG 線徑換算","螺絲扭力表","SMD 電容電感代碼查詢","變壓器容量計算","功率因數改善計算","氣缸推力計算","PLC 類比訊號換算","馬達啟動電流計算","馬達轉速滑差計算","三相不平衡計算","CT 變比計算","斷路器選型計算"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,8 +60,16 @@
   --nav-bg:#0f2942; --shadow:0 10px 28px rgba(15,41,66,.10);
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#081826; --surface:#0f2942; --surface2:#16334f; --ink:#eaf1f7; --muted:#a7bccd;
+  --line:#27455f; --accent:#f59e0b; --accent-soft:#3a2c10; --teal:#5ec2e8; --teal-soft:#12364a;
+  --amber:#fbbf24; --good:#4ade80; --good-soft:#14301f; --bad:#f87171; --bad-soft:#3d1a1a;
+  --nav-bg:#0a1f33; --shadow:0 10px 28px rgba(0,0,0,.35);
+}
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#081826; --surface:#0f2942; --surface2:#16334f; --ink:#eaf1f7; --muted:#a7bccd;
     --line:#27455f; --accent:#f59e0b; --accent-soft:#3a2c10; --teal:#5ec2e8; --teal-soft:#12364a;
     --amber:#fbbf24; --good:#4ade80; --good-soft:#14301f; --bad:#f87171; --bad-soft:#3d1a1a;
@@ -89,6 +102,8 @@ button{cursor:pointer}
 .share-btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#eaf1f7}
 .share-btn.ghost:active{background:rgba(255,255,255,.18)}
 @media(max-width:719px){.share-bar{margin-left:0}.share-label{display:none}}
+.theme-btn{gap:7px}
+.theme-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* ---------- 首頁工具目錄 ---------- */
 .hero{padding:26px 0 4px;max-width:780px}
 .hero h2{margin:0 0 10px;font-size:clamp(1.75rem,5.5vw,2.5rem);font-weight:900;line-height:1.3}
@@ -323,6 +338,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
         <a class="share-btn line" id="share-line" target="_blank" rel="noopener"
            href="https://line.me/R/msg/text/?%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%EF%BD%9C%E5%8F%B0%E7%81%A3%E5%B7%A5%E6%8E%A7%E7%8F%BE%E5%A0%B4%E9%80%9F%E7%AE%97%E5%B7%A5%E5%85%B7%20https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F">LINE 分享</a>
         <button class="share-btn ghost" id="share-copy" type="button">複製連結</button>
+        <button class="share-btn ghost theme-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="切換明暗模式"></button>
       </div>
     </div>
   </div>
@@ -348,11 +364,11 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <section class="panel active" id="p-home">
   <div class="hero">
     <h2>工控現場速算，<span class="hl">查了就用</span></h2>
-    <p>馬達電流、線徑壓降、電阻色碼、PLC 類比訊號——13 個台灣工控現場最常用的計算與查詢工具，依台灣常用電壓（220 / 380 / 440V）與線徑設計。選一個工具開始，每頁都附公式說明與現場範例。</p>
-    <div class="hero-meta"><span>13 個工具</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
+    <p>馬達電流、線徑壓降、電阻色碼、PLC 類比訊號——18 個台灣工控現場最常用的計算與查詢工具，依台灣常用電壓（220 / 380 / 440V）與線徑設計。選一個工具開始，每頁都附公式說明與現場範例。</p>
+    <div class="hero-meta"><span>18 個工具</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
   </div>
   <div class="dir-cat">
-    <h3>電力與配線<span class="count">5 個工具</span></h3>
+    <h3>電力與配線<span class="count">9 個工具</span></h3>
     <div class="tool-grid">
       <a class="tool-card" href="#motor">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M4 20h16"/></svg></span>
@@ -377,6 +393,26 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <a class="tool-card" href="#ohm">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 20l2.2-4.2a6 6 0 1 1 4.6 0L16.5 20M4.5 20h4M15.5 20h4"/></svg></span>
         <span><h4>歐姆定律 / 功率計算</h4><p>V、I、R、P 任填兩格，其餘自動算出。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#starting">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg></span>
+        <span><h4>馬達啟動電流計算</h4><p>直接、星三角、軟啟動、變頻器啟動電流對照與壓降概估。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#imbalance">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7M3 20h18"/></svg></span>
+        <span><h4>三相不平衡計算</h4><p>R / S / T 電壓或電流不平衡率與判讀建議。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#ct">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 4.5V2M12 22v-2.5"/></svg></span>
+        <span><h4>CT 變比計算</h4><p>二次量測換回實際電流，附常見規格與建議選型。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#breaker">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 16.5L15 8M15 8h-3.2M15 8v3.2"/></svg></span>
+        <span><h4>斷路器（NFB）選型</h4><p>一般、馬達、電容器迴路的 NFB 額定概估。</p></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </a>
     </div>
@@ -407,7 +443,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     </div>
   </div>
   <div class="dir-cat">
-    <h3>機構與控制<span class="count">4 個工具</span></h3>
+    <h3>機構與控制<span class="count">5 個工具</span></h3>
     <div class="tool-grid">
       <a class="tool-card" href="#torque">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg></span>
@@ -427,6 +463,11 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <a class="tool-card" href="#unit">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
         <span><h4>單位換算</h4><p>壓力、扭力、流量、溫度，現場常用單位一次換算。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#speed">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4.2-5.2"/><circle cx="12" cy="15" r="1.4"/><path d="M3.5 20h17"/></svg></span>
+        <span><h4>馬達轉速滑差計算</h4><p>極數與頻率算同步轉速、滑差率，附極數轉速表。</p></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </a>
     </div>
@@ -1294,6 +1335,328 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   </div>
 </section>
 
+<!-- ================= 14. 馬達啟動電流 ================= -->
+<section class="panel" id="p-starting">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
+  <div class="panel-head">
+    <h2>馬達啟動電流計算</h2>
+    <p>三相馬達直接啟動、星三角、軟啟動、變頻器的啟動電流對照，附啟動壓降概估。輸入 kW 推估額定電流，或直接填銘牌 FLA。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="st-mode" role="group" aria-label="輸入方式">
+        <button data-v="kw" aria-pressed="true">由功率估算</button>
+        <button data-v="fla" aria-pressed="false">輸入額定電流</button>
+      </div>
+      <div class="field" id="st-kw-field">
+        <label for="st-kw">馬達輸出功率</label>
+        <div class="input-wrap"><input id="st-kw" type="number" inputmode="decimal" value="7.5" step="any" min="0"><span class="unit">kW</span></div>
+        <div class="chips" id="st-kw-chips"></div>
+      </div>
+      <div class="field" id="st-fla-field" hidden>
+        <label for="st-fla">額定電流 FLA（銘牌）</label>
+        <div class="input-wrap"><input id="st-fla" type="number" inputmode="decimal" value="15" step="any" min="0"><span class="unit">A</span></div>
+      </div>
+      <div class="field">
+        <label for="st-voltage">電壓（線電壓）</label>
+        <div class="input-wrap"><input id="st-voltage" type="number" inputmode="decimal" value="380" step="any" min="0"><span class="unit">V</span></div>
+        <div class="chips" id="st-volt-chips"></div>
+      </div>
+      <div class="field-row" id="st-pf-row">
+        <div class="field">
+          <label for="st-pf">功率因數 PF</label>
+          <div class="input-wrap"><input id="st-pf" type="number" inputmode="decimal" value="0.85" step="0.01" min="0.1" max="1"></div>
+        </div>
+        <div class="field">
+          <label for="st-eff">效率 η</label>
+          <div class="input-wrap"><input id="st-eff" type="number" inputmode="decimal" value="0.90" step="0.01" min="0.1" max="1"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="st-tr-kva">供電變壓器容量（壓降估算）</label>
+          <div class="input-wrap"><input id="st-tr-kva" type="number" inputmode="decimal" value="100" step="any" min="0"><span class="unit">kVA</span></div>
+        </div>
+        <div class="field">
+          <label for="st-tr-z">變壓器 %Z</label>
+          <div class="input-wrap"><input id="st-tr-z" type="number" inputmode="decimal" value="5" step="any" min="0"><span class="unit">%</span></div>
+        </div>
+      </div>
+      <p class="hint">壓降概估只計變壓器阻抗，未計台電電源側阻抗與線路壓降，實際壓降會再大一些；變壓器已有其他負載時影響更明顯。啟動倍率為一般鼠籠式馬達概估，銘牌有 LRA（堵轉電流）時以銘牌為準。</p>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">直接啟動電流（約 7 倍概估）</div>
+        <div class="r-big" id="st-r-big">—</div>
+        <div class="r-sub" id="st-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="st-badges"></div>
+        <div class="stats" id="st-stats"></div>
+        <button class="copy-btn" data-copy="st-copy-text">複製結果</button>
+        <span id="st-copy-text" hidden></span>
+        <div class="formula" id="st-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>啟動方式對照<span class="sub">電流為概估典型值，括號為常見範圍</span></h3>
+        <div class="tbl-wrap"><table id="st-table">
+          <thead><tr><th>啟動方式</th><th class="num">倍率</th><th class="num">啟動電流</th><th class="num">壓降概估</th><th>備註</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">啟動電流 ≈ 額定電流 FLA × 啟動倍率<br>直接 6–8 倍、星三角約直接的 1/3、軟啟動 2–4 倍、變頻器約 1–1.5 倍<br>壓降概估 % ≈ S啟動 ÷ (S啟動 + S短路) × 100</div><p>S啟動 = √3 × V × 啟動電流 ÷ 1000（kVA）；電源短路容量 S短路 ≈ 變壓器 kVA ÷ (%Z ÷ 100)。星三角啟動時線電流與轉矩都約為直接啟動的 1/3。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p><strong>7.5 kW、三相 380V</strong> 馬達（FLA 約 14.9 A），供電變壓器 100 kVA、%Z 5：</p><p class="example-result">直接啟動約 <b>104 A</b>（89–119 A）、壓降概估約 3.3%；星三角約 <b>35 A</b>、軟啟動約 45 A、變頻器約 15–22 A。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>星三角需馬達 Δ 接電壓符合電源電壓且有 6 個端子；啟動轉矩只剩約 1/3，重載啟動（如滿載輸送帶、壓縮機）可能轉不起來或切換 Δ 時電流衝擊大。</li><li>軟啟動轉矩隨電流平方下降，電流限太低會啟動失敗；長時間啟動要注意軟啟動器與馬達發熱，運轉後以旁路接觸器短接。</li><li>壓降過大會造成照明閃爍、接觸器跳脫、其他設備異常；大馬達或弱電源請評估軟啟動 / 變頻器，並依廠內與台電規定確認。</li><li>頻繁啟動有馬達熱限制，次數與間隔依原廠手冊。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
+</section>
+
+<!-- ================= 15. 馬達轉速滑差 ================= -->
+<section class="panel" id="p-speed">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
+  <div class="panel-head">
+    <h2>馬達轉速滑差計算</h2>
+    <p>由極數與頻率算同步轉速，再與銘牌（或量測）轉速比對滑差。台灣電源頻率 60 Hz，變頻器運轉時填輸出頻率。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="sp-poles" role="group" aria-label="極數">
+        <button data-v="2" aria-pressed="false">2 極</button>
+        <button data-v="4" aria-pressed="true">4 極</button>
+        <button data-v="6" aria-pressed="false">6 極</button>
+        <button data-v="8" aria-pressed="false">8 極</button>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="sp-freq">頻率</label>
+          <div class="input-wrap"><input id="sp-freq" type="number" inputmode="decimal" value="60" step="any" min="0"><span class="unit">Hz</span></div>
+        </div>
+        <div class="field">
+          <label for="sp-rated">銘牌 / 量測轉速</label>
+          <div class="input-wrap"><input id="sp-rated" type="number" inputmode="decimal" value="1740" step="any" min="0"><span class="unit">rpm</span></div>
+        </div>
+      </div>
+      <div class="chips" id="sp-freq-chips"></div>
+      <p class="hint">切換極數會帶入該極數常見銘牌轉速概估，請再依實際銘牌或轉速計量測值修改。感應馬達運轉轉速一定低於同步轉速，差值就是滑差；負載越重滑差越大。</p>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">同步轉速</div>
+        <div class="r-big" id="sp-r-big">—</div>
+        <div class="r-sub" id="sp-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="sp-badges"></div>
+        <div class="stats" id="sp-stats"></div>
+        <button class="copy-btn" data-copy="sp-copy-text">複製結果</button>
+        <span id="sp-copy-text" hidden></span>
+        <div class="formula" id="sp-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>常見極數轉速表<span class="sub">點任一列帶入極數</span></h3>
+        <div class="tbl-wrap"><table id="sp-table">
+          <thead><tr><th>極數</th><th class="num">60 Hz 同步</th><th class="num">50 Hz 同步</th><th class="num">銘牌轉速約</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint">銘牌轉速約值為 60 Hz 一般鼠籠式馬達概估，依容量與效率等級不同，小馬達滑差較大、大馬達較小，請以銘牌為準。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">同步轉速 ns = 120 × f ÷ P（rpm）<br>滑差轉速 = ns − n<br>滑差率 s = (ns − n) ÷ ns × 100%</div><p>f 為頻率（Hz）、P 為極數、n 為實際轉速。轉子頻率 = s × f；滑差率約與負載轉矩成正比，可由量測轉速概估負載率。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p><strong>4 極、60 Hz</strong> 馬達，銘牌轉速 <strong>1740 rpm</strong>：</p><p class="example-result">同步轉速 1800 rpm，滑差 60 rpm，滑差率約 <b>3.3%</b>，轉子頻率約 2 Hz，屬一般滿載滑差範圍。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>空載轉速接近同步轉速（滑差近 0）；滿載滑差一般約 1–5%，小馬達偏大、大型高效率馬達偏小。</li><li>量測滑差明顯大於銘牌滑差，可能過載、電壓偏低或轉子異常（如斷條）；先量電流與電壓再判斷。</li><li>變頻器運轉時同步轉速隨輸出頻率變化，低頻時滑差 rpm 大致不變、滑差率變大，判讀要用當下頻率計算。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
+</section>
+
+<!-- ================= 16. 三相不平衡 ================= -->
+<section class="panel" id="p-imbalance">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
+  <div class="panel-head">
+    <h2>三相不平衡計算</h2>
+    <p>輸入 R / S / T 三相電壓或電流，算不平衡率（最大偏差法）、平均值與各相偏差，附判讀建議。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="im-mode" role="group" aria-label="量測種類">
+        <button data-v="v" aria-pressed="true">三相電壓</button>
+        <button data-v="i" aria-pressed="false">三相電流</button>
+      </div>
+      <div class="field-row3">
+        <div class="field">
+          <label for="im-r" id="im-r-label">R 相電壓</label>
+          <div class="input-wrap"><input id="im-r" type="number" inputmode="decimal" value="380" step="any" min="0"><span class="unit" id="im-r-unit">V</span></div>
+        </div>
+        <div class="field">
+          <label for="im-s" id="im-s-label">S 相電壓</label>
+          <div class="input-wrap"><input id="im-s" type="number" inputmode="decimal" value="378" step="any" min="0"><span class="unit" id="im-s-unit">V</span></div>
+        </div>
+        <div class="field">
+          <label for="im-t" id="im-t-label">T 相電壓</label>
+          <div class="input-wrap"><input id="im-t" type="number" inputmode="decimal" value="372" step="any" min="0"><span class="unit" id="im-t-unit">V</span></div>
+        </div>
+      </div>
+      <p class="hint">電壓請量線電壓（R-S、S-T、T-R）或相電壓，三個值量法一致即可；電流請在同一負載狀態下量三相。切換電壓 / 電流會保留各自上次輸入。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>判讀（概略）：</b>電壓不平衡 <b>2% 以內</b>屬可接受、<b>超過 2% 要注意</b>、<b>超過 3% 建議處理</b>；馬達對電壓不平衡很敏感，超過約 1% 起溫升就明顯增加，長期運轉應降額或改善。電流不平衡通常被放大數倍，超過約 10% 建議查原因。
+      </div>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label" id="im-r-label2">電壓不平衡率</div>
+        <div class="r-big" id="im-r-big">—</div>
+        <div class="r-sub" id="im-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="im-badges"></div>
+        <div class="stats" id="im-stats"></div>
+        <button class="copy-btn" data-copy="im-copy-text">複製結果</button>
+        <span id="im-copy-text" hidden></span>
+        <div class="formula" id="im-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>各相偏差</h3>
+        <div class="tbl-wrap"><table id="im-table">
+          <thead><tr><th>相別</th><th class="num" id="im-th-val">量測值 V</th><th class="num">與平均偏差</th><th class="num">偏差率</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">不平衡率 % = 最大偏差 ÷ 三相平均值 × 100%<br>最大偏差 = 三相中與平均值差最大者（NEMA 最大偏差法）</div><p>電壓、電流都用同一公式。馬達溫升增加概估約為 2 ×（電壓不平衡率 %）²，例如 3% 時溫升約增加 18%，這是電壓小小不平衡、馬達卻很燙的原因。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>量到三相線電壓 <strong>380 / 375 / 365 V</strong>：平均 373.3 V，最大偏差 8.3 V。</p><p class="example-result">不平衡率 = 8.3 ÷ 373.3 ≈ <b>2.2%</b>，超過 2% 要注意，馬達溫升概估增加約 10%，應查單相負載分配與接點。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>常見原因：單相負載分配不均、接點鬆動或氧化、熔絲 / 接觸器單相阻抗異常、變壓器分接或台電側不平衡。先分段量測定位是電源側還是負載側。</li><li>電流不平衡若遠大於電壓不平衡（約 6–10 倍屬常見放大），再大要查馬達繞組、接線與量測 CT。</li><li>量測請用真有效值（True RMS）電表，變頻器輸出側不要用一般電表量電壓判讀。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
+</section>
+
+<!-- ================= 17. CT 變比 ================= -->
+<section class="panel" id="p-ct">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
+  <div class="panel-head">
+    <h2>CT 變比計算</h2>
+    <p>比流器（CT）一次 / 二次電流換算：二次側量測值換回實際電流，並依負載電流建議 CT 規格。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="field" style="margin-top:0">
+        <label for="ct-primary">CT 一次額定電流</label>
+        <div class="input-wrap"><input id="ct-primary" type="number" inputmode="decimal" value="200" step="any" min="0"><span class="unit">A</span></div>
+        <div class="chips" id="ct-primary-chips"></div>
+      </div>
+      <div class="field">
+        <label>CT 二次額定電流</label>
+        <div class="seg" id="ct-secondary" role="group" aria-label="二次額定電流">
+          <button data-v="5" aria-pressed="true">5 A（台灣常用）</button>
+          <button data-v="1" aria-pressed="false">1 A（長距離配線）</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="ct-measured">二次側量測值</label>
+          <div class="input-wrap"><input id="ct-measured" type="number" inputmode="decimal" value="3.2" step="any" min="0"><span class="unit">A</span></div>
+        </div>
+        <div class="field">
+          <label for="ct-load">負載電流（選規格用）</label>
+          <div class="input-wrap"><input id="ct-load" type="number" inputmode="decimal" value="128" step="any" min="0"><span class="unit">A</span></div>
+        </div>
+      </div>
+      <p class="hint">建議規格以一次額定約為負載電流 1.25 倍以上的最小標準規格概估，讓常用負載落在量測範圍中段；實際選型還要看負擔（VA）、精度級次（量測 0.5 / 1.0、保護 5P 等）與短路耐受，請依原廠型錄。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>安全注意：</b>CT 二次側<b>不可開路</b>，一次側有電流時開路會感應高電壓，危險且可能損壞 CT。拆表計前先用短路片短接二次側；二次側一端接地（單點），並注意極性（P1 / S1）。
+      </div>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">實際電流（一次側）</div>
+        <div class="r-big" id="ct-r-big">—</div>
+        <div class="r-sub" id="ct-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="ct-badges"></div>
+        <div class="stats" id="ct-stats"></div>
+        <button class="copy-btn" data-copy="ct-copy-text">複製結果</button>
+        <span id="ct-copy-text" hidden></span>
+        <div class="formula" id="ct-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>常見 CT 規格表<span class="sub">點任一列帶入一次額定</span></h3>
+        <div class="tbl-wrap"><table id="ct-table">
+          <thead><tr><th>一次額定</th><th class="num">/5 A 變比</th><th class="num">/1 A 變比</th><th class="num">適用負載約</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint">「適用負載約」以一次額定 ÷ 1.25 概估上限；電表 / 電驛的 CT 變比設定要與實際 CT 規格一致，否則讀值成比例錯誤。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">變比 = 一次額定 ÷ 二次額定<br>實際電流 = 二次量測值 × 變比<br>例：200/5 A → 變比 40，量到 3.2 A → 實際 128 A</div><p>二次額定台灣常用 5 A；配線距離長時用 1 A 可降低線路負擔與壓降。選規格讓常用負載約落在一次額定的 50–80%，量測精度較好。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>配電盤 CT 規格 <strong>200/5 A</strong>，鉤表量二次側 <strong>3.2 A</strong>：</p><p class="example-result">變比 40，實際電流 = 3.2 × 40 = <b>128 A</b>，約為 CT 額定的 64%，規格選得剛好。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>二次側絕不可在一次通電時開路；拆卸表計、電驛前先短接二次端子，完工後記得移除短路片。</li><li>負擔（表計 + 配線 VA）超過 CT 額定負擔時精度變差、保護用 CT 可能飽和；配線越長越要算，必要時改 1 A 二次。</li><li>保護與量測用途的精度級次不同（保護 5P10、5P20；量測 0.5、1.0），不可混用；極性接反會讓功率 / 電能量測方向錯誤。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
+</section>
+
+<!-- ================= 18. 斷路器選型 ================= -->
+<section class="panel" id="p-breaker">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
+  <div class="panel-head">
+    <h2>斷路器（NFB）選型計算</h2>
+    <p>依負載電流與負載類型概估 NFB 額定：一般負載留裕度、馬達迴路考慮啟動電流、電容器迴路考慮投入突入電流。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <div class="seg" id="br-type" role="group" aria-label="負載類型">
+        <button data-v="general" aria-pressed="true">一般負載</button>
+        <button data-v="motor" aria-pressed="false">馬達迴路</button>
+        <button data-v="cap" aria-pressed="false">電容器迴路</button>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="br-load" id="br-load-label">負載電流</label>
+          <div class="input-wrap"><input id="br-load" type="number" inputmode="decimal" value="15" step="any" min="0"><span class="unit">A</span></div>
+        </div>
+        <div class="field">
+          <label for="br-isc">系統短路電流（選分斷容量）</label>
+          <div class="input-wrap"><input id="br-isc" type="number" inputmode="decimal" value="10" step="any" min="0"><span class="unit">kA</span></div>
+        </div>
+      </div>
+      <p class="hint" id="br-type-hint">一般負載：設計電流 = 負載 × 1.25，再選不小於設計電流的標準額定。</p>
+      <div class="note-box" style="margin-top:14px">
+        <b>選型前提：</b>NFB 額定還要與<b>導線安培容量</b>配合（保護導線），並確認<b>分斷容量（kA）大於安裝點短路電流</b>、極數與電壓等級正確。馬達過載保護由積熱電驛 / 變頻器負責，NFB 主要做短路保護。本頁為概估，正式設計請依《用戶用電設備裝置規則》與原廠跳脫曲線。
+      </div>
+    </div>
+    <div>
+      <div class="card result">
+        <div class="r-label">建議 NFB 額定</div>
+        <div class="r-big" id="br-r-big">—</div>
+        <div class="r-sub" id="br-r-sub">—</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="br-badges"></div>
+        <div class="stats" id="br-stats"></div>
+        <button class="copy-btn" data-copy="br-copy-text">複製結果</button>
+        <span id="br-copy-text" hidden></span>
+        <div class="formula" id="br-formula"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>台灣常用 NFB 規格表<span class="sub">各類型負載電流上限概估</span></h3>
+        <div class="tbl-wrap"><table id="br-table">
+          <thead><tr><th>NFB 額定</th><th class="num">一般負載約</th><th class="num">馬達 FLA 約</th><th class="num">電容器電流約</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="hint">表中上限依本頁概估規則反推（一般 ×1.25、馬達大一級、電容器 ×1.5），實際以導線容量、跳脫曲線與法規為準。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">一般負載：設計電流 = 負載 × 1.25 → 選標準額定<br>馬達迴路：先以 FLA × 1.25 選額定，再大一級避開啟動跳脫<br>電容器：設計電流 = 電容器額定電流 × 1.5</div><p>標準額定取台灣常用 15 / 20 / 30 / 40 / 50 / 60 / 75 / 100 A。馬達直接啟動電流 6–8 倍，NFB 太小會啟動跳脫；但選太大又保護不到導線，需與線徑一起看。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p><strong>7.5 kW、380V</strong> 馬達 FLA 約 <strong>15 A</strong>，直接啟動：</p><p class="example-result">15 × 1.25 = 18.75 A 先選 20 A，馬達迴路再大一級 → 建議 <b>30 A NFB</b>，積熱電驛設定 15 A 做過載保護；同樣 15 A 一般負載則選 20 A。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>分斷容量（kA）必須大於安裝點預估短路電流，靠近變壓器側短路電流大，不要只看額定 A 數；可用變壓器容量計算頁估算。</li><li>馬達迴路 NFB 不取代過載保護：積熱電驛 / 電子式過載依銘牌 FLA 設定，變頻器驅動時依變頻器手冊選輸入側保護。</li><li>電容器迴路有投入突入電流與諧波，串聯電抗器時電流還會增加；潮濕、粉塵場所另評估漏電斷路器（ELCB）。</li><li>導線安培容量不足時，加大 NFB 也沒用，要先加大線徑（見線徑與電壓降計算）。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
+</section>
+
 <footer>
   <div class="install-footer-row">
     <button class="install-footer-btn" id="install-footer-btn" type="button" hidden
@@ -1307,7 +1670,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040100050002800-1151104-25000-005.pdf" target="_blank" rel="noopener">法規附表原文</a>；
   IP 等級依 IEC 60529；螺絲扭力以預緊力 70% 降伏強度、K = 0.20 估算，潤滑約降 20–25%，實際依設備手冊；
   AWG 容量為線性內插值僅供估算參考，實際設計請查閱台灣法規標準線徑並乘上修正係數（絕緣等級、周溫、管內導線條數）；SMD 代碼僅表示數值，耐壓與封裝另行確認；
-  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
+  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側不可開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
 </footer>
 </main>
 
@@ -1355,12 +1718,17 @@ var TOOLS={
  "p-transformer":{hash:"transformer",name:"變壓器容量計算",desc:"變壓器容量計算：kVA 與額定電流互算，單相、三相，附短路電流估算與常用容量速查。"},
  "p-pf":{hash:"pf",name:"功率因數改善計算",desc:"功率因數改善計算：算需補償的電容器 kvar 與 µF，含台電功率因數獎懲概念。"},
  "p-cylinder":{hash:"cylinder",name:"氣缸推力計算",desc:"氣缸推力計算：依缸徑、桿徑與氣壓算伸出與縮回推力，附常用缸徑速查。"},
- "p-plc":{hash:"plc",name:"PLC 類比訊號換算",desc:"PLC 類比訊號換算：4–20mA、0–10V 與工程值、Raw 值互換，含斷線門檻判讀。"}
+ "p-plc":{hash:"plc",name:"PLC 類比訊號換算",desc:"PLC 類比訊號換算：4–20mA、0–10V 與工程值、Raw 值互換，含斷線門檻判讀。"},
+ "p-starting":{hash:"starting",name:"馬達啟動電流計算",desc:"馬達啟動電流計算：直接啟動、星三角、軟啟動、變頻器啟動電流對照，附啟動壓降概估。"},
+ "p-speed":{hash:"speed",name:"馬達轉速滑差計算",desc:"馬達轉速滑差計算：由極數與頻率算同步轉速、滑差轉速與滑差率，附常見極數轉速表。"},
+ "p-imbalance":{hash:"imbalance",name:"三相不平衡計算",desc:"三相不平衡計算：R/S/T 電壓或電流不平衡率（最大偏差法）、平均值與各相偏差，附判讀建議。"},
+ "p-ct":{hash:"ct",name:"CT 變比計算",desc:"CT 變比計算：比流器二次量測換回實際電流，附常見 CT 規格表與建議選型。"},
+ "p-breaker":{hash:"breaker",name:"斷路器（NFB）選型計算",desc:"斷路器選型計算：依負載電流與類型（一般 / 馬達 / 電容器）概估台灣常用 NFB 額定。"}
 };
 var HASH_TO_PANEL={};
 Object.keys(TOOLS).forEach(function(id){HASH_TO_PANEL[TOOLS[id].hash]=id;HASH_TO_PANEL[id]=id});
 var HOME_TITLE="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號";
-var HOME_DESC="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。";
+var HOME_DESC="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型，共 18 個工具。";
 var currentPanel=null; /* null = 首頁目錄 */
 function toolUrl(panelId){return panelId?SITE_URL+"#"+TOOLS[panelId].hash:SITE_URL}
 function updateShare(){
@@ -2612,6 +2980,414 @@ segInit("#pl-type",function(v){
   });
 })();
 renderPlChips();calcPl();
+
+/* ---------- 明暗模式切換 ---------- */
+(function(){
+  var btn=$("#theme-toggle");if(!btn)return;
+  var KEY="gkt-theme";
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  function stored(){try{var v=localStorage.getItem(KEY);
+    return (v==="light"||v==="dark")?v:null}catch(e){return null}}
+  function effective(){
+    return document.documentElement.dataset.theme||((mq&&mq.matches)?"dark":"light");
+  }
+  var sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/>'+
+    '<path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+  var moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+  function render(){
+    var dark=effective()==="dark";
+    btn.innerHTML=(dark?sun+"明亮模式":moon+"深色模式");
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    btn.setAttribute("aria-label",dark?"目前深色模式，切換為明亮模式":"目前明亮模式，切換為深色模式");
+  }
+  btn.addEventListener("click",function(){
+    var next=effective()==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem(KEY,next)}catch(e){}
+    render();
+  });
+  if(mq&&mq.addEventListener)mq.addEventListener("change",function(){
+    if(!stored())render(); /* 未手動選擇時跟隨系統 */
+  });
+  render();
+})();
+
+/* ============ 共用：新工具 stat ============ */
+function statBox(l,v,u){return '<div class="stat"><div class="s-label">'+l+'</div><div class="s-val">'+v+(u?' <small>'+u+"</small>":"")+"</div></div>"}
+function voltChips(boxId,inputId,volts,calc){
+  var box=$(boxId);box.innerHTML="";
+  volts.forEach(function(v){
+    var b=document.createElement("button");b.className="chip";b.textContent=v+" V";
+    b.setAttribute("aria-pressed",num($(inputId))===v?"true":"false");
+    b.addEventListener("click",function(){$(inputId).value=v;calc()});
+    box.appendChild(b);
+  });
+}
+
+/* ============ 14. 馬達啟動電流 ============ */
+function calcStarting(){
+  voltChips("#st-volt-chips","#st-voltage",[220,380,440],calcStarting);
+  var kb=$("#st-kw-chips");kb.innerHTML="";
+  [0.75,1.5,3.7,5.5,7.5,11,15,22,37].forEach(function(k){
+    var b=document.createElement("button");b.className="chip";b.textContent=k+" kW";
+    b.setAttribute("aria-pressed",num($("#st-kw"))===k?"true":"false");
+    b.addEventListener("click",function(){$("#st-kw").value=k;calcStarting()});
+    kb.appendChild(b);
+  });
+  var mode=segVal("#st-mode"),V=num($("#st-voltage"));
+  $("#st-kw-field").hidden=mode!=="kw";
+  $("#st-fla-field").hidden=mode!=="fla";
+  $("#st-pf-row").style.display=mode==="kw"?"":"none";
+  var kw=num($("#st-kw")),
+      pf=Math.min(1,Math.max(0.05,num($("#st-pf"),0.85))),
+      eff=Math.min(1,Math.max(0.05,num($("#st-eff"),0.9)));
+  var fla=mode==="fla"?num($("#st-fla")):(V>0?kw*1000/(Math.sqrt(3)*V*pf*eff):0);
+  var trKva=num($("#st-tr-kva")),trZ=num($("#st-tr-z"));
+  var ssc=(trKva>0&&trZ>0)?trKva/(trZ/100):0; /* 電源短路容量 kVA */
+  function dip(amps){
+    var s=Math.sqrt(3)*V*amps/1000;
+    return ssc>0?s/(s+ssc)*100:null;
+  }
+  var rows=[
+    ["直接啟動","6–8 倍",7,6,8,"轉矩最大，電流衝擊也最大"],
+    ["星三角啟動","約 2–2.7 倍",7/3,2,8/3,"電流與轉矩約直接的 1/3，需 6 端子"],
+    ["軟啟動器","2–4 倍",3,2,4,"可設定限流，轉矩隨電流平方下降"],
+    ["變頻器","1–1.5 倍",1.25,1,1.5,"加速時間可調，低速仍有轉矩"]
+  ];
+  var dol=fla*7,dolDip=dip(dol);
+  if(fla<=0||V<=0){
+    $("#st-r-big").textContent="請輸入馬達資料";
+    $("#st-r-sub").textContent="功率（或額定電流）與電壓需大於 0。";
+    $("#st-badges").innerHTML="";$("#st-stats").innerHTML="";
+    $("#st-copy-text").textContent="";
+  }else{
+    $("#st-r-big").innerHTML=fmt(dol)+' <small>A</small>';
+    $("#st-r-sub").textContent=(mode==="kw"?fmt(kw)+" kW · ":"")+"三相 "+fmt(V)+" V · 額定電流約 "+
+      fmt(fla)+" A · 直接啟動範圍 "+fmt(fla*6)+"–"+fmt(fla*8)+" A"+
+      (dolDip!==null?" · 啟動壓降概估 "+fmt(dolDip)+"%":"");
+    var badge;
+    if(dolDip===null)badge='<span class="badge warn">填變壓器容量與 %Z 可估啟動壓降</span>';
+    else if(dolDip<=5)badge='<span class="badge good">壓降概估 '+fmt(dolDip)+'%，直接啟動通常可接受</span>';
+    else if(dolDip<=10)badge='<span class="badge warn">壓降概估 '+fmt(dolDip)+'%，注意照明閃爍與其他設備，評估星三角 / 軟啟動</span>';
+    else badge='<span class="badge bad">壓降概估 '+fmt(dolDip)+'%，建議軟啟動或變頻器，並確認供電容量</span>';
+    $("#st-badges").innerHTML=badge;
+    $("#st-stats").innerHTML=
+      statBox("額定電流 FLA",fmt(fla),"A")+
+      statBox("星三角啟動約",fmt(fla*7/3),"A")+
+      statBox("直接啟動視在功率",fmt(Math.sqrt(3)*V*dol/1000),"kVA")+
+      statBox("電源短路容量概估",ssc>0?fmt(ssc/1000):"—",ssc>0?"MVA":"");
+    $("#st-copy-text").textContent="馬達啟動電流："+(mode==="kw"?fmt(kw)+" kW，":"")+"三相 "+fmt(V)+
+      "V，額定電流約 "+fmt(fla)+" A；直接啟動約 "+fmt(dol)+" A（"+fmt(fla*6)+"–"+fmt(fla*8)+
+      " A），星三角約 "+fmt(fla*7/3)+" A，軟啟動約 "+fmt(fla*3)+" A，變頻器約 "+fmt(fla)+"–"+
+      fmt(fla*1.5)+" A"+(dolDip!==null?"，直接啟動壓降概估 "+fmt(dolDip)+"%（變壓器 "+fmt(trKva)+
+      " kVA、%Z "+fmt(trZ)+"）":"");
+  }
+  $("#st-formula").innerHTML="<b>啟動電流 ≈ FLA × 倍率</b>（直接 6–8、星三角約 1/3、軟啟動 2–4、變頻器 1–1.5）"+
+    (mode==="kw"&&fla>0?"<br>FLA = "+fmt(kw*1000)+" / (√3 × "+fmt(V)+" × "+pf+" × "+eff+") ≈ "+fmt(fla)+" A":"")+
+    "<br>壓降概估 % = S啟動 / (S啟動 + S短路) × 100，S短路 ≈ 變壓器 kVA / (%Z/100)；未計台電側阻抗與線路壓降，實際壓降較大。";
+  var tb=$("#st-table tbody");tb.innerHTML="";
+  rows.forEach(function(r){
+    var amps=fla*r[2],d=dip(amps);
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td><b>"+r[0]+"</b></td><td class='num'>"+r[1]+"</td>"+
+      "<td class='num'>"+(fla>0?fmt(amps)+" A<br><small style='color:var(--muted)'>"+fmt(fla*r[3])+"–"+fmt(fla*r[4])+"</small>":"—")+"</td>"+
+      "<td class='num'>"+(d!==null&&fla>0?fmt(d)+"%":"—")+"</td><td>"+r[5]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+segInit("#st-mode",calcStarting);
+["st-kw","st-fla","st-voltage","st-pf","st-eff","st-tr-kva","st-tr-z"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcStarting);
+  document.getElementById(id).addEventListener("change",calcStarting);
+});
+calcStarting();
+
+/* ============ 15. 馬達轉速滑差 ============ */
+var SP_TYPICAL={2:3550,4:1740,6:1160,8:870};
+function calcSpeed(){
+  var box=$("#sp-freq-chips");box.innerHTML="";
+  [50,60].forEach(function(f){
+    var b=document.createElement("button");b.className="chip";b.textContent=f+" Hz";
+    b.setAttribute("aria-pressed",num($("#sp-freq"))===f?"true":"false");
+    b.addEventListener("click",function(){
+      var old=num($("#sp-freq"),60);
+      if(old>0&&old!==f)$("#sp-rated").value=Math.round(num($("#sp-rated"))*f/old);
+      $("#sp-freq").value=f;calcSpeed();
+    });
+    box.appendChild(b);
+  });
+  var poles=+segVal("#sp-poles"),f=num($("#sp-freq")),n=num($("#sp-rated"));
+  var ns=poles>0?120*f/poles:0,slipRpm=ns-n,slipPct=ns>0?slipRpm/ns*100:0;
+  if(ns<=0||n<=0){
+    $("#sp-r-big").textContent="請輸入頻率與轉速";
+    $("#sp-r-sub").textContent="頻率與銘牌 / 量測轉速需大於 0。";
+    $("#sp-badges").innerHTML="";$("#sp-stats").innerHTML="";
+    $("#sp-copy-text").textContent="";
+  }else{
+    $("#sp-r-big").innerHTML=fmt(ns)+' <small>rpm</small>';
+    $("#sp-r-sub").textContent=poles+" 極 · "+fmt(f)+" Hz · 實際轉速 "+fmt(n)+
+      " rpm · 滑差 "+fmt(slipRpm)+" rpm（"+fmt(slipPct)+"%）";
+    var badge;
+    if(slipPct<0)badge='<span class="badge bad">轉速高於同步轉速，請確認極數 / 頻率 / 量測值</span>';
+    else if(slipPct<0.3)badge='<span class="badge warn">滑差近 0，接近空載狀態</span>';
+    else if(slipPct<=5)badge='<span class="badge good">滑差在一般滿載範圍（約 1–5%）</span>';
+    else if(slipPct<=8)badge='<span class="badge warn">滑差偏大，確認是否過載或電壓偏低</span>';
+    else badge='<span class="badge bad">滑差過大，查過載、電壓、極數與轉子狀態</span>';
+    $("#sp-badges").innerHTML=badge;
+    $("#sp-stats").innerHTML=
+      statBox("同步轉速",fmt(ns),"rpm")+
+      statBox("滑差轉速",fmt(slipRpm),"rpm")+
+      statBox("滑差率",fmt(slipPct),"%")+
+      statBox("轉子頻率概估",fmt(Math.max(0,slipPct/100*f)),"Hz");
+    $("#sp-copy-text").textContent="馬達轉速滑差："+poles+" 極、"+fmt(f)+" Hz，同步轉速 "+fmt(ns)+
+      " rpm，實際轉速 "+fmt(n)+" rpm，滑差 "+fmt(slipRpm)+" rpm（"+fmt(slipPct)+"%）";
+  }
+  $("#sp-formula").innerHTML="<b>ns = 120 × f / P</b> = 120 × "+fmt(f)+" / "+poles+" = "+fmt(ns)+
+    " rpm<br><b>滑差率 s = (ns − n) / ns × 100%</b>；轉子頻率 = s × f。滑差約與負載轉矩成正比。";
+  var tb=$("#sp-table tbody");tb.innerHTML="";
+  [2,4,6,8].forEach(function(p){
+    var tr=document.createElement("tr");tr.className="clickable";
+    if(p===poles)tr.className+=" hl";
+    tr.innerHTML="<td><b>"+p+" 極</b></td><td class='num'>"+fmt(120*60/p)+"</td>"+
+      "<td class='num'>"+fmt(120*50/p)+"</td><td class='num'>約 "+SP_TYPICAL[p]+"</td>";
+    tr.addEventListener("click",function(){
+      segSet("#sp-poles",String(p));
+      $("#sp-rated").value=Math.round(SP_TYPICAL[p]*num($("#sp-freq"),60)/60);
+      calcSpeed();window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+}
+segInit("#sp-poles",function(v){
+  $("#sp-rated").value=Math.round(SP_TYPICAL[+v]*num($("#sp-freq"),60)/60);
+  calcSpeed();
+});
+["sp-freq","sp-rated"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcSpeed);
+  document.getElementById(id).addEventListener("change",calcSpeed);
+});
+calcSpeed();
+
+/* ============ 16. 三相不平衡 ============ */
+var imValues={v:[380,378,372],i:[15,14.2,13.5]},imModeCur="v";
+function calcImbalance(){
+  var mode=segVal("#im-mode"),isV=mode==="v",unit=isV?"V":"A";
+  ["r","s","t"].forEach(function(ph){
+    $("#im-"+ph+"-label").textContent=ph.toUpperCase()+" 相"+(isV?"電壓":"電流");
+    $("#im-"+ph+"-unit").textContent=unit;
+  });
+  $("#im-r-label2").textContent=(isV?"電壓":"電流")+"不平衡率";
+  $("#im-th-val").textContent="量測值 "+unit;
+  var vals=[num($("#im-r")),num($("#im-s")),num($("#im-t"))];
+  var avg=(vals[0]+vals[1]+vals[2])/3;
+  var devs=vals.map(function(v){return v-avg});
+  var maxDev=Math.max.apply(null,devs.map(Math.abs));
+  var pct=avg>0?maxDev/avg*100:0;
+  var maxPhase="RST".charAt(devs.map(Math.abs).indexOf(maxDev));
+  if(avg<=0){
+    $("#im-r-big").textContent="請輸入三相量測值";
+    $("#im-r-sub").textContent="三相值需大於 0。";
+    $("#im-badges").innerHTML="";$("#im-stats").innerHTML="";
+    $("#im-copy-text").textContent="";
+  }else{
+    $("#im-r-big").innerHTML=fmt(pct)+' <small>%</small>';
+    $("#im-r-sub").textContent="平均 "+fmt(avg)+" "+unit+" · 最大偏差 "+maxPhase+" 相 "+
+      fmt(maxDev)+" "+unit+" · 三相 "+vals.map(function(v){return fmt(v)}).join(" / ")+" "+unit;
+    var badge;
+    if(isV){
+      if(pct<=2)badge='<span class="badge good">2% 以內，可接受'+(pct>1?"（馬達溫升已增加，留意）":"")+"</span>";
+      else if(pct<=3)badge='<span class="badge warn">超過 2%，要注意，建議查單相負載分配與接點</span>';
+      else badge='<span class="badge bad">超過 3%，建議處理後再讓馬達長期運轉</span>';
+    }else{
+      if(pct<=5)badge='<span class="badge good">電流不平衡小</span>';
+      else if(pct<=10)badge='<span class="badge warn">電流不平衡偏大，對照電壓不平衡一起看</span>';
+      else badge='<span class="badge bad">電流不平衡過大，查負載分配、接線與馬達狀態</span>';
+    }
+    $("#im-badges").innerHTML=badge;
+    $("#im-stats").innerHTML=
+      statBox("平均值",fmt(avg),unit)+
+      statBox("最大偏差（"+maxPhase+" 相）",fmt(maxDev),unit)+
+      statBox("最大值 / 最小值",fmt(Math.max.apply(null,vals))+" / "+fmt(Math.min.apply(null,vals)),unit)+
+      (isV?statBox("馬達溫升增加概估",fmt(2*pct*pct),"%")
+          :statBox("最大 / 最小比",fmt(Math.min.apply(null,vals)>0?Math.max.apply(null,vals)/Math.min.apply(null,vals):0),"倍"));
+    $("#im-copy-text").textContent="三相"+(isV?"電壓":"電流")+"不平衡：R/S/T = "+
+      vals.map(function(v){return fmt(v)}).join(" / ")+" "+unit+"，平均 "+fmt(avg)+" "+unit+
+      "，最大偏差 "+fmt(maxDev)+" "+unit+"（"+maxPhase+" 相），不平衡率 "+fmt(pct)+"%";
+  }
+  $("#im-formula").innerHTML="<b>不平衡率 = 最大偏差 / 平均值 × 100%</b>"+
+    (avg>0?" = "+fmt(maxDev)+" / "+fmt(avg)+" × 100% = "+fmt(pct)+"%":"")+
+    "<br>最大偏差法（NEMA）；馬達溫升增加概估約 2 ×（電壓不平衡率 %）²。";
+  var tb=$("#im-table tbody");tb.innerHTML="";
+  vals.forEach(function(v,i){
+    var tr=document.createElement("tr");
+    if(avg>0&&Math.abs(devs[i])===maxDev&&maxDev>0)tr.className="hl";
+    tr.innerHTML="<td><b>"+"RST".charAt(i)+" 相</b></td><td class='num'>"+fmt(v)+"</td>"+
+      "<td class='num'>"+(avg>0?(devs[i]>=0?"+":"")+fmt(devs[i]):"—")+"</td>"+
+      "<td class='num'>"+(avg>0?(devs[i]>=0?"+":"")+fmt(devs[i]/avg*100)+"%":"—")+"</td>";
+    tb.appendChild(tr);
+  });
+}
+segInit("#im-mode",function(v){
+  imValues[imModeCur]=[num($("#im-r")),num($("#im-s")),num($("#im-t"))];
+  imModeCur=v;
+  $("#im-r").value=imValues[v][0];$("#im-s").value=imValues[v][1];$("#im-t").value=imValues[v][2];
+  calcImbalance();
+});
+["im-r","im-s","im-t"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcImbalance);
+  document.getElementById(id).addEventListener("change",calcImbalance);
+});
+calcImbalance();
+
+/* ============ 17. CT 變比 ============ */
+var CT_STANDARDS=[50,75,100,150,200,250,300,400,500,600,800,1000,1200,1500,2000];
+function calcCt(){
+  var kb=$("#ct-primary-chips");kb.innerHTML="";
+  [100,150,200,300,400,600].forEach(function(k){
+    var b=document.createElement("button");b.className="chip";b.textContent=k+" A";
+    b.setAttribute("aria-pressed",num($("#ct-primary"))===k?"true":"false");
+    b.addEventListener("click",function(){$("#ct-primary").value=k;calcCt()});
+    kb.appendChild(b);
+  });
+  var pri=num($("#ct-primary")),sec=+segVal("#ct-secondary"),
+      measured=num($("#ct-measured")),load=num($("#ct-load"));
+  var ratio=sec>0?pri/sec:0,actual=measured*ratio;
+  var need=load*1.25,suggested=null;
+  CT_STANDARDS.forEach(function(s){if(suggested===null&&s>=need)suggested=s});
+  if(pri<=0||sec<=0){
+    $("#ct-r-big").textContent="請輸入 CT 規格";
+    $("#ct-r-sub").textContent="一次額定電流需大於 0。";
+    $("#ct-badges").innerHTML="";$("#ct-stats").innerHTML="";
+    $("#ct-copy-text").textContent="";
+  }else{
+    $("#ct-r-big").innerHTML=fmt(actual)+' <small>A</small>';
+    $("#ct-r-sub").textContent="CT "+fmt(pri)+"/"+sec+" A（變比 "+fmt(ratio)+
+      "）· 二次量測 "+fmt(measured)+" A · 約額定的 "+fmt(sec>0?measured/sec*100:0)+"%";
+    var badges="";
+    if(measured>sec)badges+='<span class="badge bad">二次量測超過額定 '+sec+' A，CT 可能過載 / 飽和</span>';
+    else if(measured<sec*0.2)badges+='<span class="badge warn">量測值低於額定 20%，精度較差，可選小一級 CT</span>';
+    else badges+='<span class="badge good">量測落在常用範圍</span>';
+    if(load>pri)badges+='<span class="badge bad">負載電流大於 CT 一次額定，請換大規格</span>';
+    $("#ct-badges").innerHTML=badges;
+    $("#ct-stats").innerHTML=
+      statBox("變比",fmt(ratio)+" : 1","")+
+      statBox("實際電流",fmt(actual),"A")+
+      statBox("量測佔額定",fmt(measured/sec*100),"%")+
+      statBox("建議規格（負載 "+fmt(load)+" A）",
+        load>0?(suggested?suggested+"/"+sec+" A":"超過 2000 A，洽原廠"):"—","");
+    $("#ct-copy-text").textContent="CT 變比："+fmt(pri)+"/"+sec+" A（變比 "+fmt(ratio)+
+      "），二次量測 "+fmt(measured)+" A，實際電流 "+fmt(actual)+" A"+
+      (load>0&&suggested?"；負載 "+fmt(load)+" A 建議 CT 規格 "+suggested+"/"+sec+" A":"");
+  }
+  $("#ct-formula").innerHTML="<b>變比 = 一次額定 / 二次額定</b> = "+fmt(pri)+" / "+sec+" = "+fmt(ratio)+
+    "<br><b>實際電流 = 二次量測 × 變比</b> = "+fmt(measured)+" × "+fmt(ratio)+" = "+fmt(actual)+
+    " A<br>建議規格：一次額定 ≥ 負載 × 1.25 的最小標準規格；二次側不可開路。";
+  var tb=$("#ct-table tbody");tb.innerHTML="";
+  CT_STANDARDS.slice(0,12).forEach(function(s){
+    var tr=document.createElement("tr");tr.className="clickable";
+    if(s===pri)tr.className+=" hl";
+    tr.innerHTML="<td><b>"+s+" A</b>"+(s===suggested&&load>0?' <span class="badge good">建議</span>':"")+"</td>"+
+      "<td class='num'>"+fmt(s/5)+"</td><td class='num'>"+fmt(s)+"</td>"+
+      "<td class='num'>≤ "+fmt(s/1.25)+" A</td>";
+    tr.addEventListener("click",function(){
+      $("#ct-primary").value=s;calcCt();window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tb.appendChild(tr);
+  });
+}
+segInit("#ct-secondary",calcCt);
+["ct-primary","ct-measured","ct-load"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcCt);
+  document.getElementById(id).addEventListener("change",calcCt);
+});
+calcCt();
+
+/* ============ 18. 斷路器選型 ============ */
+var BR_SIZES=[15,20,30,40,50,60,75,100];
+function brPick(need){
+  for(var i=0;i<BR_SIZES.length;i++)if(BR_SIZES[i]>=need)return BR_SIZES[i];
+  return null;
+}
+function brRecommend(type,load){
+  if(load<=0)return null;
+  if(type==="cap")return brPick(load*1.5);
+  var base=brPick(load*1.25);
+  if(type==="general")return base;
+  if(base===null)return null;
+  var idx=BR_SIZES.indexOf(base);
+  return idx<BR_SIZES.length-1?BR_SIZES[idx+1]:null;
+}
+function calcBreaker(){
+  var type=segVal("#br-type"),load=num($("#br-load")),isc=num($("#br-isc"));
+  var typeName={general:"一般負載",motor:"馬達迴路",cap:"電容器迴路"}[type];
+  $("#br-load-label").textContent=type==="motor"?"馬達額定電流 FLA":
+    type==="cap"?"電容器額定電流":"負載電流";
+  $("#br-type-hint").textContent=
+    type==="motor"?"馬達迴路：先以 FLA × 1.25 選額定，再大一級避開啟動電流跳脫；過載保護由積熱電驛依 FLA 設定。":
+    type==="cap"?"電容器迴路：設計電流 = 電容器額定電流 × 1.5，考慮投入突入電流與諧波；串聯電抗器時電流還會增加。":
+    "一般負載：設計電流 = 負載 × 1.25，再選不小於設計電流的標準額定。";
+  var design=type==="cap"?load*1.5:load*1.25;
+  var rec=brRecommend(type,load);
+  if(load<=0){
+    $("#br-r-big").textContent="請輸入負載電流";
+    $("#br-r-sub").textContent="負載電流需大於 0。";
+    $("#br-badges").innerHTML="";$("#br-stats").innerHTML="";
+    $("#br-copy-text").textContent="";
+  }else if(rec===null){
+    $("#br-r-big").innerHTML="&gt;100 <small>A</small>";
+    $("#br-r-sub").textContent=typeName+" "+fmt(load)+" A 超出本表常用規格，需更大額定 NFB 或分路設計，請依裝置規則與原廠型錄選型。";
+    $("#br-badges").innerHTML='<span class="badge warn">超出 100 A 常用表列範圍</span>';
+    $("#br-stats").innerHTML=statBox("設計電流",fmt(design),"A")+
+      statBox("分斷容量需大於",isc>0?fmt(isc):"—",isc>0?"kA":"");
+    $("#br-copy-text").textContent="斷路器選型："+typeName+" "+fmt(load)+" A，需 100 A 以上規格或分路設計";
+  }else{
+    $("#br-r-big").innerHTML=rec+' <small>A</small>';
+    $("#br-r-sub").textContent=typeName+" "+fmt(load)+" A · 設計電流 "+fmt(design)+
+      " A"+(type==="motor"?" · 先選 "+brPick(load*1.25)+" A 再大一級":"")+
+      " · 額定 / 負載 = "+fmt(rec/load)+" 倍";
+    var badges='<span class="badge good">建議 '+rec+' A NFB</span>';
+    if(type==="motor")badges+='<span class="badge warn">積熱電驛另依 FLA '+fmt(load)+' A 設定</span>';
+    if(isc>0)badges+='<span class="badge warn">分斷容量需大於 '+fmt(isc)+' kA</span>';
+    $("#br-badges").innerHTML=badges;
+    var idx=BR_SIZES.indexOf(rec);
+    $("#br-stats").innerHTML=
+      statBox("設計電流",fmt(design),"A")+
+      statBox("建議額定",rec,"A")+
+      statBox("裕度（額定/負載）",fmt(rec/load),"倍")+
+      statBox("下一級規格",idx<BR_SIZES.length-1?BR_SIZES[idx+1]:"—",idx<BR_SIZES.length-1?"A":"")+
+      statBox("分斷容量需大於",isc>0?fmt(isc):"—",isc>0?"kA":"");
+    $("#br-copy-text").textContent="斷路器選型："+typeName+" "+fmt(load)+" A，建議 NFB "+rec+
+      " A（設計電流 "+fmt(design)+" A"+(type==="motor"?"，馬達迴路大一級，積熱電驛依 FLA 設定":"")+"）"+
+      (isc>0?"，分斷容量需大於 "+fmt(isc)+" kA":"")+"；導線容量與法規請再確認";
+  }
+  $("#br-formula").innerHTML=(type==="cap"
+    ?"<b>設計電流 = 電容器額定電流 × 1.5</b> = "+fmt(load)+" × 1.5 = "+fmt(design)+" A"
+    :"<b>設計電流 = 負載 × 1.25</b> = "+fmt(load)+" × 1.25 = "+fmt(design)+" A"+
+     (type==="motor"?"，選 "+(brPick(load*1.25)||"—")+" A 後馬達迴路再大一級":""))+
+    "<br>標準額定 15 / 20 / 30 / 40 / 50 / 60 / 75 / 100 A；須配合導線安培容量與分斷容量，正式設計依裝置規則。";
+  var tb=$("#br-table tbody");tb.innerHTML="";
+  BR_SIZES.forEach(function(size){
+    function maxLoad(type){
+      var best=0;
+      for(var x=0.5;x<=200;x+=0.5)if(brRecommend(type,x)===size)best=x;
+      return best;
+    }
+    var tr=document.createElement("tr");
+    if(size===rec)tr.className="hl";
+    function lim(type){var m=maxLoad(type);return m>0?"≤ "+fmt(m)+" A":"—"}
+    tr.innerHTML="<td><b>"+size+" A</b>"+(size===rec?' <span class="badge good">建議</span>':"")+"</td>"+
+      "<td class='num'>"+lim("general")+"</td>"+
+      "<td class='num'>"+lim("motor")+"</td>"+
+      "<td class='num'>"+lim("cap")+"</td>";
+    tb.appendChild(tr);
+  });
+}
+segInit("#br-type",calcBreaker);
+["br-load","br-isc"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcBreaker);
+  document.getElementById(id).addEventListener("change",calcBreaker);
+});
+calcBreaker();
 
 /* ---------- 加入主畫面提示 ---------- */
 (function(){
