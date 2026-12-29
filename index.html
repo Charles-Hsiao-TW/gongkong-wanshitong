@@ -10,9 +10,9 @@ try{var __gktTheme=localStorage.getItem("gkt-theme");
 if(__gktTheme==="light"||__gktTheme==="dark")document.documentElement.dataset.theme=__gktTheme;}catch(e){}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f59e0b'/%3E%3Ctext x='24' y='29' text-anchor='middle' font-size='25' font-weight='900' fill='%230f2942' font-family='sans-serif'%3E%CE%A9%3C/text%3E%3Cpath d='M16 36h16M16 41h16' stroke='%230f2942' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-<title>工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號・PLC 資料型別轉換・國際規範</title>
-<meta name="description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查），共 19 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
-<meta name="keywords" content="工控萬事通,馬達電流計算,電阻色碼,線徑計算,電壓降計算,單位換算,IP防護等級,歐姆定律,AWG換算,螺絲扭力表,電容代碼,變壓器容量,功率因數改善,氣缸推力,PLC類比訊號,PLC資料型別,PLC型別轉換,溢位檢查,REAL_TO_INT,INT_TO_REAL,IEC 61131-3,BOOL,SINT,INT,DINT,REAL,LREAL,Modbus暫存器,馬達啟動電流,星三角啟動,馬達轉速滑差,三相不平衡,CT變比,斷路器選型,NFB選型,國際規範查詢,IEEE 519諧波,EN 50160,IEC 61000-4-30,ANSI C12.20,IEC 62053,電能品質規範,工業控制,電機工程,台灣工程師" />
+<title>工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號・PLC 資料型別轉換・位元組序轉換・國際規範</title>
+<meta name="description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查）、資料格式與位元組序轉換（ABCD／CDAB／BADC／DCBA、Bit 開關），共 20 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
+<meta name="keywords" content="工控萬事通,馬達電流計算,電阻色碼,線徑計算,電壓降計算,單位換算,IP防護等級,歐姆定律,AWG換算,螺絲扭力表,電容代碼,變壓器容量,功率因數改善,氣缸推力,PLC類比訊號,PLC資料型別,PLC型別轉換,溢位檢查,REAL_TO_INT,INT_TO_REAL,IEC 61131-3,BOOL,SINT,INT,DINT,REAL,LREAL,Modbus暫存器,位元組序,Endianness,Byte Order,Word Order,ABCD,CDAB,BADC,DCBA,Modbus浮點數,暫存器拆合,Bit開關,狀態字,馬達啟動電流,星三角啟動,馬達轉速滑差,三相不平衡,CT變比,斷路器選型,NFB選型,國際規範查詢,IEEE 519諧波,EN 50160,IEC 61000-4-30,ANSI C12.20,IEC 62053,電能品質規範,工業控制,電機工程,台灣工程師" />
 <meta name="author" content="工控萬事通" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://charles-hsiao-tw.github.io/gongkong-wanshitong/" />
@@ -22,16 +22,16 @@ if(__gktTheme==="light"||__gktTheme==="dark")document.documentElement.dataset.th
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="工控萬事通" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%23f59e0b%27%2F%3E%3Ctext%20x%3D%27256%27%20y%3D%27310%27%20text-anchor%3D%27middle%27%20font-size%3D%27270%27%20font-weight%3D%27900%27%20fill%3D%27%230f2942%27%20font-family%3D%27sans-serif%27%3E%CE%A9%3C%2Ftext%3E%3Cpath%20d%3D%27M170%20384h172M170%20438h172%27%20stroke%3D%27%230f2942%27%20stroke-width%3D%2734%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
-<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22short_name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22description%22%3A%20%22%E5%8F%B0%E7%81%A3%E5%B7%A5%E6%8E%A7%E7%8F%BE%E5%A0%B4%E9%80%9F%E7%AE%97%E5%B7%A5%E5%85%B7%EF%BC%9A%E9%9B%BB%E9%98%BB%E8%89%B2%E7%A2%BC%E3%80%81%E9%A6%AC%E9%81%94%E9%9B%BB%E6%B5%81%E3%80%81%E7%B7%9A%E5%BE%91%E5%A3%93%E9%99%8D%E3%80%81%E8%AE%8A%E5%A3%93%E5%99%A8%E3%80%81%E5%8A%9F%E7%8E%87%E5%9B%A0%E6%95%B8%E3%80%81%E6%B0%A3%E7%BC%B8%E6%8E%A8%E5%8A%9B%E3%80%81PLC%20%E9%A1%9E%E6%AF%94%E8%A8%8A%E8%99%9F%E7%AD%89%2019%20%E5%80%8B%E5%B7%A5%E5%85%B7%E3%80%82%22%2C%20%22lang%22%3A%20%22zh-Hant-TW%22%2C%20%22start_url%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22scope%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%230f2942%22%2C%20%22theme_color%22%3A%20%22%230f2942%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%253D%2527512%2527%2520height%253D%2527512%2527%2520rx%253D%2527112%2527%2520fill%253D%2527%2523f59e0b%2527%252F%253E%253Ctext%2520x%253D%2527256%2527%2520y%253D%2527310%2527%2520text-anchor%253D%2527middle%2527%2520font-size%253D%2527270%2527%2520font-weight%253D%2527900%2527%2520fill%253D%2527%25230f2942%2527%2520font-family%253D%2527sans-serif%2527%253E%25CE%25A9%253C%252Ftext%253E%253Cpath%2520d%253D%2527M170%2520384h172M170%2520438h172%2527%2520stroke%253D%2527%25230f2942%2527%2520stroke-width%253D%252734%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22short_name%22%3A%20%22%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%22%2C%20%22description%22%3A%20%22%E5%8F%B0%E7%81%A3%E5%B7%A5%E6%8E%A7%E7%8F%BE%E5%A0%B4%E9%80%9F%E7%AE%97%E5%B7%A5%E5%85%B7%EF%BC%9A%E9%9B%BB%E9%98%BB%E8%89%B2%E7%A2%BC%E3%80%81%E9%A6%AC%E9%81%94%E9%9B%BB%E6%B5%81%E3%80%81%E7%B7%9A%E5%BE%91%E5%A3%93%E9%99%8D%E3%80%81%E8%AE%8A%E5%A3%93%E5%99%A8%E3%80%81%E5%8A%9F%E7%8E%87%E5%9B%A0%E6%95%B8%E3%80%81%E6%B0%A3%E7%BC%B8%E6%8E%A8%E5%8A%9B%E3%80%81PLC%20%E9%A1%9E%E6%AF%94%E8%A8%8A%E8%99%9F%E7%AD%89%2020%20%E5%80%8B%E5%B7%A5%E5%85%B7%E3%80%82%22%2C%20%22lang%22%3A%20%22zh-Hant-TW%22%2C%20%22start_url%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22scope%22%3A%20%22https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%230f2942%22%2C%20%22theme_color%22%3A%20%22%230f2942%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%253D%2527512%2527%2520height%253D%2527512%2527%2520rx%253D%2527112%2527%2520fill%253D%2527%2523f59e0b%2527%252F%253E%253Ctext%2520x%253D%2527256%2527%2520y%253D%2527310%2527%2520text-anchor%253D%2527middle%2527%2520font-size%253D%2527270%2527%2520font-weight%253D%2527900%2527%2520fill%253D%2527%25230f2942%2527%2520font-family%253D%2527sans-serif%2527%253E%25CE%25A9%253C%252Ftext%253E%253Cpath%2520d%253D%2527M170%2520384h172M170%2520438h172%2527%2520stroke%253D%2527%25230f2942%2527%2520stroke-width%253D%252734%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="工控萬事通" />
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:title" content="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號" />
-<meta property="og:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查），共 19 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
+<meta property="og:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查）、資料格式與位元組序轉換（ABCD／CDAB／BADC／DCBA、Bit 開關），共 20 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
 <meta property="og:url" content="https://charles-hsiao-tw.github.io/gongkong-wanshitong/" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號" />
-<meta name="twitter:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查），共 19 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
+<meta name="twitter:description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查）、資料格式與位元組序轉換（ABCD／CDAB／BADC／DCBA、Bit 開關），共 20 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,9 +42,9 @@ if(__gktTheme==="light"||__gktTheme==="dark")document.documentElement.dataset.th
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
-  "description": "工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查），共 19 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。",
+  "description": "工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查）、資料格式與位元組序轉換（ABCD／CDAB／BADC／DCBA、Bit 開關），共 20 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
-  "featureList": ["電阻色碼計算器","馬達電流計算","線徑與電壓降計算","單位換算","IP 防護等級查詢","歐姆定律與功率計算","AWG 線徑換算","螺絲扭力表","SMD 電容電感代碼查詢","變壓器容量計算","功率因數改善計算","氣缸推力計算","PLC 類比訊號換算","馬達啟動電流計算","馬達轉速滑差計算","三相不平衡計算","CT 變比計算","斷路器選型計算","PLC 資料型別速查與型別轉換","國際規範查詢"]
+  "featureList": ["電阻色碼計算器","馬達電流計算","線徑與電壓降計算","單位換算","IP 防護等級查詢","歐姆定律與功率計算","AWG 線徑換算","螺絲扭力表","SMD 電容電感代碼查詢","變壓器容量計算","功率因數改善計算","氣缸推力計算","PLC 類比訊號換算","馬達啟動電流計算","馬達轉速滑差計算","三相不平衡計算","CT 變比計算","斷路器選型計算","PLC 資料型別速查與型別轉換","資料格式與位元組序轉換","國際規範查詢"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -367,6 +367,50 @@ tr.row-sel td:first-child{color:var(--accent);font-weight:900}
 .dtc-warn{margin-top:14px}
 .dtc-warn[hidden]{display:none}
 @media(max-width:520px){.dtc-bits{font-size:.8rem}}
+.panel-head a{color:var(--teal);font-weight:800}
+
+/* ---------- 位元組序轉換 ---------- */
+.bo-reg{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2)}
+.bo-reg+.bo-reg{margin-top:12px}
+.bo-reg h4{margin:0 0 4px;font-size:.98rem;font-weight:900}
+.bo-reg h4 .sub{color:var(--muted);font-weight:500;font-size:.82rem;margin-left:6px}
+.bo-reg .field{margin-top:8px}
+.bo-order-seg button{font-family:var(--mono);font-weight:800;letter-spacing:.04em}
+.bo-table td.bo-order{font-family:var(--mono);font-weight:800;color:var(--accent);white-space:nowrap}
+.bo-table td.bo-bytes{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.bo-table td.num{white-space:nowrap}
+.bo-table tr.bo-sel td{background:var(--accent-soft)}
+.bo-table tr.bo-sel td.bo-order{box-shadow:inset 3px 0 0 var(--accent)}
+.bo-bits{display:grid;gap:14px;margin-top:6px}
+@media(min-width:860px){.bo-bits{grid-template-columns:1fr 1fr}}
+.bo-byte{min-width:0}
+.bo-byte-head{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;font-size:.84rem;font-weight:800;color:var(--muted)}
+.bo-byte-head .bo-byte-hex{margin-left:auto;font-family:var(--mono);font-weight:700;color:var(--teal)}
+.bo-bit-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.bo-bit{min-height:54px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface2);
+  color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 0}
+.bo-bit .bo-bit-val{font-family:var(--mono);font-weight:700;font-size:1.12rem;line-height:1.1}
+.bo-bit .bo-bit-no{font-size:.68rem;font-weight:700;line-height:1.1}
+.bo-bit[aria-pressed="true"]{background:var(--brand-amber);border-color:var(--brand-amber);color:var(--brand)}
+.bo-bit:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bo-bit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bo-bit-actions .clear-btn{margin-top:0}
+.bo-on{font-family:var(--mono);font-size:.9rem;line-height:1.7;overflow-wrap:anywhere}
+.bo-error{color:var(--bad);font-weight:700}
+@media(max-width:760px){
+  .bo-table thead{display:none}
+  .bo-table,.bo-table tbody,.bo-table tr,.bo-table td{display:block;width:100%}
+  .bo-table tr{border:1px solid var(--line);border-radius:14px;padding:8px 13px;margin-bottom:12px;background:var(--surface2)}
+  .bo-table tr.bo-sel{border-color:var(--accent)}
+  .bo-table td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:7px 0;border-bottom:1px dashed var(--line);text-align:right;white-space:normal;overflow-wrap:anywhere}
+  .bo-table td:last-child{border-bottom:0}
+  .bo-table td::before{content:attr(data-label);flex:none;color:var(--muted);font-size:.8rem;font-weight:800;text-align:left}
+  .bo-table td.bo-order{font-size:1.08rem}
+  .bo-table tr.bo-sel td{background:transparent}
+  .bo-table tr.bo-sel td.bo-order{box-shadow:none}
+}
+@media(max-width:520px){.bo-bit{min-height:50px}.bo-bit .bo-bit-val{font-size:1rem}.bo-bit-row{gap:4px}}
 .std-empty{margin-top:16px;text-align:center;color:var(--muted);line-height:1.8}
 .std-empty[hidden]{display:none}
 footer{margin-top:36px;color:var(--muted);font-size:.84rem;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
@@ -433,8 +477,8 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <section class="panel active" id="p-home">
   <div class="hero">
     <h2>工控現場速算，<span class="hl">查了就用</span></h2>
-    <p>馬達電流、線徑壓降、電阻色碼、PLC 類比訊號——19 個台灣工控現場最常用的計算與查詢工具，依台灣常用電壓（220 / 380 / 440V）與線徑設計。選一個工具開始，每頁都附公式說明與現場範例；另有 PLC 資料型別轉換／速查與國際規範查詢頁，彙整計量、電能品質、安規與 EMC 規範的中英對照。</p>
-    <div class="hero-meta"><span>19 個工具</span><span>國際規範中英對照</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
+    <p>馬達電流、線徑壓降、電阻色碼、PLC 類比訊號——20 個台灣工控現場最常用的計算與查詢工具，依台灣常用電壓（220 / 380 / 440V）與線徑設計。選一個工具開始，每頁都附公式說明與現場範例；另有 PLC 資料型別轉換／速查、位元組序（Endianness）轉換與國際規範查詢頁，彙整計量、電能品質、安規與 EMC 規範的中英對照。</p>
+    <div class="hero-meta"><span>20 個工具</span><span>國際規範中英對照</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
   </div>
   <div class="dir-cat">
     <h3>電力與配線<span class="count">9 個工具</span></h3>
@@ -512,7 +556,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     </div>
   </div>
   <div class="dir-cat">
-    <h3>機構與控制<span class="count">6 個工具</span></h3>
+    <h3>機構與控制<span class="count">7 個工具</span></h3>
     <div class="tool-grid">
       <a class="tool-card" href="#torque">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg></span>
@@ -532,6 +576,11 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <a class="tool-card" href="#datatypes">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
         <span><h4>PLC 資料型別速查與轉換</h4><p>BOOL、INT、DINT、REAL、TIME 等型別互轉、溢位檢查與十六進位表示，附型別範圍對照表。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#byteorder">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7.5" height="6" rx="1.5"/><rect x="13.5" y="5" width="7.5" height="6" rx="1.5"/><rect x="3" y="13" width="7.5" height="6" rx="1.5"/><rect x="13.5" y="13" width="7.5" height="6" rx="1.5"/><path d="M6.8 8h.01M17.2 8h.01M6.8 16h.01M17.2 16h.01"/></svg></span>
+        <span><h4>資料格式與位元組序轉換</h4><p>兩個 16-bit 暫存器四種字序（ABCD／CDAB／BADC／DCBA）解碼 DINT、REAL、BCD、ASCII，附 32 位元 Bit 開關。</p></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </a>
       <a class="tool-card" href="#unit">
@@ -1866,7 +1915,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>PLC 資料型別速查與轉換</h2>
-    <p>輸入數值與來源／目標型別，即時檢查轉換結果會不會溢位或損失精度，並顯示十六進位與二進位表示；下方附 IEC 61131-3 常用型別對照表，可搜尋或用分類篩選。</p>
+    <p>輸入數值與來源／目標型別，即時檢查轉換結果會不會溢位或損失精度，並顯示十六進位與二進位表示；下方附 IEC 61131-3 常用型別對照表，可搜尋或用分類篩選。Modbus 讀回兩個暫存器要拆合 DINT／REAL 時，改用姊妹工具<a href="#byteorder">資料格式與位元組序轉換</a>。</p>
   </div>
   <div class="grid cols2">
     <div class="card">
@@ -1982,6 +2031,118 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   </div>
 </section>
 
+<!-- ================= 20. 資料格式與位元組序轉換 ================= -->
+<section class="panel" id="p-byteorder">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
+  <div class="panel-head">
+    <h2>資料格式與位元組序轉換</h2>
+    <p>Modbus 讀回兩個 16-bit 暫存器卻是亂碼？把 Reg1、Reg2 填進來，四種 Byte／Word Order（ABCD、CDAB、BADC、DCBA）同時解碼 DINT、UDINT、REAL、BCD 與 ASCII，一眼挑出合理的那列；也能反過來把數值拆回暫存器寫入設備，並用 32 位元 Bit 開關查狀態字。型別範圍與溢位檢查見姊妹工具<a href="#datatypes">PLC 資料型別速查與轉換</a>。</p>
+  </div>
+  <div class="grid cols2">
+    <div class="card">
+      <h3>兩個暫存器<span class="sub">依讀取順序填 Reg1 → Reg2</span></h3>
+      <div class="bo-reg">
+        <h4>Reg1<span class="sub">第一個讀到的暫存器（Bit 31–16）</span></h4>
+        <div class="field-row">
+          <div class="field">
+            <label for="bo-reg1-dec">十進位 Dec</label>
+            <div class="input-wrap"><input id="bo-reg1-dec" type="text" inputmode="numeric" value="17142" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0 – 65535"></div>
+          </div>
+          <div class="field">
+            <label for="bo-reg1-hex">十六進位 Hex</label>
+            <div class="input-wrap"><input id="bo-reg1-hex" type="text" value="0x42F6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="0x0000 – 0xFFFF"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bo-reg">
+        <h4>Reg2<span class="sub">第二個讀到的暫存器（Bit 15–0）</span></h4>
+        <div class="field-row">
+          <div class="field">
+            <label for="bo-reg2-dec">十進位 Dec</label>
+            <div class="input-wrap"><input id="bo-reg2-dec" type="text" inputmode="numeric" value="58982" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0 – 65535"></div>
+          </div>
+          <div class="field">
+            <label for="bo-reg2-hex">十六進位 Hex</label>
+            <div class="input-wrap"><input id="bo-reg2-hex" type="text" value="0xE666" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="0x0000 – 0xFFFF"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Dec、Hex 任一格輸入，另一格即時同步。Hex 支援 <b>0x42F6</b>、<b>16#42F6</b> 或直接打 42F6；Dec 填負數（−32768 – −1）以二補數解讀，例如 −1 = 0xFFFF。</p>
+      <p class="hint bo-error" id="bo-reg-error" aria-live="polite"></p>
+      <div class="field">
+        <label>範例</label>
+        <div class="chips" id="bo-examples">
+          <button class="chip" type="button" data-r1="17142" data-r2="58982" data-type="REAL" data-order="ABCD">REAL 123.45</button>
+          <button class="chip" type="button" data-r1="16256" data-r2="0" data-type="REAL" data-order="ABCD">REAL 1.0</button>
+          <button class="chip" type="button" data-r1="65535" data-r2="65535" data-type="DINT" data-order="ABCD">DINT −1</button>
+          <button class="chip" type="button" data-r1="4660" data-r2="22136" data-type="UDINT" data-order="ABCD">BCD 12345678</button>
+          <button class="chip" type="button" data-r1="16706" data-r2="17220" data-type="UDINT" data-order="ABCD">ASCII ABCD</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>反向：數值拆回暫存器<span class="sub">寫入設備時用</span></h3>
+      <div class="field" style="margin-top:0">
+        <label for="bo-rev-value">輸入數值</label>
+        <div class="input-wrap"><input id="bo-rev-value" type="text" value="123.45" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：123.45、−1、100000"></div>
+      </div>
+      <div class="field">
+        <label for="bo-rev-type">資料型別</label>
+        <select class="plain" id="bo-rev-type">
+          <option value="REAL" selected>REAL（FLOAT32，IEEE 754）</option>
+          <option value="DINT">DINT（INT32，有號）</option>
+          <option value="UDINT">UDINT（UINT32，無號）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>字序（目前選定，表格高亮列）</label>
+        <div class="seg bo-order-seg" id="bo-order" role="group" aria-label="位元組序">
+          <button type="button" data-v="ABCD" aria-pressed="true">ABCD</button>
+          <button type="button" data-v="CDAB" aria-pressed="false">CDAB</button>
+          <button type="button" data-v="BADC" aria-pressed="false">BADC</button>
+          <button type="button" data-v="DCBA" aria-pressed="false">DCBA</button>
+        </div>
+        <p class="hint">改數值、型別或字序，Reg1／Reg2 與下方 Bit 開關即時跟著變；改暫存器或點 Bit，這裡也會同步顯示目前字序解出的值。</p>
+      </div>
+      <p class="hint bo-error" id="bo-rev-error" aria-live="polite"></p>
+      <div class="stats">
+        <div class="stat"><div class="s-label">Reg1</div><div class="s-val" id="bo-stat-reg1">—</div></div>
+        <div class="stat"><div class="s-label">Reg2</div><div class="s-val" id="bo-stat-reg2">—</div></div>
+        <div class="stat"><div class="s-label">32 位元合併（Reg1+Reg2）</div><div class="s-val" id="bo-stat-32" style="font-size:.98rem">—</div></div>
+      </div>
+      <button class="copy-btn" data-copy="bo-copy-text">複製 Reg 與解碼結果</button>
+      <span id="bo-copy-text" hidden></span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>四種字序解碼對照<span class="sub">點選一列可設為目前字序</span></h3>
+    <div class="tbl-wrap"><table class="bo-table" id="bo-table">
+      <thead><tr><th>字序</th><th>位元組序列</th><th class="num">DINT（INT32）</th><th class="num">UDINT（UINT32）</th><th class="num">REAL（FLOAT32）</th><th class="num">BCD</th><th class="num">ASCII</th></tr></thead>
+      <tbody id="bo-tbody"></tbody>
+    </table></div>
+    <p class="hint">BCD 任一 nibble（半位元組）出現 A–F 就不是合法 BCD，顯示「—」。ASCII 不可列印字元（控制碼、0x7F 以上）以「·」表示。REAL 為 IEEE 754 單精度；出現 NaN／∞ 或極大極小的科學記號，通常代表那個字序不對。</p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Bit 視覺化開關<span class="sub">點方塊切換 0／1，查狀態字、警報碼</span></h3>
+    <div class="bo-bits" id="bo-bits"></div>
+    <div class="bo-bit-actions">
+      <button class="clear-btn" id="bo-bits-clear" type="button">全部清除（全 0）</button>
+      <button class="clear-btn" id="bo-bits-set" type="button">全部設定（全 1）</button>
+    </div>
+    <div class="formula"><b>目前為 1 的位元</b><div class="bo-on" id="bo-on-bits">—</div></div>
+    <p class="hint">Bit 31–16 對應 Reg1、Bit 15–0 對應 Reg2；每組 8 個位元是一個 Byte，組標題右側是該 Byte 的十六進位值。切換位元會即時更新 Reg1／Reg2 與上方四種字序解碼。</p>
+  </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>字序定義</h3><div class="formula-line">A = 32 位元值的最高位元組，D = 最低位元組<br>ABCD：Reg1 = AB、Reg2 = CD（大端 Big-Endian）<br>CDAB：Reg1 = CD、Reg2 = AB（字交換 Word Swap）<br>BADC：Reg1 = BA、Reg2 = DC（位元組交換）<br>DCBA：Reg1 = DC、Reg2 = BA（小端 Little-Endian）</div><p>Modbus 暫存器本身是 16-bit，32-bit 值要佔兩個暫存器，但規格沒規定哪個先、位元組怎麼排，所以各廠四種都有人用。解碼表把四種排列一次全列，不用逐一試。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>電表 Modbus 讀回兩個暫存器：Reg1 = <strong>0x42F6</strong>、Reg2 = <strong>0xE666</strong>，手冊說是 REAL 電壓值。</p><p class="example-result">ABCD 列解出 REAL <b>123.45</b>，其餘三列是 10^23、10^32 量級的天文數字——合理值只有一個，所以這台設備是 <b>ABCD</b> 字序，程式照這個順序組就對了。</p><p>反過來要寫入 REAL 1.0：選 REAL＋ABCD，拆出 Reg1 = 0x3F80、Reg2 = 0x0000；若設備是 CDAB，則是 Reg1 = 0x0000、Reg2 = 0x3F80。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>各廠手冊對字序的命名可能不同（有的把 CDAB 叫 Little-Endian），不要只看名稱，用已知值（例如先讓設備顯示一個確定數值）對照本頁四列驗證。</li><li>先確認暫存器起始位址與功能碼（03 讀保持暫存器／04 讀輸入暫存器）、位址是 40001 制還是 0-based，差一個位址讀到的就是隔壁的值，怎麼換字序都救不回來。</li><li>REAL 解出亂碼（NaN、10^30 這種量級）九成是字序錯，不是設備壞；四列裡挑量級合理的那列，再回頭核對手冊。</li><li>寫入前先讀回現值比對，確認字序與倍率（scaling）都對，再寫新值，避免把設定值寫成天文數字。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
+</section>
+
 <footer>
   <div class="install-footer-row">
     <button class="install-footer-btn" id="install-footer-btn" type="button" hidden
@@ -1995,7 +2156,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040100050002800-1151104-25000-005.pdf" target="_blank" rel="noopener">法規附表原文</a>；
   IP 等級依 IEC 60529；螺絲扭力以預緊力 70% 降伏強度、K = 0.20 估算，潤滑約降 20–25%，實際依設備手冊；
   AWG 容量為線性內插值僅供估算參考，實際設計請查閱台灣法規標準線徑並乘上修正係數（絕緣等級、周溫、管內導線條數）；SMD 代碼僅表示數值，耐壓與封裝另行確認；
-  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側嚴禁開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料；PLC 資料型別依 IEC 61131-3 常用定義，型別轉換的溢位處理（截斷／飽和／報錯）與浮點轉整數捨入依平台而異，TIME／STRING 依平台實作、位元字串非算術整數；國際規範頁為簡介與重點整理彙整，限值為常用門檻摘要，正式引用請查閱規範原文與版本年份。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
+  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側嚴禁開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料；PLC 資料型別依 IEC 61131-3 常用定義，型別轉換的溢位處理（截斷／飽和／報錯）與浮點轉整數捨入依平台而異，TIME／STRING 依平台實作、位元字串非算術整數；位元組序的 ABCD／CDAB／BADC／DCBA 定義各廠手冊可能不同，寫入設備前先以已知值驗證字序與暫存器起始位址；國際規範頁為簡介與重點整理彙整，限值為常用門檻摘要，正式引用請查閱規範原文與版本年份。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
 </footer>
 </main>
 
@@ -2050,12 +2211,13 @@ var TOOLS={
  "p-ct":{hash:"ct",name:"CT 變比計算",desc:"CT 變比計算：比流器二次量測換回實際電流，附常見 CT 規格表與建議選型。"},
  "p-breaker":{hash:"breaker",name:"斷路器（NFB）選型計算",desc:"斷路器選型計算：依負載電流與類型（一般 / 馬達 / 電容器）概估台灣常用 NFB 額定。"},
  "p-datatypes":{hash:"datatypes",name:"PLC 資料型別速查與轉換",desc:"PLC 資料型別轉換與速查：BOOL、SINT、INT、DINT、UDINT、REAL、LREAL、BYTE、WORD、DWORD、TIME 互轉，溢位與精度損失檢查、十六進位／二進位表示，附 IEC 61131-3 型別範圍對照表，可搜尋篩選。"},
+ "p-byteorder":{hash:"byteorder",name:"資料格式與位元組序轉換",desc:"資料格式與位元組序（Endianness）轉換：輸入兩個 16-bit 暫存器，四種 Byte／Word Order（ABCD、CDAB、BADC、DCBA）同步解碼 DINT、UDINT、REAL（IEEE 754）、BCD、ASCII；可反向把數值拆回暫存器，附 32 位元 Bit 視覺化開關查狀態字與警報碼。"},
  "p-standards":{hash:"standards",name:"國際規範查詢",desc:"國際規範查詢：ANSI C12.20、IEC 62053-22、IEEE 519 諧波、IEEE 1159、EN 50160、IEC 61000-4-30、IEEE 1588 PTP、UL 61010-1 等 11 項計量、電能品質、安規與 EMC 規範中英對照，可搜尋篩選。"}
 };
 var HASH_TO_PANEL={};
 Object.keys(TOOLS).forEach(function(id){HASH_TO_PANEL[TOOLS[id].hash]=id;HASH_TO_PANEL[id]=id});
-var HOME_TITLE="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號・PLC 資料型別轉換・國際規範";
-var HOME_DESC="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查），共 19 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。";
+var HOME_TITLE="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號・PLC 資料型別轉換・位元組序轉換・國際規範";
+var HOME_DESC="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查）、資料格式與位元組序轉換（ABCD／CDAB／BADC／DCBA、Bit 開關），共 20 個工具，並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。";
 var currentPanel=null; /* null = 首頁目錄 */
 function toolUrl(panelId){return panelId?SITE_URL+"#"+TOOLS[panelId].hash:SITE_URL}
 function updateShare(){
@@ -4222,6 +4384,275 @@ calcBreaker();
     tgtEl.value=b.dataset.t;update();
   });
   update();
+})();
+/* ============ 資料格式與位元組序轉換 ============ */
+(function(){
+  var regDec=[$("#bo-reg1-dec"),$("#bo-reg2-dec")];
+  var regHex=[$("#bo-reg1-hex"),$("#bo-reg2-hex")];
+  var revVal=$("#bo-rev-value"),revType=$("#bo-rev-type");
+  if(!regDec[0]||!revVal)return;
+  var regs=[0x42F6,0xE666],order="ABCD";
+  var ORDERS=["ABCD","CDAB","BADC","DCBA"];
+  /* 解碼：把讀到的 4 個位元組依字序重排成 A B C D（A 最高） */
+  var PERM={ABCD:[0,1,2,3],CDAB:[2,3,0,1],BADC:[1,0,3,2],DCBA:[3,2,1,0]};
+  function hex2(n){return n.toString(16).toUpperCase().padStart(2,"0")}
+  function hex4(n){return "0x"+n.toString(16).toUpperCase().padStart(4,"0")}
+  function commas(n){return n.toLocaleString("en-US").replace(/-/g,"−")}
+  function readBytes(){return[regs[0]>>8,regs[0]&255,regs[1]>>8,regs[1]&255]}
+  function orderedBytes(ord){
+    var b=readBytes();
+    return PERM[ord].map(function(i){return b[i]});
+  }
+  function bytesToU32(b){return ((b[0]<<24)|(b[1]<<16)|(b[2]<<8)|b[3])>>>0}
+  function decode(ord){
+    var b=orderedBytes(ord),u=bytesToU32(b);
+    var dv=new DataView(new ArrayBuffer(4));
+    dv.setUint32(0,u);
+    var nibbles=[];
+    b.forEach(function(x){nibbles.push(x>>4,x&15)});
+    var bcd=nibbles.every(function(n){return n<=9})
+      ?nibbles.join(""):"—";
+    var ascii=b.map(function(x){
+      return(x>=0x20&&x<=0x7E)?String.fromCharCode(x):"·";
+    }).join("");
+    return{bytes:b,u32:u,dint:u|0,real:dv.getFloat32(0),bcd:bcd,ascii:ascii};
+  }
+  function fmtReal(n){
+    if(isNaN(n))return"NaN";
+    if(!isFinite(n))return n>0?"∞":"−∞";
+    if(n===0)return(1/n<0?"−0.0":"0.0");
+    var a=Math.abs(n),str="",p;
+    /* 最短可往返表示：123.45 而非 123.449997，且重新解析得到相同位元樣式 */
+    if(a>=1e16||a<1e-4){
+      for(p=0;p<=8;p++){str=n.toExponential(p);
+        if(Math.fround(parseFloat(str))===n)break;}
+      str=str.replace(/\.?0+e/,"e");
+    }else{
+      for(p=1;p<=9;p++){str=n.toPrecision(p);
+        if(Math.fround(parseFloat(str))===n)break;}
+      if(str.indexOf("e")>=0)str=parseFloat(str).toString();
+      else if(str.indexOf(".")>=0)str=str.replace(/0+$/,"").replace(/\.$/,".0");
+      if(str.indexOf(".")<0&&str.indexOf("e")<0)str+=".0";
+      var parts=str.split(".");
+      parts[0]=Number(parts[0]).toLocaleString("en-US");
+      str=parts.join(".");
+    }
+    return str.replace(/-/g,"−");
+  }
+  function revTextForCurrent(){
+    var d=decode(order),t=revType.value;
+    if(t==="REAL"){
+      if(isNaN(d.real))return"NaN";
+      if(!isFinite(d.real))return d.real>0?"Infinity":"-Infinity";
+      return fmtReal(d.real).replace(/,/g,"").replace(/−/g,"-");
+    }
+    return String(t==="DINT"?d.dint:d.u32);
+  }
+  /* 解析暫存器輸入；kind = dec / hex，回傳 0–65535 或 null */
+  function parseReg(raw,kind){
+    var s=raw.trim().replace(/[,_]/g,"");
+    if(!s)return null;
+    var m=s.match(/^(?:0x|16#)([0-9a-fA-F]{1,4})$/i);
+    if(m)return parseInt(m[1],16);
+    if(kind==="hex"){
+      if(/^[0-9a-fA-F]{1,4}$/.test(s))return parseInt(s,16);
+      return null;
+    }
+    if(/^[+-]?\d+$/.test(s)){
+      var v=parseInt(s,10);
+      if(v>=-32768&&v<=65535)return v&0xFFFF;
+    }
+    return null;
+  }
+  /* 解析反向數值，回傳 32 位元樣式（無號）或 null，並設定錯誤訊息 */
+  function parseReverse(){
+    var t=revType.value,s=revVal.value.trim().replace(/[,_]/g,"");
+    var err="";
+    if(!s)err="請輸入要拆回暫存器的數值。";
+    else if(t==="REAL"){
+      if(/^nan$/i.test(s))return{bits:0x7FC00000,err:""};
+      if(/^[+-]?(inf|infinity)$/i.test(s))
+        return{bits:s.charAt(0)==="-"?0xFF800000:0x7F800000,err:""};
+      if(/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)){
+        var n=parseFloat(s),dv=new DataView(new ArrayBuffer(4));
+        dv.setFloat32(0,n);
+        if(!isFinite(dv.getFloat32(0))&&isFinite(n))
+          err="超出 REAL 範圍（約 ±3.4×10^38），已變成無限大。";
+        return{bits:dv.getUint32(0),err:err};
+      }
+      err="REAL 請輸入十進位數值，例如 123.45。";
+    }else{
+      var m=s.match(/^(?:0x|16#)([0-9a-fA-F]{1,8})$/i),v=null;
+      if(m)v=parseInt(m[1],16);
+      else if(/^[+-]?\d+$/.test(s))v=Number(s);
+      if(v===null)err=t+" 請輸入整數，例如 −1、100000。";
+      else if(t==="DINT"&&(v<-2147483648||v>4294967295))
+        err="超出 DINT 範圍（−2,147,483,648 ～ 2,147,483,647）。";
+      else if(t==="UDINT"&&(v<0||v>4294967295))
+        err="超出 UDINT 範圍（0 ～ 4,294,967,295）。";
+      else return{bits:v>>>0,err:""};
+    }
+    return{bits:null,err:err};
+  }
+  function applyReverse(){
+    var r=parseReverse();
+    $("#bo-rev-error").textContent=r.err||"";
+    if(r.bits===null)return false;
+    var abcd=[(r.bits>>>24)&255,(r.bits>>>16)&255,(r.bits>>>8)&255,r.bits&255];
+    /* 編碼是解碼的逆排列，四種排列皆為自逆 */
+    var stored=PERM[order].map(function(i){return abcd[i]});
+    regs=[(stored[0]<<8)|stored[1],(stored[2]<<8)|stored[3]];
+    return true;
+  }
+  /* ---- Bit 開關（只建一次，之後更新狀態） ---- */
+  var bitBtns={},byteHexEls=[];
+  (function buildBits(){
+    var box=$("#bo-bits");
+    var groups=[
+      {label:"Bit 31–24 · Reg1 高位元組",hi:31},
+      {label:"Bit 23–16 · Reg1 低位元組",hi:23},
+      {label:"Bit 15–8 · Reg2 高位元組",hi:15},
+      {label:"Bit 7–0 · Reg2 低位元組",hi:7}
+    ];
+    groups.forEach(function(g){
+      var wrap=document.createElement("div");wrap.className="bo-byte";
+      var head=document.createElement("div");head.className="bo-byte-head";
+      var lab=document.createElement("span");lab.textContent=g.label;
+      var hx=document.createElement("span");hx.className="bo-byte-hex";
+      head.appendChild(lab);head.appendChild(hx);
+      byteHexEls.push(hx);
+      var row=document.createElement("div");row.className="bo-bit-row";
+      for(var bit=g.hi;bit>g.hi-8;bit--){
+        (function(bit){
+          var b=document.createElement("button");
+          b.type="button";b.className="bo-bit";
+          b.innerHTML='<span class="bo-bit-val">0</span><span class="bo-bit-no">'+bit+"</span>";
+          b.addEventListener("click",function(){
+            var word=(regs[0]<<16)>>>0|regs[1];
+            word=(word^(1<<bit))>>>0;
+            regs=[(word>>>16)&0xFFFF,word&0xFFFF];
+            render("bits");
+          });
+          bitBtns[bit]=b;
+          row.appendChild(b);
+        })(bit);
+      }
+      wrap.appendChild(head);wrap.appendChild(row);
+      box.appendChild(wrap);
+    });
+  })();
+  function render(source){
+    $("#bo-reg-error").textContent="";
+    if(source!=="reverse")$("#bo-rev-error").textContent="";
+    /* 暫存器欄位：不覆寫正在輸入的那一格 */
+    for(var i=0;i<2;i++){
+      if(document.activeElement!==regDec[i])regDec[i].value=String(regs[i]);
+      if(document.activeElement!==regHex[i])regHex[i].value=hex4(regs[i]);
+      regDec[i].closest(".input-wrap").classList.remove("invalid");
+      regHex[i].closest(".input-wrap").classList.remove("invalid");
+    }
+    if(source!=="reverse")revVal.value=revTextForCurrent();
+    $$("#bo-order button").forEach(function(b){
+      b.setAttribute("aria-pressed",b.dataset.v===order?"true":"false");
+    });
+    $("#bo-stat-reg1").textContent=hex4(regs[0]);
+    $("#bo-stat-reg2").textContent=hex4(regs[1]);
+    $("#bo-stat-32").textContent="0x"+regs[0].toString(16).toUpperCase().padStart(4,"0")+
+      regs[1].toString(16).toUpperCase().padStart(4,"0");
+    /* 解碼表 */
+    var tbody=$("#bo-tbody");tbody.innerHTML="";
+    ORDERS.forEach(function(ord){
+      var d=decode(ord);
+      var tr=document.createElement("tr");
+      tr.className="clickable"+(ord===order?" bo-sel hl":"");
+      tr.title="點選設為目前字序";
+      var cells=[
+        {label:"字序",text:ord,cls:"bo-order"},
+        {label:"位元組序列",text:d.bytes.map(hex2).join(" "),cls:"bo-bytes"},
+        {label:"DINT（INT32）",text:commas(d.dint),cls:"num"},
+        {label:"UDINT（UINT32）",text:commas(d.u32),cls:"num"},
+        {label:"REAL（FLOAT32）",text:fmtReal(d.real),cls:"num"},
+        {label:"BCD",text:d.bcd,cls:"num"},
+        {label:"ASCII",text:d.ascii,cls:"num"}
+      ];
+      cells.forEach(function(c){
+        var td=document.createElement("td");
+        td.className=c.cls;td.dataset.label=c.label;td.textContent=c.text;
+        tr.appendChild(td);
+      });
+      tr.addEventListener("click",function(){
+        if(order===ord)return;
+        order=ord;
+        if(!applyReverse())render("order");
+        else render("reverse");
+      });
+      tbody.appendChild(tr);
+    });
+    /* Bit 開關 */
+    var word=((regs[0]<<16)>>>0)|regs[1],onBits=[];
+    for(var bit=31;bit>=0;bit--){
+      var on=((word>>>bit)&1)===1;
+      var btn=bitBtns[bit];
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      btn.setAttribute("aria-label","Bit "+bit+"，目前 "+(on?"1":"0")+"，點選切換");
+      btn.querySelector(".bo-bit-val").textContent=on?"1":"0";
+      if(on)onBits.push(bit);
+    }
+    var rb=readBytes();
+    byteHexEls.forEach(function(el,i){el.textContent="0x"+hex2(rb[i])});
+    $("#bo-on-bits").textContent=onBits.length
+      ?onBits.map(function(b){return"Bit "+b}).join("、")+"（共 "+onBits.length+" 個）"
+      :"無（全部為 0）";
+    /* 複製文字 */
+    var sel=decode(order);
+    $("#bo-copy-text").textContent=
+      "Reg1 = "+hex4(regs[0])+"（"+regs[0]+"），Reg2 = "+hex4(regs[1])+"（"+regs[1]+"）\n"+
+      order+" 解碼：DINT "+commas(sel.dint)+"，UDINT "+commas(sel.u32)+
+      "，REAL "+fmtReal(sel.real)+"，BCD "+sel.bcd+"，ASCII "+sel.ascii;
+  }
+  function onRegInput(idx,kind,el){
+    var v=parseReg(el.value,kind);
+    if(v===null){
+      el.closest(".input-wrap").classList.add("invalid");
+      $("#bo-reg-error").textContent="Reg"+(idx+1)+" 格式不正確：Dec 填 0–65535（或 −32768–−1），Hex 填 0x0000–0xFFFF。";
+      return;
+    }
+    $("#bo-reg-error").textContent="";
+    regs[idx]=v;
+    render("regs");
+  }
+  regDec.forEach(function(el,i){
+    el.addEventListener("input",function(){onRegInput(i,"dec",el)});
+    el.addEventListener("blur",function(){el.value=String(regs[i]);render("regs")});
+  });
+  regHex.forEach(function(el,i){
+    el.addEventListener("input",function(){onRegInput(i,"hex",el)});
+    el.addEventListener("blur",function(){el.value=hex4(regs[i]);render("regs")});
+  });
+  revVal.addEventListener("input",function(){
+    if(applyReverse())render("reverse");
+  });
+  revVal.addEventListener("blur",function(){render("regs")});
+  revType.addEventListener("change",function(){
+    if(applyReverse())render("reverse");
+    else{$("#bo-rev-error").textContent="";render("regs")}
+  });
+  $("#bo-order").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b||b.dataset.v===order)return;
+    order=b.dataset.v;
+    if(applyReverse())render("reverse");
+    else render("order");
+  });
+  $("#bo-examples").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    regs=[+b.dataset.r1,+b.dataset.r2];
+    order=b.dataset.order;revType.value=b.dataset.type;
+    $("#bo-reg-error").textContent="";$("#bo-rev-error").textContent="";
+    render("regs");
+  });
+  $("#bo-bits-clear").addEventListener("click",function(){regs=[0,0];render("bits")});
+  $("#bo-bits-set").addEventListener("click",function(){regs=[0xFFFF,0xFFFF];render("bits")});
+  render("init");
 })();
 </script>
 </body>
