@@ -315,6 +315,26 @@ tr.row-sel td:first-child{color:var(--accent);font-weight:900}
 .std-zh{margin:0;color:var(--muted);font-size:.95rem;line-height:1.8}
 .std-scene{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem;line-height:1.7}
 .std-scene b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.05em;margin-bottom:2px}
+
+.std-detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:6px}
+.std-detail summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;
+  color:var(--accent);font-weight:900;font-size:.95rem}
+.std-detail summary::-webkit-details-marker{display:none}
+.std-detail summary span{color:var(--muted);font-weight:600;font-size:.82rem}
+.std-detail summary::after{content:"+";margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--accent);display:grid;place-items:center;font-size:1rem;line-height:1}
+.std-detail[open ] summary::after{content:"−"}
+.std-detail-body{padding:2px 0 4px}
+.std-detail-body h5{margin:14px 0 6px;font-size:.88rem;font-weight:900;color:var(--teal)}
+.std-detail-body h5:first-child{margin-top:4px}
+.std-detail-body ul{margin:0;padding-left:1.25em;color:var(--muted);font-size:.92rem;line-height:1.75}
+.std-detail-body li+li{margin-top:4px}
+.std-detail-body li b{color:var(--ink)}
+.std-table{font-size:.88rem}
+.std-table th{white-space:normal}
+.std-table th,.std-table td{padding:7px 8px}
+.std-table td{color:var(--muted);line-height:1.55}
+.std-table td.num{color:var(--ink)}
 .std-empty{margin-top:16px;text-align:center;color:var(--muted);line-height:1.8}
 .std-empty[hidden]{display:none}
 footer{margin-top:36px;color:var(--muted);font-size:.84rem;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
@@ -494,7 +514,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     <div class="tool-grid">
       <a class="tool-card" href="#standards">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></span>
-        <span><h4>國際規範查詢</h4><p>ANSI C12.20、IEEE 519、EN 50160、IEC 61000 等計量、電能品質、安規與 EMC 規範，中英對照可搜尋。</p></span>
+        <span><h4>國際規範查詢</h4><p>ANSI C12.20、IEEE 519、EN 50160、IEC 61000 等計量、電能品質、安規與 EMC 規範，中英對照可搜尋，6 項附重點整理。</p></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </a>
     </div>
@@ -1689,7 +1709,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>國際規範查詢</h2>
-    <p>彙整電表計量、電能品質與諧波、時間同步、安規與 EMC 的常用國際規範：編號、英文全名、繁中說明與主要適用場景。可輸入關鍵字搜尋（中英文皆可），或用分類篩選。</p>
+    <p>彙整電表計量、電能品質與諧波、時間同步、安規與 EMC 的常用國際規範：編號、英文全名、繁中說明與主要適用場景。可輸入關鍵字搜尋（中英文皆可），或用分類篩選；其中 6 項附「重點整理」可展開看核心限值、現場判讀與常見誤解。</p>
   </div>
   <div class="card">
     <div class="field" style="margin-top:0">
@@ -1712,6 +1732,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">Electricity Meters — 0.1, 0.2, and 0.5 Accuracy Classes</p>
       <p class="std-zh">美國國家標準，定義電表 0.1、0.2、0.5 三種精準度等級（數字越小越準）與對應的測試條件，是北美電表計量準確度的核心依據。</p>
       <p class="std-scene"><b>主要適用場景</b>北美公用事業計費、高壓變電站計量，選購北美規格電表時核對精準度等級。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>項目</th><th class="num">ANSI C12.20</th><th class="num">IEC 62053-22</th></tr></thead><tbody><tr><td>常見精準度等級</td><td class="num">0.1／0.2／0.5</td><td class="num">0.2S／0.5S</td></tr><tr><td>「S」的意義</td><td class="num">無 S 分級</td><td class="num">搭配 CT／PT 的間接式計量，輕載時仍守住精度</td></tr><tr><td>輕載表現</td><td class="num">依其等級的負載範圍測試</td><td class="num">約 1% 額定電流（In）起即要求精度，待機、夜間小負載也量得準</td></tr><tr><td>整體計量誤差</td><td class="num">電表本體誤差之外，CT／PT 誤差也要算進去</td><td class="num">同左，系統誤差 = 電表 + CT（+ PT）合成</td></tr></tbody></table><h5>現場判讀</h5><ul><li>先看接線方式再看等級：經 CT／PT 間接計量、且負載常在輕載區間（夜間、待機），優先選 <b>S 級</b>；直接式小電流計量則看一般等級即可。</li><li>驗收不能只看電表銘牌：CT 的準確等級、變比與二次負擔（burden）都要一起核對，整體誤差是各元件誤差的合成。</li><li>北美案子引用 ANSI C12.20、國際案子引用 IEC 62053，先確認客戶與市場要求再選表，避免規格書寫錯標準。</li></ul><h5>常見誤解</h5><ul><li><b>「0.2 和 0.2S 差不多」</b>——數字相同不代表等價，S 級在輕載區間的精度要求更嚴，適用接線方式也不同。</li><li><b>「換一顆好表就準了」</b>——CT 等級差、變比選太大讓電流長期落在小百分比區間，整體誤差照樣被 CT 拖垮。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="metering" data-search="iec 62053-22 62053 electricity metering equipment static meters ac active energy 0.2s 0.5s 靜態電表 有功電能 計量 pt ct 比壓器 比流器">
@@ -1719,6 +1740,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">Electricity Metering Equipment — Part 22: Static Meters for AC Active Energy</p>
       <p class="std-zh">IEC 電表計量設備系列的第 22 部，規範搭配比壓器（PT）／比流器（CT）使用的靜態交流有功電能表準確度，常見等級為 0.2S 與 0.5S，S 代表在小電流範圍仍維持準確度。</p>
       <p class="std-scene"><b>主要適用場景</b>變電所、工廠總進線、再生能源併網計費等需要高準確度計量的場合。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>項目</th><th class="num">ANSI C12.20</th><th class="num">IEC 62053-22</th></tr></thead><tbody><tr><td>常見精準度等級</td><td class="num">0.1／0.2／0.5</td><td class="num">0.2S／0.5S</td></tr><tr><td>「S」的意義</td><td class="num">無 S 分級</td><td class="num">搭配 CT／PT 的間接式計量，輕載時仍守住精度</td></tr><tr><td>輕載表現</td><td class="num">依其等級的負載範圍測試</td><td class="num">約 1% 額定電流（In）起即要求精度，待機、夜間小負載也量得準</td></tr><tr><td>整體計量誤差</td><td class="num">電表本體誤差之外，CT／PT 誤差也要算進去</td><td class="num">同左，系統誤差 = 電表 + CT（+ PT）合成</td></tr></tbody></table><h5>現場判讀</h5><ul><li>先看接線方式再看等級：經 CT／PT 間接計量、且負載常在輕載區間（夜間、待機），優先選 <b>S 級</b>；直接式小電流計量則看一般等級即可。</li><li>驗收不能只看電表銘牌：CT 的準確等級、變比與二次負擔（burden）都要一起核對，整體誤差是各元件誤差的合成。</li><li>北美案子引用 ANSI C12.20、國際案子引用 IEC 62053，先確認客戶與市場要求再選表，避免規格書寫錯標準。</li></ul><h5>常見誤解</h5><ul><li><b>「0.2 和 0.2S 差不多」</b>——數字相同不代表等價，S 級在輕載區間的精度要求更嚴，適用接線方式也不同。</li><li><b>「換一顆好表就準了」</b>——CT 等級差、變比選太大讓電流長期落在小百分比區間，整體誤差照樣被 CT 拖垮。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="pq" data-search="ieee 519 harmonic control electric power systems 諧波 失真 thd tdd pcc 公共耦合點 限值 併網 變頻器">
@@ -1726,6 +1748,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">IEEE Standard for Harmonic Control in Electric Power Systems</p>
       <p class="std-zh">電力系統諧波管制標準，訂定公共耦合點（PCC）的電壓諧波失真與電流諧波（TDD）限值，是評估諧波是否超標最常被引用的依據。</p>
       <p class="std-scene"><b>主要適用場景</b>工廠、資料中心併網審查，變頻器與整流設備的諧波管制與改善驗收。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>項目</th><th class="num">限值</th></tr></thead><tbody><tr><td>電壓總諧波失真 THDv（低壓）</td><td class="num">≤ 8%</td></tr><tr><td>電壓總諧波失真 THDv（中壓）</td><td class="num">≤ 5%</td></tr><tr><td>電流 TDD，Isc／IL &lt; 20</td><td class="num">≤ 5%</td></tr><tr><td>電流 TDD，Isc／IL 20–50</td><td class="num">≤ 8%</td></tr><tr><td>電流 TDD，Isc／IL 50–100</td><td class="num">≤ 12%</td></tr><tr><td>電流 TDD，Isc／IL 100–1000</td><td class="num">≤ 15%</td></tr><tr><td>電流 TDD，Isc／IL ≥ 1000</td><td class="num">≤ 20%</td></tr></tbody></table><h5>現場判讀</h5><ul><li>量測點在<b>公共耦合點（PCC）</b>，也就是與台電（供電端）的責任分界點，不是隨便一台設備的端子。</li><li>先算 <b>Isc／IL</b>（PCC 短路電流 ÷ 最大需量負載電流）決定適用哪一級 TDD 限值：電源越強（比值越大），允許的電流失真越高。</li><li>判定看<b>連續一週</b>的統計結果，不是抓一個瞬間值；報告要附量測期間、PCC 位置與 Isc／IL 的計算依據。</li></ul><h5>常見誤解</h5><ul><li><b>單機 THDi ≠ TDD</b>——THDi 的分母是當下電流，輕載時百分比會被放大；TDD 的分母是最大需量電流 IL，兩者不能直接比。</li><li><b>單機諧波超標 ≠ 整廠違規</b>——IEEE 519 管的是 PCC 的整體結果，單台變頻器 THDi 高，若容量佔比小，PCC 仍可能合格；反之亦然。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="pq" data-search="ieee 1159 monitoring electric power quality 電能品質 監測 壓降 突波 sag swell transient 事件 診斷">
@@ -1733,6 +1756,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">IEEE Recommended Practice for Monitoring Electric Power Quality</p>
       <p class="std-zh">電能品質監測實務指引，將壓降（sag）、突升（swell）、瞬變、諧波、閃爍等現象分類定義，並說明監測方法與量測設定。</p>
       <p class="std-scene"><b>主要適用場景</b>壓降／突波事件診斷、設備跳機原因追查、長期電能品質監測規劃。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>事件</th><th class="num">電壓（pu）</th><th class="num">持續時間</th></tr></thead><tbody><tr><td>電壓驟降 Sag</td><td class="num">0.1–0.9</td><td class="num">0.5 週波–1 分鐘</td></tr><tr><td>電壓突升 Swell</td><td class="num">1.1–1.8</td><td class="num">0.5 週波–1 分鐘</td></tr><tr><td>短時中斷 Interruption</td><td class="num">&lt; 0.1</td><td class="num">0.5 週波–1 分鐘</td></tr><tr><td>超過 1 分鐘</td><td class="num">改稱欠壓／過壓／持續停電</td><td class="num">&gt; 1 分鐘</td></tr></tbody></table><h5>現場判讀</h5><ul><li>事件用<b>深度（pu）× 持續時間</b>兩個座標描述，缺一不可；紀錄時兩者都要寫，事後才有辦法跟設備跳機時間對照。</li><li>判讀設備會不會跳，把事件座標疊到 <b>ITIC 曲線</b>（一般資訊設備）或 <b>SEMI F47</b>（半導體製程設備）耐受曲線：落在曲線下方才預期跳機。</li><li>追查跳機先分清是 sag、swell 還是中斷，再看同一時間其他迴路有沒有同樣事件，判斷是外電還是廠內負載（大馬達啟動、短路）造成。</li></ul><h5>常見誤解</h5><ul><li><b>「sag to 80%」是電壓剩 80%</b>（掉了 20%），不是掉了 80%——英文報告這樣寫，讀的時候別看反。</li><li><b>Sag 不是欠壓</b>——差別在持續時間：1 分鐘內叫 sag，拖超過 1 分鐘就改稱欠壓，處置方式完全不同。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="pq" data-search="en 50160 voltage characteristics public distribution systems 供電 電壓 特性 歐洲 配電 品質 門檻">
@@ -1740,6 +1764,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">Voltage Characteristics of Electricity Supplied by Public Distribution Systems</p>
       <p class="std-zh">歐洲標準，訂定公共配電系統供電電壓的特性門檻，涵蓋頻率、電壓大小變動、諧波、不平衡與閃爍等項目，是歐洲供電品質合規的判定基準。</p>
       <p class="std-scene"><b>主要適用場景</b>歐洲供電品質合規評估、供電合約品質條款與量測報告判讀。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>項目</th><th class="num">門檻（統計判定）</th></tr></thead><tbody><tr><td>供電電壓變動</td><td class="num">標稱值 ±10%，一週內 95% 時間達標</td></tr><tr><td>電壓總諧波失真 THDv</td><td class="num">≤ 8%</td></tr><tr><td>長期閃爍 Plt</td><td class="num">≤ 1</td></tr><tr><td>三相電壓不平衡</td><td class="num">≤ 2%</td></tr></tbody></table><h5>現場判讀</h5><ul><li>這是<b>歐洲 50 Hz 配電系統</b>的供電品質標準；台灣 60 Hz 不能直接套用頻率等條文，但「一週量測、95% 時間達標」的統計判定架構很值得借用來寫報告。</li><li>判讀時先確認量測點在供電端（責任分界點），廠內線路壓降、自己負載造成的諧波與不平衡，不算供電端的帳。</li><li>報告引用時寫明借用了哪個架構、門檻是多少，避免讓人誤以為台灣法規直接引用 EN 50160。</li></ul><h5>常見誤解</h5><ul><li><b>95% 達標 ≠ 設備不會跳機</b>——剩下 5% 的時間可以超標，敏感設備照樣可能在那段時間跳掉；合規與不停機是兩件事。</li><li><b>它只管供電端的電壓特性</b>，不管你廠內的電流諧波排放；電流諧波要看 IEEE 519 這類標準。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="pq" data-search="iec 61000-4-30 emc power quality measurement methods 電能品質 量測 方法 class a class s 時間視窗 合規 稽核">
@@ -1747,6 +1772,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">Electromagnetic Compatibility (EMC) — Part 4-30: Power Quality Measurement Methods</p>
       <p class="std-zh">電磁相容系列中定義電能品質量測方法的標準，統一量測參數、時間視窗與彙總方式，並分 Class A（高準確度，用於合規與爭議判定）與 Class S（用於調查監測）兩級。</p>
       <p class="std-scene"><b>主要適用場景</b>跨品牌儀器量測結果比對、電能品質合規稽核，選購電能品質分析儀時核對等級。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>項目</th><th class="num">Class A</th><th class="num">Class S</th></tr></thead><tbody><tr><td>定位</td><td class="num">仲裁級：合規判定、爭議裁決</td><td class="num">調查級：趨勢監測、問題排查</td></tr><tr><td>電壓量測精度</td><td class="num">±0.1%</td><td class="num">±0.5%</td></tr><tr><td>時間同步</td><td class="num">強制對時（如 GPS）</td><td class="num">非強制</td></tr><tr><td>數據聚合</td><td class="num">連續聚合、不漏資料</td><td class="num">要求較寬鬆</td></tr></tbody></table><h5>現場判讀</h5><ul><li>要寫進合約、跟台電或客戶對質的量測，規格直接寫 <b>Class A + GPS／PTP 對時 + 校正報告</b>，三者缺一，數據說服力就打折。</li><li>只是自己廠內看趨勢、找異常時段，Class S 通常夠用，省下的預算拿去多裝幾個量測點更實際。</li><li>驗收儀器時除了等級，還要確認對時真的接上了、聚合紀錄沒有斷點——規格有寫不等於現場有做。</li></ul><h5>常見誤解</h5><ul><li><b>型錄寫「符合 IEC 61000-4-30」不等於能打官司</b>——沒寫明 Class A 還是 S、沒對時、沒校正，爭議時數據站不住腳。</li><li><b>買了 Class A 卻沒接對時是浪費</b>——時間戳不準，多台儀器的事件就對不起來，仲裁級精度也救不回來。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="pq" data-search="iec 61000-4-7 emc harmonics interharmonics measurements 諧波 間諧波 量測 分析儀">
@@ -1761,6 +1787,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <p class="std-en">Electromagnetic Compatibility (EMC) — Part 4-15: Flickermeter</p>
       <p class="std-zh">閃爍計（flickermeter）的功能與設計規格，定義電壓閃爍嚴重度指標（如短期 Pst、長期 Plt）的量測方式，模擬人眼對燈光閃爍的感受。</p>
       <p class="std-scene"><b>主要適用場景</b>電弧爐、沖壓機、大型馬達啟動等造成電壓閃爍的負載評估。</p>
+    <details class="std-detail"><summary>重點整理<span>核心限值・現場判讀・常見誤解</span></summary><div class="std-detail-body"><h5>核心限值</h5><table class="std-table"><thead><tr><th>項目</th><th class="num">內容</th></tr></thead><tbody><tr><td>本標準性質</td><td class="num">閃爍計的設計與量測方法，不是限值法規</td></tr><tr><td>短期閃爍 Pst</td><td class="num">每 10 分鐘一個值</td></tr><tr><td>長期閃爍 Plt</td><td class="num">12 個 Pst 合成（約 2 小時）</td></tr><tr><td>限值來源 1</td><td class="num">EN 50160（供電品質）：Plt ≤ 1</td></tr><tr><td>限值來源 2</td><td class="num">IEC 61000-3-3（設備放射）：Pst ≤ 1、Plt ≤ 0.65</td></tr></tbody></table><h5>現場判讀</h5><ul><li>看到閃爍數據先問兩件事：<b>用什麼方法量</b>（4-15）和<b>用哪個限值判</b>（EN 50160 或 61000-3-3），兩者是不同標準。</li><li>Pst = 1 大約是半數人開始察覺燈光閃爍的門檻；電弧爐、沖壓機、大馬達頻繁啟動的廠區，優先看 Plt 長期趨勢而不是單一 Pst。</li><li>投訴「燈會閃」時，先量 Pst／Plt 再對照負載運轉紀錄，確認閃爍跟哪台設備的週期對得上。</li></ul><h5>常見誤解</h5><ul><li><b>4-15 本身沒有合格／不合格</b>——它是量測方法標準，拿它當法規限值引用是張冠李戴。</li><li><b>LED 燈看不出閃爍 ≠ 儀器量錯</b>——閃爍計模擬的是傳統燈絲燈與人眼反應，LED 驅動電路的表現不同，兩邊感受不一致很正常。</li></ul></div></details>
     </article>
 
     <article class="std-card" data-cat="time" data-search="ieee 1588 ptp precision clock synchronization protocol 精密 時間同步 網路 對時 變電所 soe 時序">
@@ -1792,7 +1819,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <div class="guide">
     <div class="guide-card"><h3>怎麼讀這些規範編號</h3><p>開頭是發布組織：<strong>IEC</strong> 國際電工委員會、<strong>IEEE</strong> 美國電機電子工程師學會、<strong>ANSI</strong> 美國國家標準協會、<strong>EN</strong> 歐洲標準、<strong>UL</strong> 美國保險商實驗室。IEC 61000 系列是電磁相容（EMC），後面的 4-30、4-7、4-15 是其中的分部；IEC 62053 是電表計量設備系列。</p></div>
     <div class="guide-card"><h3>使用範例</h3><p>工廠加裝變頻器後，台電要求諧波改善，報告要引用哪個標準判定？</p><p class="example-result">限值看 <b>IEEE 519</b>（PCC 諧波失真限值），量測方法依 <b>IEC 61000-4-30</b> 與 <b>61000-4-7</b>，這樣報告的數據與判定都有依據。</p></div>
-    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>本頁為規範的簡介彙整，說明以自己的話改寫；正式設計、認證與合約引用請查閱規範原文，並注意版本年份（規範會改版）。</li><li>同一主題常有多個地區標準（例如計量精準度北美看 ANSI C12.20、國際看 IEC 62053），選用時先確認專案所在市場與客戶要求。</li><li>台灣法規與台電規定另有其要求，國際規範不能取代《用戶用電設備裝置規則》等國內規定。</li></ul></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>本頁為規範的簡介與重點整理彙整，說明以自己的話改寫，限值為常用門檻的摘要；正式設計、認證與合約引用請查閱規範原文，並注意版本年份（規範會改版）。</li><li>同一主題常有多個地區標準（例如計量精準度北美看 ANSI C12.20、國際看 IEC 62053），選用時先確認專案所在市場與客戶要求。</li><li>台灣法規與台電規定另有其要求，國際規範不能取代《用戶用電設備裝置規則》等國內規定。</li></ul></div>
     <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
   </div>
 </section>
@@ -1810,7 +1837,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040100050002800-1151104-25000-005.pdf" target="_blank" rel="noopener">法規附表原文</a>；
   IP 等級依 IEC 60529；螺絲扭力以預緊力 70% 降伏強度、K = 0.20 估算，潤滑約降 20–25%，實際依設備手冊；
   AWG 容量為線性內插值僅供估算參考，實際設計請查閱台灣法規標準線徑並乘上修正係數（絕緣等級、周溫、管內導線條數）；SMD 代碼僅表示數值，耐壓與封裝另行確認；
-  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側嚴禁開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料；國際規範頁為簡介彙整，正式引用請查閱規範原文與版本年份。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
+  變壓器短路電流 Isc = I × 100 / %Z 為未計入台電電源側阻抗的理想最大短路電流，選 NFB 分斷容量屬保守上限；功率因數獎懲超過 95% 部分不再減收，加減收百分比以台電最新公告電價表為準，VFD / 整流設備多時電容器串聯 6% 或 7% 電抗器並拉高耐壓；氣缸推力為理論值，實務選型預留負載率 50%–80% 並依原廠資料；PLC 斷線門檻依 NAMUR NE43（低於 3.6 mA），Raw 範圍依模組手冊確認；馬達啟動倍率與壓降、三相不平衡判讀、CT 建議規格、NFB 選型皆為現場概估，CT 二次側嚴禁開路，NFB 須配合導線安培容量與分斷容量，正式設計依裝置規則與原廠資料；國際規範頁為簡介與重點整理彙整，限值為常用門檻摘要，正式引用請查閱規範原文與版本年份。手機可透過瀏覽器選單「加入主畫面」，把工控萬事通當 App 開啟，現場查算更快。
 </footer>
 </main>
 
