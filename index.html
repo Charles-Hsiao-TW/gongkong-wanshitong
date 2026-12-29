@@ -69,12 +69,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",s
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
 
 /* ---------- top nav ---------- */
 .topbar{position:sticky;top:0;z-index:50;background:var(--nav-bg);border-bottom:3px solid var(--brand-amber)}
-.topbar-in{max-width:1060px;margin:0 auto;padding:12px 16px 0}
-.intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0 12px}
+.topbar-in{max-width:1080px;margin:0 auto;padding:14px 20px}
+.intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .logo{width:46px;height:46px;flex:none;display:block}
 .intro h1{font-size:1.5rem;font-weight:900;margin:0;letter-spacing:.06em;color:#fff;line-height:1.15}
 .intro p{margin:2px 0 0;color:#a9bfd2;font-size:.88rem}
@@ -88,40 +89,64 @@ button{cursor:pointer}
 .share-btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#eaf1f7}
 .share-btn.ghost:active{background:rgba(255,255,255,.18)}
 @media(max-width:719px){.share-bar{margin-left:0}.share-label{display:none}}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-bottom:12px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;min-height:52px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#c7d6e4;
-  font-weight:700;font-size:.8rem;line-height:1.15;transition:border-color .15s,color .15s,background .15s;white-space:nowrap}
-.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tab .full{display:none}
-.tab[aria-selected="true"]{background:var(--brand-amber);border-color:var(--brand-amber);color:var(--brand)}
-@media(max-width:719px){
-  .topbar{position:static}
-  .intro{padding-bottom:10px}.logo{width:40px;height:40px}
-  .intro h1{font-size:1.32rem}.intro p{font-size:.82rem}
-  .tab{font-size:.78rem}
-}
-@media(min-width:720px){
-  .tabs{grid-template-columns:repeat(7,1fr)}
-  .tab{font-size:.88rem;min-height:56px}
-  .intro h1{font-size:1.6rem}
-}
-@media(min-width:1100px){
-  .tabs{grid-template-columns:repeat(13,1fr)}
-  .tab{font-size:.82rem;min-height:56px;padding:8px 1px 7px}
-}
+/* ---------- 首頁工具目錄 ---------- */
+.hero{padding:26px 0 4px;max-width:780px}
+.hero h2{margin:0 0 10px;font-size:clamp(1.75rem,5.5vw,2.5rem);font-weight:900;line-height:1.3}
+.hero h2 .hl{color:var(--accent)}
+.hero p{margin:0;color:var(--muted);font-size:1.02rem;line-height:1.8}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-meta span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  font-size:.86rem;font-weight:700;color:var(--muted)}
+.dir-cat{margin-top:38px}
+.dir-cat>h3{margin:0;font-size:1.12rem;font-weight:900}
+.dir-cat>h3 .count{color:var(--muted);font-weight:600;font-size:.88rem;margin-left:8px}
+.tool-grid{display:grid;gap:14px;margin-top:16px}
+@media(min-width:640px){.tool-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.tool-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{display:flex;gap:15px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
+  transition:border-color .15s}
+.tool-card:hover,.tool-card:focus-visible{border-color:var(--accent)}
+.tool-card:hover .tool-arrow{color:var(--accent)}
+.tool-icon{width:50px;height:50px;flex:none;border-radius:14px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center}
+.tool-icon svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool-card h4{margin:3px 0 5px;font-size:1.09rem;font-weight:900;line-height:1.35}
+.tool-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.65}
+.tool-arrow{margin-left:auto;flex:none;color:var(--muted);font-size:1.25rem;font-weight:700;line-height:1.4;transition:color .15s}
+
+/* ---------- 工具頁：返回 + 公式 / 範例 / 注意 ---------- */
+.back-link{display:inline-flex;align-items:center;gap:7px;min-height:42px;margin-bottom:10px;
+  color:var(--teal);font-weight:800;font-size:.95rem;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.guide{display:grid;gap:16px;margin-top:24px}
+@media(min-width:860px){.guide{grid-template-columns:1fr 1fr}.guide-note{grid-column:1/-1}}
+.guide-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.guide-card h3{margin:0 0 12px;font-size:1.05rem;font-weight:900}
+.guide-card p{margin:0 0 10px;color:var(--muted);font-size:.95rem;line-height:1.8}
+.guide-card p:last-child{margin-bottom:0}
+.guide-card ul{margin:0;padding-left:1.25em;color:var(--muted);font-size:.95rem;line-height:1.8}
+.guide-card li+li{margin-top:6px}
+.formula-line{font-family:var(--mono);font-size:.92rem;background:var(--surface2);border:1px dashed var(--line);
+  border-radius:12px;padding:12px 15px;line-height:1.85;color:var(--ink);margin:0 0 12px;overflow-wrap:anywhere}
+.example-result{background:var(--accent-soft);border-radius:12px;padding:12px 15px;
+  font-weight:800;color:var(--ink)!important;line-height:1.75}
+.example-result b{color:var(--accent)}
+.guide-back{grid-column:1/-1;text-align:center;padding-top:4px}
+.guide-back a{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:10px 24px;border-radius:999px;
+  border:1.5px solid var(--teal);color:var(--teal);font-weight:800;text-decoration:none;background:var(--surface)}
 
 /* ---------- panels ---------- */
-.panel{display:none;padding-top:22px}
+.panel{display:none;padding-top:30px}
 .panel.active{display:block}
-.panel-head{margin-bottom:16px}
-.panel-head h2{margin:0 0 4px;font-size:1.45rem;font-weight:900}
-.panel-head p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55}
-.grid{display:grid;gap:16px}
+.panel-head{margin-bottom:22px}
+.panel-head h2{margin:0 0 6px;font-size:1.65rem;font-weight:900;line-height:1.3}
+.panel-head p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.7;max-width:820px}
+.grid{display:grid;gap:20px}
 .grid>*{min-width:0}
 .card{min-width:0}
 @media(min-width:860px){.grid.cols2{grid-template-columns:1fr 1fr;align-items:start}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
 .card h3{margin:0 0 14px;font-size:1rem;font-weight:800}
 .card h3 .sub{color:var(--muted);font-weight:500;font-size:.82rem;margin-left:6px}
 
@@ -268,7 +293,7 @@ footer a{color:var(--teal);font-weight:700}
 .install-footer-btn:active{background:var(--surface2)}
 .install-footer-btn[hidden]{display:none}
 .install-footer-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media(max-width:520px){.card{padding:15px}.field-row{grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.card{padding:17px}.wrap{padding:0 14px 56px}.topbar-in{padding:12px 14px}.field-row{grid-template-columns:1fr 1fr;gap:10px}
   th,td{padding:8px 6px}table{font-size:.86rem}.stats{grid-template-columns:1fr 1fr}}
 </style>
 <script>
@@ -282,6 +307,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <header class="topbar">
   <div class="topbar-in">
     <div class="intro">
+      <a class="brand" href="#home" aria-label="工控萬事通首頁">
       <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="工控萬事通標誌">
         <rect width="48" height="48" rx="11" fill="#f59e0b"/>
         <text x="24" y="29" text-anchor="middle" font-size="25" font-weight="900" fill="#0f2942" font-family="'Noto Sans TC',sans-serif">Ω</text>
@@ -291,54 +317,14 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
         <h1>工控萬事通</h1>
         <p>現場速算，查了就用 · 台灣常用電壓與線徑</p>
       </div>
+      </a>
       <div class="share-bar" aria-label="分享目前工具">
-        <span class="share-label" id="share-label">分享此工具</span>
+        <span class="share-label" id="share-label">分享此網站</span>
         <a class="share-btn line" id="share-line" target="_blank" rel="noopener"
-           href="https://line.me/R/msg/text/?%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%EF%BD%9C%E9%9B%BB%E9%98%BB%E8%89%B2%E7%A2%BC%E8%A8%88%E7%AE%97%E5%99%A8%20https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F%23resistor">LINE 分享</a>
+           href="https://line.me/R/msg/text/?%E5%B7%A5%E6%8E%A7%E8%90%AC%E4%BA%8B%E9%80%9A%EF%BD%9C%E5%8F%B0%E7%81%A3%E5%B7%A5%E6%8E%A7%E7%8F%BE%E5%A0%B4%E9%80%9F%E7%AE%97%E5%B7%A5%E5%85%B7%20https%3A%2F%2Fcharles-hsiao-tw.github.io%2Fgongkong-wanshitong%2F">LINE 分享</a>
         <button class="share-btn ghost" id="share-copy" type="button">複製連結</button>
       </div>
     </div>
-    <nav class="tabs" role="tablist" aria-label="工具選單">
-      <button class="tab" role="tab" aria-selected="true" data-panel="p-resistor">
-        <svg viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 3-10 3 10 2-5h4"/></svg>
-        <span class="short">色碼</span><span class="full">電阻色碼</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-motor">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M4 20h16"/></svg>
-        <span class="short">馬達</span><span class="full">馬達電流</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-wire">
-        <svg viewBox="0 0 24 24"><path d="M3 7c6 0 6 10 12 10h6M3 17c6 0 6-10 12-10h6"/></svg>
-        <span class="short">線徑</span><span class="full">線徑與壓降</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-unit">
-        <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
-        <span class="short">換算</span><span class="full">單位換算</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-ip">
-        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span class="short">IP 等級</span><span class="full">IP 防護等級</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-ohm">
-        <svg viewBox="0 0 24 24"><path d="M7.5 20l2.2-4.2a6 6 0 1 1 4.6 0L16.5 20M4.5 20h4M15.5 20h4"/></svg>
-        <span class="short">歐姆定律</span><span class="full">歐姆定律 / 功率</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-awg">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15M8 8.8L4.8 12 8 15.2M16 8.8l3.2 3.2L16 15.2"/></svg>
-        <span class="short">AWG 換算</span><span class="full">AWG ↔ mm² 換算</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-torque">
-        <svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg>
-        <span class="short">螺絲扭力</span><span class="full">螺絲扭力表</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-code">
-        <svg viewBox="0 0 24 24"><path d="M12 3v5M4.5 8h15M4.5 16h15M12 16v5"/></svg>
-        <span class="short">電容代碼</span><span class="full">電容 / 電感代碼</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-transformer">
-        <svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/></svg>
-        <span class="short">變壓器</span><span class="full">變壓器容量</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-pf">
-        <svg viewBox="0 0 24 24"><path d="M4 20h16M5 20L19 6M19 6v14"/></svg>
-        <span class="short">功率因數</span><span class="full">功率因數改善</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-cylinder">
-        <svg viewBox="0 0 24 24"><path d="M3 8h11v8H3zM14 12h7M18 9v6"/></svg>
-        <span class="short">氣缸推力</span><span class="full">氣缸推力計算</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p-plc">
-        <svg viewBox="0 0 24 24"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-6 6-6"/></svg>
-        <span class="short">類比訊號</span><span class="full">PLC 類比訊號</span></button>
-    </nav>
   </div>
 </header>
 
@@ -358,8 +344,98 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
   <button class="install-action" id="install-action" type="button" hidden>安裝到主畫面</button>
 </section>
 
+<!-- ================= 首頁：工具目錄 ================= -->
+<section class="panel active" id="p-home">
+  <div class="hero">
+    <h2>工控現場速算，<span class="hl">查了就用</span></h2>
+    <p>馬達電流、線徑壓降、電阻色碼、PLC 類比訊號——13 個台灣工控現場最常用的計算與查詢工具，依台灣常用電壓（220 / 380 / 440V）與線徑設計。選一個工具開始，每頁都附公式說明與現場範例。</p>
+    <div class="hero-meta"><span>13 個工具</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
+  </div>
+  <div class="dir-cat">
+    <h3>電力與配線<span class="count">5 個工具</span></h3>
+    <div class="tool-grid">
+      <a class="tool-card" href="#motor">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M4 20h16"/></svg></span>
+        <span><h4>馬達電流計算</h4><p>單相、三相滿載電流與功率互算，220 / 380 / 440V 快捷帶入。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#wire">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7c6 0 6 10 12 10h6M3 17c6 0 6-10 12-10h6"/></svg></span>
+        <span><h4>線徑與電壓降計算</h4><p>依負載電流與配線距離算壓降，推薦台灣常用線徑。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#transformer">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/></svg></span>
+        <span><h4>變壓器容量計算</h4><p>kVA 與額定電流互算，附短路電流估算。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#pf">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20L19 6M19 6v14"/></svg></span>
+        <span><h4>功率因數改善計算</h4><p>算電容器所需 kvar 與改善前後電流。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#ohm">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 20l2.2-4.2a6 6 0 1 1 4.6 0L16.5 20M4.5 20h4M15.5 20h4"/></svg></span>
+        <span><h4>歐姆定律 / 功率計算</h4><p>V、I、R、P 任填兩格，其餘自動算出。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </div>
+  <div class="dir-cat">
+    <h3>元件與線材<span class="count">4 個工具</span></h3>
+    <div class="tool-grid">
+      <a class="tool-card" href="#resistor">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 3-10 3 10 2-5h4"/></svg></span>
+        <span><h4>電阻色碼計算器</h4><p>4 環、5 環、6 環點選即算阻值、誤差與溫度係數。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#awg">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15M8 8.8L4.8 12 8 15.2M16 8.8l3.2 3.2L16 15.2"/></svg></span>
+        <span><h4>AWG ↔ mm² 線徑換算</h4><p>美規 AWG 與台灣 mm² 直徑、截面積對照。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#code">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v5M4.5 8h15M4.5 16h15M12 16v5"/></svg></span>
+        <span><h4>電容 / 電感代碼查詢</h4><p>SMD 104、472、4R7 等三位數代碼即時解讀。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#ip">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span><h4>IP 防護等級查詢</h4><p>IP65、IP67 等防塵防水等級是什麼意思。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </div>
+  <div class="dir-cat">
+    <h3>機構與控制<span class="count">4 個工具</span></h3>
+    <div class="tool-grid">
+      <a class="tool-card" href="#torque">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg></span>
+        <span><h4>螺絲扭力表</h4><p>M3–M24 各強度等級的乾式與潤滑鎖緊扭力。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#cylinder">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h11v8H3zM14 12h7M18 9v6"/></svg></span>
+        <span><h4>氣缸推力計算</h4><p>缸徑與氣壓算伸出、縮回推力。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#plc">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-6 6-6"/></svg></span>
+        <span><h4>PLC 類比訊號換算</h4><p>4–20 mA、0–10 V 與工程值、Raw 值互換。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tool-card" href="#unit">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+        <span><h4>單位換算</h4><p>壓力、扭力、流量、溫度，現場常用單位一次換算。</p></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= 1. 電阻色碼 ================= -->
-<section class="panel active" id="p-resistor">
+<section class="panel" id="p-resistor">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>電阻色碼計算器</h2>
     <p>點電阻上的色環切換要改的那一環，再從下方選顏色，選完自動跳下一環。</p>
@@ -400,10 +476,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">4 環：前兩環數字 × 第三環倍率，第四環誤差<br>5 環：前三環數字 × 第四環倍率，第五環誤差<br>6 環：5 環再加第六環溫度係數（TCR）</div><p>顏色對應數字 0–9：黑棕紅橙黃、綠藍紫灰白。倍率環另有金 ×0.1、銀 ×0.01；誤差金 ±5%、銀 ±10%、棕 ±1%、紅 ±2%。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>維修板上看到一顆四環電阻，色環依序是<strong>棕、黑、紅、金</strong>。</p><p class="example-result">棕黑 = 10，紅 = ×10²，金 = ±5% → <b>1 kΩ ±5%</b>，實際值落在 950 Ω – 1.05 kΩ 都算正常。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>讀取方向：誤差環（金 / 銀）通常與其他環間距較大、靠右端，從另一端開始讀。</li><li>在電路上直接量測會受並聯路徑影響，數值不準時先斷電、拆起一隻腳再量。</li><li>換料除了阻值，額定功率（1/4W、1/2W…）也要相同或更大。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 2. 馬達電流 ================= -->
 <section class="panel" id="p-motor">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>馬達電流計算</h2>
     <p>單相 / 三相滿載電流速算。功率為馬達軸輸出功率（銘牌 kW / HP），效率與功率因數請依銘牌填寫。</p>
@@ -474,10 +558,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">三相：I = P ÷ (√3 × V × PF × η)<br>單相：I = P ÷ (V × PF × η)</div><p>P 是馬達軸輸出功率（銘牌 kW 或 HP，1 HP = 0.746 kW），V 是線電壓，PF 為功率因數，η 為效率。反推功率則把公式倒過來乘回去。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>現場一台 <strong>7.5 kW、三相 380V</strong> 馬達，銘牌 PF 0.85、效率 0.90，估滿載電流：</p><p class="example-result">I = 7500 ÷ (1.732 × 380 × 0.85 × 0.90) ≈ <b>14.9 A</b>。選變頻器容量與過載保護，就以這個量級為基準。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>實際電流以馬達銘牌 FLA 為準；變頻器馬達參數也請填銘牌值，不要填估算值。</li><li>沒銘牌時概估：7.5 kW 以上 PF 約 0.85、η 約 0.90；小型馬達 PF、η 都更低，電流會比估算大。</li><li>本頁算的是滿載運轉電流，不含啟動電流（直接啟動可達 6–8 倍）。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 3. 線徑與電壓降 ================= -->
 <section class="panel" id="p-wire">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>線徑與電壓降計算</h2>
     <p>輸入負載電流與配線長度，算壓降並推薦線徑。安培容量依台灣 PVC 管配線表（60℃ 絕緣、基準周圍溫度 35℃、同管載流導線 3 根以下）。</p>
@@ -546,10 +638,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">三相壓降：ΔV ≈ √3 × I × L × R × PF<br>單相壓降：ΔV ≈ 2 × I × L × R × PF<br>R = ρ ÷ A（ρ 銅 0.0175 Ω·mm²/m @20℃，A 為截面積）</div><p>L 是單程配線距離。先算壓降百分比是否在容許範圍（分路 3%、合計 5%），再確認線徑安培容量足夠，兩個條件都滿足才算選對。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p><strong>380V、15 A、單程 50 m</strong>、PF 0.9 的銅線迴路：</p><p class="example-result">2.0 mm 單線壓降約 <b>7.5 V（2.0%）</b>、容量 18 A，壓降與容量都過；但馬達迴路導線容量通常取滿載電流 125% 以上（18.8 A），實務上選 <b>3.5 mm²</b>（壓降約 6.8 V、容量 19 A）較穩妥。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>安培容量依台灣 PVC 管配線表（60℃ 絕緣、周溫 35℃、同管 3 根以下）；周溫高、管內線多時要乘修正係數降容。</li><li>大線徑（38 mm² 以上）或低 PF 負載，電抗 X 不可忽略，需以完整式 ΔV = √3 × I × L × (R cosθ + X sinθ) 校核。</li><li>長距離小電流的控制線，壓降常常比容量先成為選線的決定因素。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 4. 單位換算 ================= -->
 <section class="panel" id="p-unit">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>單位換算</h2>
     <p>壓力、扭力、流量、溫度——工控現場最常互換的四類。輸入數值，下方同步列出所有單位。</p>
@@ -593,10 +693,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">1 kgf/cm² = 0.981 bar ≈ 14.22 psi<br>1 bar = 100 kPa = 14.50 psi<br>℃ → ℉：× 9/5 + 32；K = ℃ + 273.15</div><p>所有換算都先回到基準單位（Pa、N·m、m³/s、℃）再換出去，所以任選兩個單位結果都一致。溫度是偏移換算，不能用倍率硬乘。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>空壓機壓力表顯示 <strong>6 bar</strong>，氣缸型錄卻用 kgf/cm² 標示：</p><p class="example-result">6 bar ≈ <b>6.12 kgf/cm²</b> ≈ 87 psi = 600 kPa。台灣現場講的「6 公斤」就是約 6 kgf/cm²，和 6 bar 只差約 2%。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>壓力要分表壓（gauge）與絕對壓力，差 1 atm（約 1.03 kgf/cm²）；真空、壓差感測器尤其要注意。</li><li>流量 L/min 與 m³/h 差 60 倍，看空壓機與流量計規格時先確認單位再比較。</li><li>馬達溫升等級（如 Class F 155℃）是絕緣耐熱溫度，不是運轉溫度。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 5. IP 等級 ================= -->
 <section class="panel" id="p-ip">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>IP 防護等級查詢</h2>
     <p>依 IEC 60529：第一位數字防固體 / 粉塵（0–6），第二位數字防水（0–9）。點數字即時解讀。</p>
@@ -646,10 +754,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     </div>
   </div>
   <p class="hint" style="margin-top:14px">X 表示該項未測試 / 未標示（如 IPX5 只標防水）。IP 等級只代表外殼防護，不含防腐蝕、防爆、防震；危險場所另需防爆認證（如 Ex）。NEMA 等級與 IP 無完全對應，選型請查原廠對照。</p>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">IP + 第一位數字（防固體 / 粉塵，0–6）<br>&nbsp;&nbsp;&nbsp;+ 第二位數字（防水，0–9）</div><p>依 IEC 60529。第一位 5 = 防塵（少量粉塵可入但不影響運作）、6 = 塵密；第二位 5 = 防噴水、6 = 防強力噴水、7 = 防短時間浸水、8 = 防持續浸水。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>戶外控制箱、馬達接線盒常見標示 <strong>IP65</strong>：</p><p class="example-result">IP65 = <b>塵密 + 防噴水</b>，淋雨、一般沖洗沒問題；但若設備可能泡水，要 IP67 以上，且沖洗加泡水需雙標示 IP65/IP67。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>防水 7 以上不自動包含噴水防護：IP67 不保證擋得住水柱沖洗。</li><li>X 表示該項未測試 / 未標示（如 IPX5 只標防水）。</li><li>IP 只代表外殼防護，不含防腐蝕、防爆、防震；危險場所另需防爆認證（Ex）。NEMA 與 IP 無完全對應，選型查原廠對照。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 6. 歐姆定律 / 功率 ================= -->
 <section class="panel" id="p-ohm">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>歐姆定律 / 功率計算</h2>
     <p>V、I、R、P 任填兩格，其餘兩格自動算出。適用於 DC 或純電阻 AC 負載；馬達等電感性負載需代入功率因數 cosθ（P = V × I × cosθ），不可直接套用本頁結果。</p>
@@ -695,10 +811,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">V = I × R　　P = V × I<br>其餘組合都是這兩條的代數變形：<br>P = V² ÷ R = I² × R，R = V ÷ I</div><p>四個量任知兩個就能推出另外兩個。本頁適用 DC 或純電阻 AC 負載（加熱器、燈泡、電阻）。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>一顆 <strong>24V 電磁閥</strong>實測耗電 <strong>2 A</strong>：</p><p class="example-result">等效電阻 R = 24 ÷ 2 = <b>12 Ω</b>，功率 P = 24 × 2 = <b>48 W</b>。選 24V 電源供應器時預留餘裕，用 60 W 以上規格較安心。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>馬達等電感性負載 P = V × I × cosθ，不可直接套用本頁結果。</li><li>加熱器、燈絲電阻隨溫度變化，冷態量到的電阻會比運轉時低很多。</li><li>想換一組已知量，先按「清除全部」再填兩格；填超過兩格不計算，避免已知量互相矛盾。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 7. AWG 換算 ================= -->
 <section class="panel" id="p-awg">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>AWG ↔ mm² 線徑換算</h2>
     <p>進口設備、美規電線常用 AWG 標示。選 AWG 或輸入截面積 mm²，互換直徑與截面積，並對照台灣常用線徑。</p>
@@ -736,10 +860,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     </table></div>
     <p class="hint">容量欄位為線性內插值，僅供估算參考；實際設計請查閱台灣法規標準線徑，並乘上修正係數（絕緣等級、周溫、管內導線條數）。</p>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">截面積 A = π × d² ÷ 4<br>AWG 號數越大、線越細；<br>比 1 AWG 更粗依序寫 1/0、2/0、3/0、4/0</div><p>AWG 是美規線徑標示，進口設備與美規電線常用。換算後對照台灣常用 mm² 線徑，選最接近且不小於原截面積的一級。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>進口設備手冊指定電源線 <strong>12 AWG</strong>，台灣要買哪種線？</p><p class="example-result">12 AWG 截面積約 <b>3.31 mm²</b>，最接近台灣的 <b>3.5 mm²</b>；14 AWG 約 2.08 mm²，約當 1.6 mm 單線的截面積。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>絞線外徑比表中實心直徑大，但導體截面積相同，配管填充率要以實際外徑算。</li><li>容量欄位為依台灣 PVC 管配線表截面積換算的線性內插值，僅供估算；正式設計查法規標準線徑並乘修正係數。</li><li>訊號線常見 22–24 AWG，換算後約 0.33–0.20 mm²，壓接端子要選對規格。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 8. 螺絲扭力 ================= -->
 <section class="panel" id="p-torque">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>螺絲扭力表</h2>
     <p>M3–M24 粗牙螺絲，強度等級 4.6 / 8.8 / 10.9 / 12.9。點表格任一格直接查詢，或用下方選單。</p>
@@ -792,10 +924,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     </table></div>
     <p class="hint">強度等級讀法：8.8 表示抗拉強度約 800 MPa、降伏強度約為其 80%（M16 以下 640 MPa、M18 以上 660 MPa）；10.9 為 1000 / 900 MPa，12.9 為 1200 / 1080 MPa，4.6 為 400 / 240 MPa。螺絲頭上通常有等級刻印，沒刻印的多為低強度品。</p>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">T = K × F × d<br>F = 0.7 × 降伏強度 × 應力截面積<br>乾式 K = 0.20；潤滑 K 約 0.15–0.16</div><p>T 為鎖緊扭力、F 為預緊力、d 為螺絲公稱直徑。強度等級如 8.8 表示抗拉約 800 MPa、降伏約其 80%（M16 以下 640 MPa、M18 以上 660 MPa）。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>馬達腳座用 <strong>M10、8.8 級</strong>螺絲乾式鎖緊：</p><p class="example-result">建議扭力約 <b>52 N·m</b>；若螺紋上了潤滑油，同一預緊力只需約 <b>39–42 N·m</b>，照乾式值鎖會過緊。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>電氣端子、銅排、塑膠殼的建議扭力常遠低於本表（端子台多在 0.5–2 N·m），鎖變頻器 / PLC 本體請查原廠手冊。</li><li>不鏽鋼螺絲（SUS304 / A2-70）強度低於碳鋼 8.8，不可套用本表。</li><li>法蘭、腳座等多顆螺絲應對角分段鎖緊（先 50% 再 100%），避免受力不均。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 9. 電容 / 電感代碼 ================= -->
 <section class="panel" id="p-code">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>電容 / 電感代碼查詢</h2>
     <p>SMD 三位數代碼：前兩位是有效數字、第三位是 10 的次方。電容以 pF 為基準、電感以 µH 為基準，輸入即時解讀。</p>
@@ -845,10 +985,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </table></div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">前兩位 = 有效數字，第三位 = 10 的次方<br>電容以 pF 為基準，電感以 µH 為基準<br>代碼含 R 時，R 是小數點</div><p>例如 104 = 10 × 10⁴；472 = 47 × 10²；1R5 = 1.5；R47 = 0.47。讀出基準值後再換成 nF、µF 或 mH。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>電路板電源旁最常見的 MLCC 標示 <strong>104</strong>：</p><p class="example-result">104 = 10 × 10⁴ pF = <b>0.1 µF</b>，是電源去耦電容的經典值；472 則是 4.7 nF，電感 101 是 100 µH。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>代碼只表示數值：耐壓、容差、材質（X7R / C0G）、封裝尺寸都不在代碼裡，換料要另外確認。</li><li>0402 / 0603 微型 MLCC 通常無印字，看不到代碼屬正常，需查電路圖、BOM 或用 LCR 表量測。</li><li>電感代碼同樣三位數但基準是 µH，別和電容的 pF 搞混。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 10. 變壓器容量 ================= -->
 <section class="panel" id="p-transformer">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>變壓器容量計算</h2>
     <p>kVA 與額定電流互算（單相 / 三相）。電壓填欲計算的那一側：算二次側電流填二次側電壓，算一次側電流就改填一次側電壓再算一次。</p>
@@ -909,10 +1057,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">三相：I = kVA × 1000 ÷ (√3 × V)<br>單相：I = kVA × 1000 ÷ V<br>短路電流 Isc ≈ I × 100 ÷ %Z</div><p>電壓填欲計算的那一側：算二次側電流填二次側電壓，算一次側就改填一次側電壓再算一次。kVA 是視在功率，可帶有效功率 kW = kVA × PF。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>廠內一台 <strong>100 kVA</strong> 變壓器，二次側 <strong>380V</strong>、%Z 4.5：</p><p class="example-result">額定電流約 <b>152 A</b>，短路電流概估約 <b>3.38 kA</b>。二次側主開關（NFB）額定與分斷容量就以這兩個數字為選型起點。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>不要把 kVA 當 kW 選型；負載 PF 越低，同 kVA 能帶的 kW 越少。</li><li>短路電流未計台電電源側阻抗，是理想最大值（保守上限），正式選型依短路計算與原廠資料確認。</li><li>選型預留餘裕、不建議長期滿載；馬達啟動與變頻器諧波會讓可用容量打折。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 11. 功率因數改善 ================= -->
 <section class="panel" id="p-pf">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>功率因數改善計算</h2>
     <p>輸入負載 kW、目前 PF 與目標 PF，算出所需電容器容量 kVAR 與改善前後電流（感性負載，PF 落後）。</p>
@@ -969,10 +1125,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">所需電容器 kvar = kW × (tanθ₁ − tanθ₂)<br>θ₁ = 改善前 PF 的角度，θ₂ = 目標 PF 的角度</div><p>感性負載（馬達為主）PF 落後，用並聯電容器補償無功功率。改善後線路電流下降，線損與壓降也跟著改善。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>工廠負載 <strong>100 kW</strong>、目前 PF <strong>0.75</strong>，想改善到 <strong>0.95</strong>（380V 三相）：</p><p class="example-result">需電容器約 <b>55 kvar</b>，線路電流由約 203 A 降到約 <b>160 A</b>，同時避開台電功率因數低於 80% 的電費加收。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>目標 PF 設 0.95–0.98，不要補到 1.0，輕載時容易過補償變成容性（PF 超前）。</li><li>實務以自動功率因數調整器分段投入；變頻器、整流設備多時電容器需串聯 6% 或 7% 電抗器，耐壓也要拉高（如 380V 系統選 440V / 480V）。</li><li>台電獎懲以 80% 為基準、超過 95% 部分不再減收；加減收百分比依契約與電價種類，以台電最新公告為準。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 12. 氣缸推力 ================= -->
 <section class="panel" id="p-cylinder">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>氣缸推力計算</h2>
     <p>缸徑與氣壓算出推出 / 拉回推力，拉回已扣活塞桿截面積。氣壓可切換 kgf/cm²、bar、MPa，數值自動換算。</p>
@@ -1028,10 +1192,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     </table></div>
     <p class="hint">表中桿徑為常見配對，推力以目前輸入的氣壓計算（理論值）；不同品牌、系列的桿徑可能不同，請以型錄為準。</p>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">伸出推力 F = P × (π × D² ÷ 4)<br>縮回推力 F = P × π × (D² − d²) ÷ 4<br>D = 缸徑，d = 活塞桿徑，P = 氣壓</div><p>縮回時活塞桿佔掉一部分受壓面積，所以拉回力比伸出小。理論值再乘效率係數（摩擦、背壓損失概估 85%）得到估計實際推力。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>常用 <strong>缸徑 63 mm、桿徑 20 mm</strong> 氣缸，氣壓 <strong>6 kgf/cm²</strong>：</p><p class="example-result">伸出理論推力約 <b>187 kgf</b>（約 1,834 N），乘效率 85% 後估計實際約 <b>159 kgf</b>；縮回理論值約 168 kgf。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>選型預留負載率 50%–80%：實際負載控制在理論推力的 50%–80%，動作才快又穩。</li><li>垂直舉升、高速、長行程（活塞桿挫屈）請依原廠選型資料確認，不要只看推力夠不夠。</li><li>配管太細、調速閥開太小會造成壓降，缸內實際壓力低於表壓，推力跟著打折。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <!-- ================= 13. PLC 類比訊號 ================= -->
 <section class="panel" id="p-plc">
+  <a class="back-link" href="#home">← 返回工具目錄</a>
   <div class="panel-head">
     <h2>PLC 類比訊號換算</h2>
     <p>4–20 mA ↔ 工程值互算，也可切換 0–20 mA、0–10 V。訊號值與工程值任改一邊，另一邊與 Raw 原始值同步更新。</p>
@@ -1113,6 +1285,13 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
   </div>
+
+  <div class="guide">
+    <div class="guide-card"><h3>公式說明</h3><div class="formula-line">工程值 = 量程下限 + (訊號 − 4) ÷ 16 × 量程<br>Raw 值依訊號在 4–20 mA 間的比例線性對應</div><p>4–20 mA 是「活零點」：4 mA 對應量程下限、20 mA 對應上限，中間線性內插。0–20 mA 與 0–10 V 同理，分母改為 20 或 10。</p></div>
+    <div class="guide-card"><h3>使用範例</h3><p>壓力傳送器 <strong>4–20 mA 對應 0–10 bar</strong>，PLC 讀到 <strong>12 mA</strong>：</p><p class="example-result">12 mA 剛好在中點 → <b>5.0 bar</b>；Raw 範圍 0–27648 時讀值為 <b>13824</b>，程式裡的工程值換算就照這個比例寫。</p></div>
+    <div class="guide-card guide-note"><h3>注意事項</h3><ul><li>依 NAMUR NE43，訊號低於 3.6 mA 判為斷線 / 故障，高於 21 mA 為超量程，程式應做診斷處理。</li><li>各廠模組 Raw 範圍不同（0–27648、4000–20000、0–4095…），請依模組手冊確認；4 mA 有偏移的模組改自訂 Raw 上下限。</li><li>迴路供電（2 線式）傳送器要注意迴路電壓與負載電阻，壓降太大會讓 20 mA 輸出不上去。</li></ul></div>
+    <div class="guide-back"><a href="#home">← 返回工具目錄</a></div>
+  </div>
 </section>
 
 <footer>
@@ -1161,7 +1340,7 @@ function segVal(id){var b=$(id+' button[aria-pressed="true"]');return b?(b.datas
 function segSet(id,val){$$("#"+id.slice(1)+" button").forEach(function(x){
   x.setAttribute("aria-pressed",(x.dataset.v||x.dataset.n)===String(val)?"true":"false")})}
 
-/* tabs + hash 深連結 + 分享 */
+/* 首頁目錄 + hash 深連結 + 分享 */
 var SITE_URL="https://charles-hsiao-tw.github.io/gongkong-wanshitong/";
 var TOOLS={
  "p-resistor":{hash:"resistor",name:"電阻色碼計算器",desc:"電阻色碼計算器：4 環、5 環、6 環色環點選即算電阻值、誤差與溫度係數，附色碼對照表。"},
@@ -1180,46 +1359,54 @@ var TOOLS={
 };
 var HASH_TO_PANEL={};
 Object.keys(TOOLS).forEach(function(id){HASH_TO_PANEL[TOOLS[id].hash]=id;HASH_TO_PANEL[id]=id});
-var currentPanel="p-resistor";
-function toolUrl(panelId){return SITE_URL+"#"+TOOLS[panelId].hash}
+var HOME_TITLE="工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號";
+var HOME_DESC="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號換算。";
+var currentPanel=null; /* null = 首頁目錄 */
+function toolUrl(panelId){return panelId?SITE_URL+"#"+TOOLS[panelId].hash:SITE_URL}
 function updateShare(){
-  var tool=TOOLS[currentPanel];
-  $("#share-line").href="https://line.me/R/msg/text/?"+
-    encodeURIComponent("工控萬事通｜"+tool.name+" "+toolUrl(currentPanel));
-  $("#share-label").textContent="分享「"+tool.name+"」";
-}
-function activatePanel(panelId,push){
-  if(!TOOLS[panelId])return;
-  currentPanel=panelId;
-  $$(".tab").forEach(function(x){x.setAttribute("aria-selected",x.dataset.panel===panelId?"true":"false")});
-  $$(".panel").forEach(function(p){p.classList.toggle("active",p.id===panelId)});
-  var tool=TOOLS[panelId];
-  document.title=tool.name+"｜工控萬事通";
-  var md=document.querySelector('meta[name="description"]');
-  if(md)md.setAttribute("content",tool.desc+" 工控萬事通：台灣工控現場速算工具。");
-  updateShare();
-  if(push){
-    try{history.pushState(null,"","#"+tool.hash)}
-    catch(e){location.hash=tool.hash}
+  if(currentPanel){
+    var tool=TOOLS[currentPanel];
+    $("#share-line").href="https://line.me/R/msg/text/?"+
+      encodeURIComponent("工控萬事通｜"+tool.name+" "+toolUrl(currentPanel));
+    $("#share-label").textContent="分享「"+tool.name+"」";
+  }else{
+    $("#share-line").href="https://line.me/R/msg/text/?"+
+      encodeURIComponent("工控萬事通｜台灣工控現場速算工具 "+SITE_URL);
+    $("#share-label").textContent="分享此網站";
   }
 }
-$$(".tab").forEach(function(t){
-  t.addEventListener("click",function(){
-    activatePanel(t.dataset.panel,true);
-    window.scrollTo({top:0,behavior:"smooth"});
+function showView(panelId){
+  currentPanel=panelId||null;
+  $$(".panel").forEach(function(p){
+    p.classList.toggle("active",currentPanel?p.id===currentPanel:p.id==="p-home");
   });
-});
-function panelFromHash(){
+  var md=document.querySelector('meta[name="description"]');
+  if(currentPanel){
+    var tool=TOOLS[currentPanel];
+    document.title=tool.name+"｜工控萬事通";
+    if(md)md.setAttribute("content",tool.desc+" 工控萬事通：台灣工控現場速算工具。");
+  }else{
+    document.title=HOME_TITLE;
+    if(md)md.setAttribute("content",HOME_DESC);
+  }
+  updateShare();
+}
+/* 回傳 panel id；null = 首頁；undefined = 無效 hash */
+function viewFromHash(){
   var h=(location.hash||"").replace(/^#/,"").toLowerCase();
-  return HASH_TO_PANEL[h]||null;
+  if(h===""||h==="home")return null;
+  return HASH_TO_PANEL[h];
 }
 window.addEventListener("hashchange",function(){
-  var id=panelFromHash();
-  if(id&&id!==currentPanel){activatePanel(id,false);window.scrollTo({top:0,behavior:"smooth"})}
+  var id=viewFromHash();
+  if(id!==undefined&&id!==currentPanel){
+    showView(id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
 });
 (function(){
-  var id=panelFromHash();
-  if(id)activatePanel(id,false);else updateShare();
+  var id=viewFromHash();
+  showView(id===undefined?null:id);
 })();
 $("#share-copy").addEventListener("click",function(){
   var btn=this,url=toolUrl(currentPanel);
