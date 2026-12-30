@@ -14,6 +14,30 @@ var __gktLang=__gktLangMatch?(__gktLangMatch[1].toLowerCase()==="en"?"en":"zh"):
 if(__gktLang==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en";}
 else document.documentElement.dataset.lang="zh";}catch(e){document.documentElement.dataset.lang="zh";}
 </script>
+<!-- Google Analytics 4（流量統計）：send_page_view 關閉，改由 SPA 路由 showView 手動送，
+     讓首頁與每個工具（#motor 等）各計一次 page_view，語言切換不重複送 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TE62RTGWSQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-TE62RTGWSQ',{send_page_view:false});
+(function(){
+  var lastPath=null;
+  window.__gktTrackView=function(hash,title){
+    try{
+      var path="/"+(hash?"#"+hash:"");
+      if(path===lastPath)return;
+      lastPath=path;
+      gtag('event','page_view',{
+        page_title:title||document.title,
+        page_location:"https://gongkongcalc.com"+path,
+        page_path:path
+      });
+    }catch(e){}
+  };
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f59e0b'/%3E%3Ctext x='24' y='29' text-anchor='middle' font-size='25' font-weight='900' fill='%230f2942' font-family='sans-serif'%3E%CE%A9%3C/text%3E%3Cpath d='M16 36h16M16 41h16' stroke='%230f2942' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <title>工控萬事通｜電阻色碼・馬達電流・線徑壓降・變壓器・功率因數・氣缸推力・PLC 類比訊號・PLC 資料型別轉換・位元組序轉換・國際規範・變頻器知識・PLC 知識</title>
 <meta name="description" content="工控萬事通：台灣工控現場速算工具——電阻色碼、馬達電流、線徑與電壓降、單位換算、IP 防護等級、歐姆定律與功率、AWG 線徑換算、螺絲扭力表、SMD 電容電感代碼、變壓器容量、功率因數改善、氣缸推力、PLC 類比訊號、馬達啟動電流、馬達轉速滑差、三相不平衡、CT 變比、斷路器選型、PLC 資料型別速查與型別轉換（溢位檢查）、資料格式與位元組序轉換（ABCD／CDAB／BADC／DCBA、Bit 開關），共 20 個工具與學習專區（變頻器知識觀念篇、PLC 知識觀念篇、感測器接線判別 NPN/PNP 教學），並附國際規範查詢（ANSI C12.20、IEC 62053、IEEE 519、EN 50160、IEC 61000 等中英對照）。" />
@@ -3001,6 +3025,8 @@ function showView(panelId){
     if(md)md.setAttribute("content",GKT_I18N.t(HOME_DESC));
   }
   updateShare();
+  /* GA4：每個工具頁送一次 page_view（page_path 帶 #tool）；同頁重繪（如語言切換）由追蹤器去重 */
+  if(window.__gktTrackView)window.__gktTrackView(currentPanel?TOOLS[currentPanel].hash:"",document.title);
 }
 /* 回傳 panel id；null = 首頁；undefined = 無效 hash */
 function viewFromHash(){
