@@ -174,6 +174,44 @@ button{cursor:pointer}
   background:var(--surface2);color:var(--ink);font-weight:800;font-size:.92rem;white-space:nowrap;line-height:1}
 .cat-jump button:hover,.cat-jump button:focus-visible{border-color:var(--accent);color:var(--accent)}
 .cat-jump button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.cat-jump+.dir-cat{margin-top:26px}
+/* ---------- 首頁 Fuzzy Search ---------- */
+.tool-search{position:relative;margin:20px 0 14px}
+.tool-search-box{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);padding:0 8px 0 18px;transition:border-color .15s}
+.tool-search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.tool-search-icon{width:22px;height:22px;flex:none;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round}
+.tool-search input{flex:1;min-width:0;min-height:56px;border:0;background:transparent;color:var(--ink);
+  font-size:1.05rem;font-weight:600;padding:12px 0;outline:none}
+.tool-search input::placeholder{color:var(--muted);font-weight:500}
+.tool-search-clear{flex:none;width:40px;height:40px;border:0;border-radius:999px;background:var(--surface2);
+  color:var(--muted);font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.tool-search-clear:hover,.tool-search-clear:focus-visible{color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.tool-search-clear[hidden]{display:none}
+.tool-search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:45;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden auto;
+  max-height:min(62vh,440px);overscroll-behavior:contain}
+.tool-search-results[hidden]{display:none}
+.tool-search-item{display:flex;align-items:center;gap:12px;min-height:54px;padding:11px 16px;
+  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--surface2)}
+.tool-search-item:last-child{border-bottom:0}
+.tool-search-item.active,.tool-search-item:hover{background:var(--accent-soft)}
+.tool-search-main{flex:1;min-width:0}
+.tool-search-name{display:block;font-weight:800;font-size:1rem;line-height:1.4;overflow-wrap:break-word}
+.tool-search-kw{display:block;color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.45;margin-top:1px;overflow-wrap:break-word}
+.tool-search-badge{flex:none;padding:3px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal);
+  font-size:.78rem;font-weight:800;white-space:nowrap}
+.tool-search-arrow{flex:none;color:var(--muted);font-size:1.2rem;font-weight:700;line-height:1}
+.tool-search-item.active .tool-search-arrow{color:var(--accent)}
+.tool-search-empty{padding:18px 16px;color:var(--muted);font-weight:600;line-height:1.65}
+.tool-search-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:520px){
+  .tool-search{margin-top:16px}
+  .tool-search-box{padding-left:14px}
+  .tool-search-item{padding:11px 13px;gap:9px}
+  .tool-search-badge{padding:3px 8px;font-size:.74rem}
+}
 .dir-cat{scroll-margin-top:calc(var(--topbar-h,76px) + 86px)}
 .teach-badge{display:inline-flex;align-items:center;padding:2px 10px;margin-left:8px;border-radius:999px;
   background:var(--teal-soft);color:var(--teal);font-size:.76rem;font-weight:800;vertical-align:2px;white-space:nowrap}
@@ -608,6 +646,23 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 
 <!-- ================= 首頁：工具目錄 ================= -->
 <section class="panel active" id="p-home">
+  <div class="hero">
+    <h2>工控現場速算，<span class="hl">學了就用</span></h2>
+    <p>20 個台灣工控現場常用計算與查詢工具，依台灣常用電壓（220／380／480V）與線徑設計，每頁附公式與現場範例；學習專區有馬達、變頻器、PLC 觀念教學與感測器接線判別，另有國際規範中英對照。</p>
+    <div class="hero-meta"><span>20 個工具</span><span>國際規範中英對照</span><span>學習專區教學</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
+  </div>
+  <div class="tool-search" id="tool-search" data-no-i18n>
+    <div class="tool-search-box">
+      <svg class="tool-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="tool-search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+             autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false"
+             aria-controls="tool-search-results" aria-autocomplete="list"
+             aria-label="搜尋工具或教學" placeholder="搜尋工具或教學，例：馬達電流、壓降、FLA…">
+      <button class="tool-search-clear" id="tool-search-clear" type="button" aria-label="清除搜尋" hidden>×</button>
+    </div>
+    <div class="tool-search-results" id="tool-search-results" role="listbox" aria-label="搜尋結果" hidden></div>
+    <span class="tool-search-status" id="tool-search-status" aria-live="polite"></span>
+  </div>
   <nav class="cat-jump" id="cat-jump" aria-label="分類快速跳轉">
     <button type="button" data-cat="cat-power">電力與配線</button>
     <button type="button" data-cat="cat-parts">元件與線材</button>
@@ -615,11 +670,6 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
     <button type="button" data-cat="cat-standards">規範查詢</button>
     <button type="button" data-cat="cat-learn">學習專區</button>
   </nav>
-  <div class="hero">
-    <h2>工控現場速算，<span class="hl">學了就用</span></h2>
-    <p>20 個台灣工控現場常用計算與查詢工具，依台灣常用電壓（220／380／480V）與線徑設計，每頁附公式與現場範例；學習專區有馬達、變頻器、PLC 觀念教學與感測器接線判別，另有國際規範中英對照。</p>
-    <div class="hero-meta"><span>20 個工具</span><span>國際規範中英對照</span><span>學習專區教學</span><span>台灣電壓與線徑</span><span>免註冊、免安裝</span><span>可加入手機主畫面</span></div>
-  </div>
   <div class="dir-cat" id="cat-power">
     <h3>電力與配線<span class="count">9 個工具</span></h3>
     <div class="tool-grid">
@@ -5778,6 +5828,297 @@ calcBreaker();
   if(year)year.textContent=String(new Date().getFullYear());
   apply();
   new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
+})();
+</script>
+<script>
+/* ============ 首頁 Fuzzy Search（工具 + 規範 + 教學） ============
+   索引每筆含繁中名 / 英文名 / hash / 分類 / 關鍵字標籤（key-value：
+   縮寫、同義詞、單位、英文）。比對不分大小寫、忽略空白與標點，
+   子字串優先、字元順序模糊（subsequence）次之，名稱命中排在標籤命中前。
+   本區塊標 data-no-i18n，語言由下方 TEXT 與索引雙語名稱自行同步。 */
+(function(){
+"use strict";
+var box=document.getElementById("tool-search");
+var input=document.getElementById("tool-search-input");
+var clearBtn=document.getElementById("tool-search-clear");
+var results=document.getElementById("tool-search-results");
+var status=document.getElementById("tool-search-status");
+if(!box||!input||!results)return;
+
+var CATS={
+  power:{zh:"電力與配線",en:"Power & Wiring"},
+  parts:{zh:"元件與線材",en:"Components & Wire"},
+  control:{zh:"機構與控制",en:"Mechanical & Control"},
+  standards:{zh:"規範查詢",en:"Standards Reference"},
+  learn:{zh:"學習專區",en:"Learning"}
+};
+/* [hash, 分類, 繁中名, 英文名, 關鍵字標籤（| 分隔）]，順序同首頁目錄 */
+var INDEX=[
+["motor","power","馬達電流計算","Motor Current Calculator","FLA|FLC|滿載電流|額定電流|安培|A|amps|ampere|full load|full-load current|馬達|電機|motor|電流|功率|kW|HP|馬力|三相|單相|380V|220V|current"],
+["wire","power","線徑與電壓降計算","Wire Size & Voltage Drop","壓降|電壓降|voltage drop|線徑|wire size|cable|電纜|配線|安培容量|ampacity|導線|銅線|距離|length|選線|mm2|mm²"],
+["transformer","power","變壓器容量計算","Transformer kVA Calculator","變壓器|transformer|kVA|容量|額定電流|短路電流|Isc|%Z|阻抗|impedance|一次側|二次側|primary|secondary"],
+["pf","power","功率因數改善計算","Power Factor Correction","功率因數|PF|power factor|電容器|capacitor|kvar|改善|補償|compensation|台電|獎懲|無效功率|reactive|cos"],
+["ohm","power","歐姆定律 / 功率計算","Ohm's Law / Power Calculator","歐姆|ohm|ohms law|電壓|電流|電阻|功率|V|I|R|P|watt|瓦|voltage|current|resistance"],
+["starting","power","馬達啟動電流計算","Motor Starting Current","啟動電流|starting current|inrush|突入電流|星三角|star delta|Y-Δ|軟啟動|soft starter|soft start|變頻啟動|VFD|直接啟動|DOL|direct on line|啟動壓降|馬達|motor"],
+["imbalance","power","三相不平衡計算","Three-Phase Imbalance","不平衡|imbalance|unbalance|三相|three phase|RST|電壓不平衡|電流不平衡|偏差|deviation|缺相|phase loss"],
+["ct","power","CT 變比計算","CT Ratio Calculator","CT|比流器|current transformer|變比|ratio|二次側|5A|1A|量測|metering|選型"],
+["breaker","power","斷路器（NFB）選型","Breaker (NFB) Sizing","NFB|斷路器|breaker|無熔絲|MCCB|MCB|跳脫|trip|額定|分斷容量|breaking capacity|保護|protection|開關"],
+["resistor","parts","電阻色碼計算器","Resistor Color Code Calculator","電阻|resistor|色碼|color code|色環|阻值|resistance|ohm|歐姆|誤差|tolerance|溫度係數|tempco|4環|5環|6環"],
+["awg","parts","AWG ↔ mm² 線徑換算","AWG ↔ mm² Wire Conversion","AWG|mm2|mm²|線徑|wire gauge|gauge|美規|截面積|cross section|直徑|diameter|換算|conversion|4/0|線號"],
+["code","parts","電容 / 電感代碼查詢","Capacitor / Inductor Code Lookup","電容|電感|capacitor|inductor|SMD|代碼|code|104|472|4R7|pF|nF|uF|µF|uH|µH|三位數"],
+["ip","parts","IP 防護等級查詢","IP Rating Lookup","IP|防護等級|防塵|防水|IP65|IP67|IP54|IEC 60529|60529|ingress protection|rating|外殼|enclosure"],
+["torque","control","螺絲扭力表","Screw Torque Table","螺絲|screw|bolt|扭力|torque|鎖緊|tightening|M3|M6|M8|M10|M12|M16|M20|M24|8.8|10.9|12.9|強度等級|Nm|潤滑"],
+["cylinder","control","氣缸推力計算","Pneumatic Cylinder Force","氣缸|cylinder|pneumatic|推力|force|缸徑|bore|桿徑|rod|氣壓|air pressure|bar|kgf|伸出|縮回|氣動"],
+["plc","control","PLC 類比訊號換算","PLC Analog Signal Scaling","PLC|類比|analog|4-20mA|20mA|mA|0-10V|工程值|engineering value|raw|Raw值|scaling|換算|訊號|signal|transmitter|變送器|活零點|live zero"],
+["datatypes","control","PLC 資料型別速查與轉換","PLC Data Types: Reference & Conversion","資料型別|data type|datatype|BOOL|SINT|INT|DINT|UDINT|REAL|LREAL|BYTE|WORD|DWORD|TIME|STRING|溢位|overflow|轉換|conversion|IEC 61131-3|61131|十六進位|hex|型別|float|浮點"],
+["byteorder","control","資料格式與位元組序轉換","Data Format & Byte Order Converter","位元組序|byte order|word order|endianness|endian|Modbus|ABCD|CDAB|BADC|DCBA|暫存器|register|16-bit|32-bit|DINT|REAL|IEEE 754|BCD|ASCII|bit|狀態字|警報碼|字序|大端|小端|big endian|little endian"],
+["unit","control","單位換算","Unit Converter","單位|unit|換算|conversion|convert|長度|壓力|pressure|psi|bar|inch|英吋|mm|溫度|temperature|流量|flow|CFM|轉速|扭力|torque|kW|HP|馬力|能量|energy|線速度"],
+["speed","control","馬達轉速滑差計算","Motor Speed & Slip","轉速|speed|滑差|slip|同步轉速|synchronous|極數|poles|pole|rpm|頻率|frequency|Hz|名牌轉速|判極數|馬達|motor|Ns|120f"],
+["standards","standards","國際規範查詢","International Standards Lookup","規範|standards|standard|IEEE|IEC|ANSI|EN|IEEE 519|519|EN 50160|50160|IEC 61000|61000|C12.20|諧波|harmonics|電能品質|power quality|EMC|安規|safety|計量|metering|UL|PTP|1588"],
+["vfd-basics","learn","什麼是變頻器（觀念篇）","What Is a VFD? (Concepts)","變頻器|VFD|drive|inverter|變頻|調速|V/f|vf|DC Bus|整流|逆變|PWM|IGBT|親和定律|affinity|省電|SVC|FVC|ND|HD|教學|觀念|馬達控制|電機"],
+["sensor-wiring","learn","感測器接線判別（NPN/PNP・2/3/4線）","Sensor Wiring: NPN/PNP, 2/3/4-Wire","感測器|sensor|NPN|PNP|sinking|sourcing|接線|wiring|2線|3線|4線|COM|NO|NC|近接|proximity|光電|photoelectric|PLC輸入|輸入|input|線色|漏電流|教學"],
+["plc-basics","learn","什麼是 PLC（觀念篇）","What Is a PLC? (Concepts)","掃描週期|scan|scan cycle|階梯圖|ladder|LD|FBD|ST|SFC|IEC 61131-3|繼電器|relay|通訊|EtherNet/IP|PROFINET|CC-Link|Modbus|活零點|掉電保持|教學|觀念|控制器|controller"],
+["motor-basics","learn","什麼是馬達（觀念篇）","What Is a Motor? (Concepts)","馬達|motor|電機|名牌|nameplate|銘牌|轉差|轉差率|旋轉磁場|rotating field|轉矩|torque|轉矩曲線|分類|IE3|效率|efficiency|絕緣等級|教學|觀念|感應馬達|induction"],
+["motor-structure","learn","馬達的種類與構造","Motor Types and Construction","馬達|motor|種類|構造|structure|construction|定子|stator|轉子|rotor|鼠籠|squirrel cage|軸承|bearing|氣隙|air gap|接線盒|terminal box|Y接|Δ接|星三角接線|滑環|slip ring|碳刷|brush|編碼器|encoder|伺服|servo|步進|stepper|BLDC|PMSM|同步馬達|單相馬達|絕緣電阻|Megger|教學"]
+];
+
+var TEXT={
+  zh:{placeholder:"搜尋工具或教學，例：馬達電流、壓降、FLA…",label:"搜尋工具或教學",
+      clear:"清除搜尋",list:"搜尋結果",
+      empty:"找不到符合的工具或教學，換個關鍵字試試（例：馬達、壓降、Modbus、NPN）。",
+      found:function(n){return "找到 "+n+" 個結果"}},
+  en:{placeholder:"Search tools or lessons, e.g. motor current, voltage drop, FLA…",label:"Search tools or lessons",
+      clear:"Clear search",list:"Search results",
+      empty:"No matching tool or lesson. Try another keyword (e.g. motor, voltage drop, Modbus, NPN).",
+      found:function(n){return n+(n===1?" result found":" results found")}}
+};
+function lang(){return document.documentElement.dataset.lang==="en"?"en":"zh"}
+
+/* 正規化：全形轉半形、不分大小寫、忽略空白與標點 */
+function norm(s){
+  s=String(s||"");
+  if(s.normalize)s=s.normalize("NFKC");
+  return s.toLowerCase().replace(/[\s\-_\/\\|·・:：;；,，、.。()（）\[\]【】{}<>《》〈〉「」『』"'‘’“”`~!！?？@#$%^&*+=±↔→←↑↓°%‰]+/g,"");
+}
+var ENTRIES=INDEX.map(function(row,i){
+  var kws=row[4].split("|");
+  return{order:i,hash:row[0],cat:row[1],zh:row[2],en:row[3],kws:kws,
+    nZh:norm(row[2]),nEn:norm(row[3]),nHash:norm(row[0]),
+    nCatZh:norm(CATS[row[1]].zh),nCatEn:norm(CATS[row[1]].en),
+    nKws:kws.map(norm)};
+});
+
+/* 字元順序模糊：q 的字元依序出現在 field 中，密度太低不算命中 */
+function subseqDensity(field,q){
+  var qi=0,first=-1,last=-1;
+  for(var i=0;i<field.length&&qi<q.length;i++){
+    if(field.charAt(i)===q.charAt(qi)){
+      if(first<0)first=i;
+      last=i;qi++;
+    }
+  }
+  if(qi<q.length)return 0;
+  return q.length/(last-first+1);
+}
+function fieldScore(field,q,weight){
+  if(!field||!q)return 0;
+  if(field===q)return weight+60;
+  if(q.length===1){
+    if(weight>=100&&field.indexOf(q)===0)return weight+45;
+    if(weight>=100&&/[\u3400-\u9fff]/.test(q)&&field.indexOf(q)>=0)return weight+35;
+    return 0;
+  }
+  if(field.indexOf(q)===0)return weight+45;
+  var idx=field.indexOf(q);
+  if(idx>0)return weight+35-Math.min(idx,8);
+  if((field.length>=3||/[\u3400-\u9fff]/.test(field))&&q.indexOf(field)>=0)return weight+30;
+  /* 短英文查詢不對長名稱做順序模糊，避免 psi / iec 之類誤中無關名稱 */
+  if(weight>=100&&q.length<4&&!/[\u3400-\u9fff]/.test(q))return 0;
+  var d=subseqDensity(field,q);
+  if(d>=0.45)return weight+10+Math.round(d*10);
+  return 0;
+}
+/* 單一查詢字串對一筆索引的最高分；名稱(100) > hash(70) > 標籤(60) > 分類(30) */
+function entryScore(e,q){
+  var best=0,kw=null,s,i;
+  var nameScore=Math.max(fieldScore(e.nZh,q,100),fieldScore(e.nEn,q,100));
+  if(nameScore>best)best=nameScore;
+  s=fieldScore(e.nHash,q,70);
+  if(s>best){best=s;kw=null}
+  for(i=0;i<e.nKws.length;i++){
+    s=fieldScore(e.nKws[i],q,60);
+    /* 縮寫標籤精確命中（FLA / INT / NPN…）視同名稱命中，避免被長英文名搶先 */
+    if(e.nKws[i]===q&&/^[a-z0-9]{2,6}$/.test(q)&&/[A-Z]/.test(e.kws[i]))s=Math.max(s,150);
+    if(s>best){best=s;kw=e.kws[i]}
+  }
+  s=Math.max(fieldScore(e.nCatZh,q,30),fieldScore(e.nCatEn,q,30));
+  if(s>best){best=s;kw=null}
+  return{score:best,kw:kw,nameScore:nameScore};
+}
+function search(raw){
+  var q=norm(raw);
+  if(!q)return[];
+  var tokens=String(raw).split(/\s+/).map(norm).filter(function(t){return t});
+  var out=[];
+  ENTRIES.forEach(function(e){
+    var whole=entryScore(e,q),score=whole.score,kw=whole.kw;
+    if(tokens.length>1){
+      var sum=0,ok=true,tkw=null;
+      for(var i=0;i<tokens.length;i++){
+        var r=entryScore(e,tokens[i]);
+        if(!r.score){ok=false;break}
+        sum+=r.score;
+        if(!tkw&&r.kw)tkw=r.kw;
+      }
+      if(ok){
+        var avg=sum/tokens.length+5*(tokens.length-1);
+        if(avg>score){score=avg;kw=tkw}
+      }
+    }
+    if(score>0)out.push({e:e,score:score,kw:kw,nameScore:whole.nameScore});
+  });
+  out.sort(function(a,b){
+    return b.score-a.score||b.nameScore-a.nameScore||a.e.order-b.e.order;
+  });
+  /* 有強命中時濾掉順序模糊的弱尾巴（例：FLA 不必跟著 float） */
+  if(out.length)out=out.filter(function(r){return r.score>=out[0].score-40});
+  return out.slice(0,8);
+}
+
+var current=[],active=-1,open=false;
+function close(){
+  open=false;active=-1;
+  results.hidden=true;
+  input.setAttribute("aria-expanded","false");
+  input.removeAttribute("aria-activedescendant");
+}
+function setActive(i){
+  active=i;
+  var items=results.querySelectorAll(".tool-search-item");
+  for(var j=0;j<items.length;j++)items[j].classList.toggle("active",j===i);
+  if(i>=0&&items[i]){
+    input.setAttribute("aria-activedescendant",items[i].id);
+    if(items[i].scrollIntoView)items[i].scrollIntoView({block:"nearest"});
+  }else input.removeAttribute("aria-activedescendant");
+}
+function render(){
+  var raw=input.value;
+  clearBtn.hidden=!raw;
+  if(!norm(raw)){current=[];close();status.textContent="";return}
+  current=search(raw);
+  var L=lang(),t=TEXT[L];
+  results.textContent="";
+  if(!current.length){
+    var empty=document.createElement("div");
+    empty.className="tool-search-empty";
+    empty.textContent=t.empty;
+    results.appendChild(empty);
+  }else{
+    current.forEach(function(r,i){
+      var e=r.e;
+      var a=document.createElement("a");
+      a.className="tool-search-item";
+      a.id="tool-search-item-"+i;
+      a.href="#"+e.hash;
+      a.setAttribute("role","option");
+      a.setAttribute("aria-selected",i===0?"true":"false");
+      var main=document.createElement("span");
+      main.className="tool-search-main";
+      var name=document.createElement("span");
+      name.className="tool-search-name";
+      name.textContent=L==="en"?e.en:e.zh;
+      main.appendChild(name);
+      /* 命中關鍵字標籤（且不在顯示名稱裡）時，標出是靠哪個標籤找到的 */
+      if(r.kw&&norm(L==="en"?e.en:e.zh).indexOf(norm(r.kw))<0){
+        var kw=document.createElement("span");
+        kw.className="tool-search-kw";
+        kw.textContent=r.kw;
+        main.appendChild(kw);
+      }
+      var badge=document.createElement("span");
+      badge.className="tool-search-badge";
+      badge.textContent=CATS[e.cat][L];
+      var arrow=document.createElement("span");
+      arrow.className="tool-search-arrow";
+      arrow.setAttribute("aria-hidden","true");
+      arrow.textContent="›";
+      a.appendChild(main);a.appendChild(badge);a.appendChild(arrow);
+      a.addEventListener("mouseenter",function(){setActive(i)});
+      a.addEventListener("click",function(){
+        input.value="";clearBtn.hidden=true;current=[];close();status.textContent="";
+      });
+      results.appendChild(a);
+    });
+  }
+  results.hidden=false;open=true;
+  input.setAttribute("aria-expanded","true");
+  status.textContent=t.found(current.length);
+  setActive(current.length?0:-1);
+}
+function applyLang(){
+  var t=TEXT[lang()];
+  input.placeholder=t.placeholder;
+  input.setAttribute("aria-label",t.label);
+  clearBtn.setAttribute("aria-label",t.clear);
+  results.setAttribute("aria-label",t.list);
+  if(open||norm(input.value)){
+    var wasOpen=open;
+    render();
+    /* 切語言後版面高度改變，搜尋框可能被黏性頂欄蓋住，拉回來 */
+    if(wasOpen)ensureSearchVisible();
+  }
+}
+
+/* 手機上搜尋框位置偏低時，聚焦/出結果把搜尋框捲到頂欄下方，
+   避免下拉清單掉出畫面或被鍵盤擋住；清單放得下就不捲 */
+function ensureSearchVisible(){
+  var r=box.getBoundingClientRect();
+  var tb=document.querySelector(".topbar");
+  var top=(tb?tb.offsetHeight:0)+10;
+  var need=open?results.getBoundingClientRect().height:320;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(r.top<top){
+    window.scrollBy({top:r.top-top,behavior:reduce?"auto":"smooth"});
+  }else if(r.top>top+40&&r.bottom+need>window.innerHeight){
+    window.scrollBy({top:r.top-top,behavior:reduce?"auto":"smooth"});
+  }
+}
+input.addEventListener("input",function(){render();ensureSearchVisible()});
+input.addEventListener("focus",function(){
+  if(norm(input.value))render();
+  ensureSearchVisible();
+});
+input.addEventListener("keydown",function(ev){
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+    ev.preventDefault();
+    if(!open){render();return}
+    if(!current.length)return;
+    var d=ev.key==="ArrowDown"?1:-1;
+    setActive((active+d+current.length)%current.length);
+  }else if(ev.key==="Enter"){
+    if(open&&current.length){
+      ev.preventDefault();
+      var item=results.querySelectorAll(".tool-search-item")[active>=0?active:0];
+      if(item)item.click();
+    }
+  }else if(ev.key==="Escape"){
+    if(open){ev.preventDefault();close()}
+  }else if(ev.key==="Tab"){
+    close();
+  }
+});
+clearBtn.addEventListener("click",function(){
+  input.value="";clearBtn.hidden=true;current=[];close();status.textContent="";
+  input.focus();
+});
+document.addEventListener("click",function(ev){
+  /* 切語言 / 明暗時保留搜尋結果，只同步文字，不當成點外面關閉 */
+  if(ev.target.closest&&ev.target.closest("#lang-zh,#lang-en,#theme-toggle"))return;
+  if(open&&!box.contains(ev.target))close();
+});
+applyLang();
+new MutationObserver(applyLang).observe(document.documentElement,
+  {attributes:true,attributeFilter:["data-lang"]});
 })();
 </script>
 </body>
